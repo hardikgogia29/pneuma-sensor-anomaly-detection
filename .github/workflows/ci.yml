@@ -1,30 +1,41 @@
-name: CI
+name: Pneuma CI & Model Scorecard
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
-  lint-and-test:
+  lint-test-scorecard:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
 
-      - name: Install dependencies (CPU)
+      - name: Install CPU dependencies
         run: |
           python -m pip install --upgrade pip
           pip install --index-url https://download.pytorch.org/whl/cpu torch
-          pip install numpy pandas scikit-learn onnx onnxruntime fastapi pydantic httpx pytest ruff
+          pip install numpy pandas pyarrow scikit-learn scipy onnx onnxruntime fastapi httpx pydantic ruff pytest psutil
 
       - name: Lint with ruff
         run: ruff check src tests
 
-      - name: Run unit & deployment tests (metrics, splits, causal preprocess, ONNX + FastAPI)
-        run: pytest -v
+      - name: Run full unit & hardened deployment test suite
+        run: pytest tests -v
+
+      - name: Run Tier-2 Production Serving Scorecard (load, memory soak, sensor dropout)
+        run: python -m src.prod_bench --ci-smoke --summary-md "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload production stress scorecard artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prod-stress-scorecard
+          path: results/prod_stress_report.json
+          if-no-files-found: ignore

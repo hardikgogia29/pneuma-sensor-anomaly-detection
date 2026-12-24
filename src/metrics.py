@@ -113,3 +113,85 @@ def evaluate_predictions(
         out["fa_per_100_fh"] = round(false_alarms_per_100_fh(y, s, durations_s, tau), 4)
 
     return out
+
+
+def brier_score(labels: Any, probs: Any) -> float:
+    """Mean squared probability calibration error (0.0 = perfect)."""
+    y = np.asarray(labels, dtype=np.float64).reshape(-1)
+    p = np.clip(np.asarray(probs, dtype=np.float64).reshape(-1), 0.0, 1.0)
+    return float(np.mean((p - y) ** 2))
+
+
+def expected_calibration_error(labels: Any, probs: Any, n_bins: int = 10) -> float:
+    """Weighted average gap between predicted confidence and empirical fault rate."""
+    y = np.asarray(labels, dtype=np.float64).reshape(-1)
+    p = np.clip(np.asarray(probs, dtype=np.float64).reshape(-1), 0.0, 1.0)
+    bins = np.linspace(0.0, 1.0, n_bins + 1)
+    ece = 0.0
+    n = len(y)
+    if n == 0:
+        return 0.0
+    for i in range(n_bins):
+        lo, hi = bins[i], bins[i + 1]
+        mask = (p >= lo) & (p <= hi if i == n_bins - 1 else p < hi)
+        if mask.any():
+            ece += (float(mask.sum()) / n) * abs(float(y[mask].mean()) - float(p[mask].mean()))
+    return float(ece)
+
+
+def bootstrap_metric_ci(
+    labels: Any,
+    scores: Any,
+    metric: str = "auroc",
+    n_boot: int = 400,
+    alpha: float = 0.05,
+    seed: int = 42,
+) -> dict[str, float | None]:
+    """Stratified-safe bootstrap confidence interval for `auroc`, `auprc`, or `p_at_r10`."""
+    y = np.asarray(labels, dtype=int).reshape(-1)
+    s = np.asarray(scores, dtype=np.float64).reshape(-1)
+    rng = np.random.default_rng(seed)
+    vals: list[float] = []
+    n = len(y)
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, size=n)
+        yb, sb = y[idx], s[idx]
+        if np.unique(yb).size < 2:
+            continue
+        if metric == "auroc":
+            vals.append(float(roc_auc_score(yb, sb)))
+        elif metric == "auprc":
+            vals.append(float(average_precision_score(yb, sb)))
+        elif metric == "p_at_r10":
+            res = precision_at_recall(yb, sb, target_recall=0.10, rule="first_crossing")
+            if res["defined"] and res["precision"] is not None:
+                vals.append(float(res["precision"]))
+        else:
+            raise ValueError(f"Unsupported bootstrap metric: {metric!r}")
+    if not vals:
+        return {"mean": None, "ci_low": None, "ci_high": None}
+    lo = float(np.percentile(vals, 100.0 * (alpha / 2.0)))
+    hi = float(np.percentile(vals, 100.0 * (1.0 - alpha / 2.0)))
+    return {
+        "mean": round(float(np.mean(vals)), 5),
+        "ci_low": round(lo, 5),
+        "ci_high": round(hi, 5),
+    }
+
+
+def psi_score(reference: Any, current: Any, n_bins: int = 10, eps: float = 1e-6) -> float:
+    """Population Stability Index (PSI): <0.1 stable, 0.1-0.25 moderate, >0.25 drift."""
+    ref = np.asarray(reference, dtype=np.float64).reshape(-1)
+    cur = np.asarray(current, dtype=np.float64).reshape(-1)
+    ref = ref[np.isfinite(ref)]
+    cur = cur[np.isfinite(cur)]
+    if len(ref) < 2 or len(cur) < 2:
+        return 0.0
+    edges = np.quantile(ref, np.linspace(0.0, 1.0, n_bins + 1))
+    edges[0] = -np.inf
+    edges[-1] = np.inf
+    r_cnt, _ = np.histogram(ref, bins=edges)
+    c_cnt, _ = np.histogram(cur, bins=edges)
+    r_pct = np.clip(r_cnt / max(1, len(ref)), eps, 1.0)
+    c_pct = np.clip(c_cnt / max(1, len(cur)), eps, 1.0)
+    return float(np.sum((c_pct - r_pct) * np.log(c_pct / r_pct)))

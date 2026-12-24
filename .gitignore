@@ -10,6 +10,7 @@ Pneuma/
 *.zip
 
 # Model artifacts & experiment outputs
+artifacts/
 checkpoints/
 logs/
 results/
@@ -18,6 +19,18 @@ results/
 *.onnx
 *.ckpt
 eda_summary.json
+
+# Internal research notes & sub-audit markdowns (kept locally only)
+docs/STRATEGY_TASK_LOG.md
+eda/audit/AIRBUS_CONSOLIDATION_REPORT.md
+eda/audit/AIRBUS_DEDUP_REPORT.md
+eda/audit/BOEING_CONSOLIDATION_REPORT.md
+eda/audit/BOEING_DEDUP_REPORT.md
+eda/audit/EDA_AUDIT_REPORT.md
+eda/audit/ONNX_FLIGHT_PIPELINE_AUDIT.md
+eda/audit/PIPELINE_CODE_AUDIT.md
+eda/audit/REALTIME_DEPLOYMENT_METRICS.md
+eda/audit/SPLITTING_STRATEGY_RESEARCH.md
 
 # Python / Conda / Jupyter
 __pycache__/
