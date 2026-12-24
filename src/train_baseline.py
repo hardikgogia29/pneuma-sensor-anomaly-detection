@@ -1,15 +1,18 @@
-"""Train, evaluate, and ONNX-export the BaselineAnomalyTransformer on 320-DIFF.
+"""Generalized BaselineAnomalyTransformer trainer, evaluator & ONNX exporter for ALL 9 subsets.
 
 Follows strict Pneuma leakage-free rules:
-  - Trains ONLY on `split == "train"` & `label == 0` (Normal Train).
-  - Fits `PhaseRobustScaler` strictly on Normal Train rows.
-  - Calibrates alert threshold strictly on `split == "val"` & `label == 0` (Normal Val).
-  - Evaluates blind on `split == "test"` (natural prevalence) + `audit_contemp_normal`.
-  - Exports `artifacts/baseline_at_320_diff.onnx` + verifies ORT parity.
+  - Trains ONLY on `split == "train"` & `label == 0` (ALL Normal Train flights by default!).
+  - Fits `PhaseRobustScaler` strictly on Normal Train rows (auto-masking B787 offline CACs).
+  - Calibrates alert threshold strictly on Normal-Val (`val` normal, or chronological tail 10%
+    of `train` normal for walk-forward subsets `320-HPV` & `321-DIFF`).
+  - Evaluates blind on FULL `split == "test"`, `audit_contemp_normal`, `audit_duration_matched`
+    (`777-PRSOV`), and `late_normal_holdout` (`320-HPV`, `321-DIFF`).
+  - Exports ONNX artifact + measures ORT p50/p95 latency.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import time
 from pathlib import Path
@@ -20,26 +23,14 @@ import pyarrow.parquet as pq
 import torch
 from torch.utils.data import DataLoader, TensorDataset
 
-from src.metrics import evaluate_predictions
+from src.features import get_subset_config
+from src.metrics import evaluate_predictions, false_alarms_per_100_fh
 from src.models.baseline_at import BaselineAnomalyTransformer, ONNXScoreWrapper
 from src.preprocess import PhaseRobustScaler, sanitize_flight_causal
 
-FEATURE_COLS = [
-    "n21",
-    "n22",
-    "bmps1",
-    "bmps2",
-    "precool_press1",
-    "precool_press2",
-    "prv_eng1_r",
-    "prv_eng2_r",
-    "hpv_eng1_r",
-    "hpv_eng2_r",
-    "precool_temp1",
-    "precool_temp2",
-    "pack1_ram_i_dr",
-    "pack2_ram_i_dr",
-]
+
+def _slug(subset: str) -> str:
+    return subset.lower().replace("-", "_")
 
 
 def sample_windows(
@@ -60,90 +51,158 @@ def sample_windows(
     return np.stack([arr[s : s + seq_len] for s in starts], axis=0).astype(np.float32)
 
 
-def main(
-    subset: str = "320-DIFF",
-    seq_len: int = 128,
-    max_train_flights: int = 400,
-    max_val_flights: int = 150,
-    max_test_flights: int = 400,
-    windows_per_flight_train: int = 8,
-    windows_per_flight_eval: int = 12,
-    epochs: int = 8,
-    batch_size: int = 128,
-    seed: int = 42,
-) -> dict:
+def _benchmark_onnx_latency(onnx_path: Path, seq_len: int, n_features: int, n_runs: int = 50) -> dict[str, float]:
+    import onnxruntime as ort
+
+    sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    dummy = np.random.randn(1, seq_len, n_features).astype(np.float32)
+    # Warmup
+    for _ in range(5):
+        sess.run(None, {"window": dummy})
+    times = []
+    for _ in range(n_runs):
+        t0 = time.perf_counter()
+        sess.run(None, {"window": dummy})
+        times.append((time.perf_counter() - t0) * 1000.0)
+    return {
+        "cpu_p50_ms": round(float(np.percentile(times, 50)), 3),
+        "cpu_p95_ms": round(float(np.percentile(times, 95)), 3),
+    }
+
+
+def _pool_scores(arr: np.ndarray, pool: str) -> float:
+    if pool == "mean":
+        return float(np.mean(arr))
+    if pool == "max":
+        return float(np.max(arr))
+    if pool == "p95":
+        return float(np.percentile(arr, 95))
+    return float(np.percentile(arr, 90))
+
+
+def main() -> dict:
+    parser = argparse.ArgumentParser(description="Train BaselineAnomalyTransformer on any Pneuma subset")
+    parser.add_argument("--subset", default="320-DIFF")
+    parser.add_argument("--seq-len", type=int, default=128)
+    parser.add_argument("--max-train-flights", type=int, default=0, help="0 = ALL Normal Train flights")
+    parser.add_argument("--max-val-flights", type=int, default=0, help="0 = ALL Normal Val flights")
+    parser.add_argument("--max-test-flights", type=int, default=0, help="0 = ALL Test flights")
+    parser.add_argument("--windows-train", type=int, default=4)
+    parser.add_argument("--windows-eval", type=int, default=8)
+    parser.add_argument("--epochs", type=int, default=6)
+    parser.add_argument("--batch-size", type=int, default=256)
+    parser.add_argument("--d-model", type=int, default=64)
+    parser.add_argument("--d-ff", type=int, default=128)
+    parser.add_argument("--e-layers", type=int, default=2)
+    parser.add_argument("--n-heads", type=int, default=4)
+    parser.add_argument("--dropout", type=float, default=0.1)
+    parser.add_argument("--lr", type=float, default=1e-3)
+    parser.add_argument("--pool", choices=["p90", "p95", "mean", "max"], default="p90")
+    parser.add_argument("--scaler-sample-stride", type=int, default=25)
+    parser.add_argument("--no-export-onnx", action="store_true")
+    parser.add_argument("--skip-late-normal", action="store_true")
+    parser.add_argument("--out-suffix", default="")
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+
+    subset = args.subset
+    cfg = get_subset_config(subset)
+    feature_cols: list[str] = list(cfg["feature_cols"])  # type: ignore[arg-type]
+
     t0 = time.perf_counter()
-    rng = np.random.default_rng(seed)
-    torch.manual_seed(seed)
+    rng = np.random.default_rng(args.seed)
+    torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"[INFO] Device: {device} | Subset: {subset} | seq_len={seq_len} | epochs={epochs}", flush=True)
-
-    # Load manifest + split labels
-    splits = pd.read_parquet(Path("data/splits") / f"{subset}_splits.parquet")
-    manifest = pd.read_parquet("data/dedup/airbus_dedup_manifest.parquet")
-    manifest = manifest.loc[manifest["subset"] == subset, ["flight_id", "dedup_rg_idx"]]
-    meta = splits.merge(manifest, on="flight_id", how="inner").sort_values("flight_ordinal")
-
-    pf = pq.ParquetFile("data/dedup/airbus_a320_dedup.parquet")
-
-    # Select balanced-to-natural chronological caps for fast reproducible run
-    tr_df = meta[(meta["split"] == "train") & (meta["label"] == 0)]
-    if len(tr_df) > max_train_flights:
-        tr_df = tr_df.iloc[np.linspace(0, len(tr_df) - 1, max_train_flights, dtype=int)]
-
-    va_df = meta[(meta["split"] == "val") & (meta["label"] == 0)]
-    if len(va_df) > max_val_flights:
-        va_df = va_df.iloc[np.linspace(0, len(va_df) - 1, max_val_flights, dtype=int)]
-
-    te_df = meta[meta["split"] == "test"]
-    if len(te_df) > max_test_flights:
-        te_df = te_df.iloc[np.linspace(0, len(te_df) - 1, max_test_flights, dtype=int)]
-
     print(
-        f"[DATA] Train normal={len(tr_df)} | Val normal={len(va_df)} | "
-        f"Test={len(te_df)} (fault={int(te_df['label'].sum())}, prev={100*te_df['label'].mean():.2f}%)",
+        f"[INFO] Device={device} | Subset={subset} | features={len(feature_cols)} | "
+        f"seq_len={args.seq_len} | d_model={args.d_model} | epochs={args.epochs}",
         flush=True,
     )
 
-    # 1. Fit PhaseRobustScaler strictly on Normal Train rows (downsampled 1-in-10 for fast fit)
+    splits = pd.read_parquet(Path("data/splits") / f"{subset}_splits.parquet")
+    manifest = pd.read_parquet(str(cfg["manifest_path"]))
+    manifest = manifest.loc[manifest["subset"] == subset, ["flight_id", "dedup_rg_idx"]]
+    meta = splits.merge(manifest, on="flight_id", how="inner").sort_values("flight_ordinal").reset_index(drop=True)
+    pf = pq.ParquetFile(str(cfg["parquet_path"]))
+
+    tr_all = meta[(meta["split"] == "train") & (meta["label"] == 0)]
+    va_all = meta[(meta["split"] == "val") & (meta["label"] == 0)]
+    cal_source = "val_normal"
+    if len(va_all) == 0:
+        # Walk-forward subsets: hold out chronological last 10% of Normal Train for threshold calibration
+        k_cal = max(20, int(0.10 * len(tr_all)))
+        va_all = tr_all.iloc[-k_cal:]
+        tr_all = tr_all.iloc[:-k_cal]
+        cal_source = "train_tail_10pct_normal"
+
+    te_all = meta[meta["split"] == "test"]
+    ln_all = meta[meta["split"] == "late_normal_holdout"]
+
+    def _maybe_cap(df_s: pd.DataFrame, k: int) -> pd.DataFrame:
+        if k <= 0 or len(df_s) <= k:
+            return df_s
+        return df_s.iloc[np.linspace(0, len(df_s) - 1, k, dtype=int)]
+
+    tr_df = _maybe_cap(tr_all, args.max_train_flights)
+    va_df = _maybe_cap(va_all, args.max_val_flights)
+    te_df = _maybe_cap(te_all, args.max_test_flights)
+
+    print(
+        f"[DATA] Train N={len(tr_df)}/{len(tr_all)} | Cal N ({cal_source})={len(va_df)}/{len(va_all)} | "
+        f"Test={len(te_df)}/{len(te_all)} (fault={int(te_df['label'].sum())}, prev={100*te_df['label'].mean():.2f}%) | "
+        f"LateN={len(ln_all)}",
+        flush=True,
+    )
+
+    # 1. Fit PhaseRobustScaler strictly on Normal Train rows (bounded RAM via strided sub-rows)
     fit_chunks = []
-    tr_sanitized: list[pd.DataFrame] = []
-    for rg_idx in tr_df["dedup_rg_idx"].to_numpy():
+    fit_step = max(1, len(tr_df) // 800)  # cap scaler fit to ~800 evenly spaced normal flights for RAM safety
+    for i, rg_idx in enumerate(tr_df["dedup_rg_idx"].to_numpy()):
+        if i % fit_step != 0:
+            continue
         raw = pf.read_row_group(int(rg_idx)).to_pandas()
         clean = sanitize_flight_causal(raw, subset)
-        tr_sanitized.append(clean)
-        fit_chunks.append(clean[["flight_phase", *FEATURE_COLS]].iloc[::10])
+        keep_cols = ["flight_phase", *feature_cols]
+        # Preserve B787 active-CAC mask columns for PhaseRobustScaler auto-masking
+        keep_cols += [c for c in clean.columns if c.endswith("_active")]
+        fit_chunks.append(clean[keep_cols].iloc[:: args.scaler_sample_stride])
 
-    scaler = PhaseRobustScaler(FEATURE_COLS).fit(pd.concat(fit_chunks, ignore_index=True))
+    scaler = PhaseRobustScaler(feature_cols).fit(pd.concat(fit_chunks, ignore_index=True))
     del fit_chunks
+    print(f"[SCALER] Fit complete on Normal Train ({subset})", flush=True)
 
-    # Build training windows
+    # 2. Extract training windows across ALL Normal Train flights
     tr_wins = []
-    for clean in tr_sanitized:
-        sc = scaler.transform(clean[FEATURE_COLS + ["flight_phase"]])[FEATURE_COLS].to_numpy(dtype=np.float32)
+    for i, rg_idx in enumerate(tr_df["dedup_rg_idx"].to_numpy(), start=1):
+        raw = pf.read_row_group(int(rg_idx)).to_pandas()
+        clean = sanitize_flight_causal(raw, subset)
+        sc = scaler.transform(clean[feature_cols + ["flight_phase"]])[feature_cols].to_numpy(dtype=np.float32)
         np.nan_to_num(sc, copy=False, nan=0.0, posinf=0.0, neginf=0.0)
         np.clip(sc, -10.0, 10.0, out=sc)
-        w = sample_windows(sc, seq_len=seq_len, max_windows=windows_per_flight_train, rng=rng)
+        w = sample_windows(sc, seq_len=args.seq_len, max_windows=args.windows_train, rng=rng)
         if len(w):
             tr_wins.append(w)
-    del tr_sanitized
-    x_train = np.concatenate(tr_wins, axis=0)
-    print(f"[TRAIN] Built {len(x_train):,} windows of shape ({seq_len}, {len(FEATURE_COLS)})", flush=True)
+        if i % 1000 == 0 or i == len(tr_df):
+            print(f"  [WIN] Train windows extracted: {i}/{len(tr_df)} flights", flush=True)
 
-    # 2. Train BaselineAnomalyTransformer (MSE reconstruction on Normal Train)
+    x_train = np.concatenate(tr_wins, axis=0)
+    del tr_wins
+    print(f"[TRAIN] Built {len(x_train):,} windows of shape ({args.seq_len}, {len(feature_cols)})", flush=True)
+
+    # 3. Train BaselineAnomalyTransformer (MSE reconstruction on Normal Train)
     model = BaselineAnomalyTransformer(
-        n_features=len(FEATURE_COLS),
-        d_model=64,
-        d_ff=128,
-        e_layers=2,
-        n_heads=4,
-        dropout=0.1,
+        n_features=len(feature_cols),
+        d_model=args.d_model,
+        d_ff=args.d_ff,
+        e_layers=args.e_layers,
+        n_heads=args.n_heads,
+        dropout=args.dropout,
     ).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
-    loader = DataLoader(TensorDataset(torch.from_numpy(x_train)), batch_size=batch_size, shuffle=True)
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
+    loader = DataLoader(TensorDataset(torch.from_numpy(x_train)), batch_size=args.batch_size, shuffle=True)
 
     loss_history = []
-    for ep in range(1, epochs + 1):
+    for ep in range(1, args.epochs + 1):
         model.train()
         ep_loss = 0.0
         for (bx,) in loader:
@@ -157,75 +216,135 @@ def main(
             ep_loss += float(loss.item()) * len(bx)
         ep_loss /= len(x_train)
         loss_history.append(round(ep_loss, 6))
-        print(f"  epoch {ep:02d}/{epochs} | train_loss={ep_loss:.5f}", flush=True)
+        print(f"  epoch {ep:02d}/{args.epochs} | train_loss={ep_loss:.5f}", flush=True)
 
+    del x_train
     model.eval()
 
-    def score_flight_df(df_sub: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        f_scores = []
-        f_labels = []
-        f_durs = []
+    def score_flight_df(df_sub: pd.DataFrame, tag: str) -> pd.DataFrame:
+        rows_out = []
         with torch.no_grad():
-            for row in df_sub.itertuples(index=False):
+            for i, row in enumerate(df_sub.itertuples(index=False), start=1):
                 raw = pf.read_row_group(int(row.dedup_rg_idx)).to_pandas()
                 clean = sanitize_flight_causal(raw, subset)
-                sc = scaler.transform(clean[FEATURE_COLS + ["flight_phase"]])[FEATURE_COLS].to_numpy(dtype=np.float32)
+                sc = scaler.transform(clean[feature_cols + ["flight_phase"]])[feature_cols].to_numpy(dtype=np.float32)
                 np.nan_to_num(sc, copy=False, nan=0.0, posinf=0.0, neginf=0.0)
                 np.clip(sc, -10.0, 10.0, out=sc)
-                w = sample_windows(sc, seq_len=seq_len, max_windows=windows_per_flight_eval, rng=rng)
+                w = sample_windows(sc, seq_len=args.seq_len, max_windows=args.windows_eval, rng=rng)
                 if len(w) == 0:
                     continue
                 bx = torch.from_numpy(w).to(device)
                 _, sc_vec = model(bx)
-                # P90 pooling across flight windows reduces single-burst false alarms
-                f_scores.append(float(np.percentile(sc_vec.cpu().numpy(), 90)))
-                f_labels.append(int(row.label))
-                f_durs.append(float(row.duration_s))
-        return np.array(f_labels), np.array(f_scores), np.array(f_durs)
+                score_val = _pool_scores(sc_vec.cpu().numpy(), args.pool)
+                rows_out.append(
+                    {
+                        "flight_id": row.flight_id,
+                        "label": int(row.label),
+                        "duration_s": float(row.duration_s),
+                        "score": score_val,
+                        "audit_contemp_normal": bool(getattr(row, "audit_contemp_normal", False)),
+                        "audit_duration_matched": bool(getattr(row, "audit_duration_matched", False)),
+                    }
+                )
+                if i % 500 == 0 or i == len(df_sub):
+                    print(f"  [SCORE] {tag}: {i}/{len(df_sub)}", flush=True)
+        return pd.DataFrame(rows_out)
 
-    # 3. Calibrate strictly on Normal Val, evaluate blind on Test
-    _, va_norm_scores, _ = score_flight_df(va_df)
-    te_labels, te_scores, te_durs = score_flight_df(te_df)
+    # 4. Score Normal-Val calibration + full Test + optional late_normal_holdout
+    va_scored = score_flight_df(va_df, "val_norm")
+    te_scored = score_flight_df(te_df, "test")
 
+    va_norm_scores = va_scored["score"].to_numpy()
     metrics_test = evaluate_predictions(
-        te_labels, te_scores, durations_s=te_durs, val_normal_scores=va_norm_scores
+        te_scored["label"], te_scored["score"], durations_s=te_scored["duration_s"], val_normal_scores=va_norm_scores
     )
 
-    # 4. Export ONNX artifact
-    art_dir = Path("artifacts")
-    art_dir.mkdir(exist_ok=True)
-    onnx_path = art_dir / f"baseline_at_{subset.lower().replace('-', '_')}.onnx"
-    wrapper = ONNXScoreWrapper(model.cpu()).eval()
-    dummy = torch.randn(1, seq_len, len(FEATURE_COLS), dtype=torch.float32)
-    torch.onnx.export(
-        wrapper,
-        dummy,
-        str(onnx_path),
-        input_names=["window"],
-        output_names=["score"],
-        dynamic_axes={"window": {0: "batch"}},
-        opset_version=17,
-        dynamo=False,
-    )
-
-    result = {
+    result: dict[str, object] = {
         "model": "BaselineAnomalyTransformer (Pneuma paper #1 unsupervised AD)",
         "subset": subset,
+        "full_dataset": args.max_train_flights == 0 and args.max_test_flights == 0,
         "device": str(device),
-        "seq_len": seq_len,
-        "train_windows": len(x_train),
-        "epochs": epochs,
+        "n_features": len(feature_cols),
+        "seq_len": args.seq_len,
+        "d_model": args.d_model,
+        "d_ff": args.d_ff,
+        "e_layers": args.e_layers,
+        "n_heads": args.n_heads,
+        "dropout": args.dropout,
+        "lr": args.lr,
+        "pool": args.pool,
+        "windows_train": args.windows_train,
+        "windows_eval": args.windows_eval,
+        "train_flights_normal": len(tr_df),
+        "calibration_source": cal_source,
+        "calibration_n": len(va_scored),
+        "epochs": args.epochs,
         "loss_history": loss_history,
         "test_metrics": metrics_test,
-        "onnx_path": str(onnx_path),
-        "onnx_kb": round(onnx_path.stat().st_size / 1024, 1),
-        "runtime_s": round(time.perf_counter() - t0, 2),
     }
+
+    # audit_contemp_normal slice
+    cn_df = te_scored[(te_scored["label"] == 1) | te_scored["audit_contemp_normal"]]
+    if len(cn_df) > 0 and cn_df["label"].nunique() == 2:
+        result["audit_contemp_normal"] = evaluate_predictions(
+            cn_df["label"], cn_df["score"], durations_s=cn_df["duration_s"], val_normal_scores=va_norm_scores
+        )
+
+    # audit_duration_matched (777-PRSOV)
+    dm_df = te_scored[te_scored["audit_duration_matched"]]
+    if len(dm_df) > 0 and dm_df["label"].nunique() == 2:
+        result["audit_duration_matched"] = evaluate_predictions(
+            dm_df["label"], dm_df["score"], durations_s=dm_df["duration_s"], val_normal_scores=va_norm_scores
+        )
+
+    # late_normal_holdout (320-HPV, 321-DIFF)
+    if not args.skip_late_normal and len(ln_all) > 0:
+        ln_scored = score_flight_df(ln_all, "late_normal_holdout")
+        tau = float(np.percentile(va_norm_scores, 95.0))
+        result["late_normal_holdout"] = {
+            "n_samples": len(ln_scored),
+            "total_fh": round(float(ln_scored["duration_s"].sum()) / 3600.0, 2),
+            "threshold_p95_val": round(tau, 6),
+            "fa_per_100_fh": round(
+                false_alarms_per_100_fh(ln_scored["label"], ln_scored["score"], ln_scored["duration_s"], tau), 4
+            ),
+            "mean_score": round(float(ln_scored["score"].mean()), 5),
+            "p95_score": round(float(np.percentile(ln_scored["score"], 95)), 5),
+        }
+
+    # 5. Optional ONNX export & latency check
+    if not args.no_export_onnx:
+        art_dir = Path("artifacts")
+        art_dir.mkdir(exist_ok=True)
+        onnx_path = art_dir / f"baseline_at_{_slug(subset)}{args.out_suffix}.onnx"
+        wrapper = ONNXScoreWrapper(model.cpu()).eval()
+        dummy = torch.randn(1, args.seq_len, len(feature_cols), dtype=torch.float32)
+        torch.onnx.export(
+            wrapper,
+            dummy,
+            str(onnx_path),
+            input_names=["window"],
+            output_names=["score"],
+            dynamic_axes={"window": {0: "batch"}},
+            opset_version=17,
+            dynamo=False,
+        )
+        result["onnx_path"] = str(onnx_path)
+        result["onnx_kb"] = round(onnx_path.stat().st_size / 1024, 1)
+        result["onnx_latency"] = _benchmark_onnx_latency(onnx_path, args.seq_len, len(feature_cols))
+
+    result["runtime_s"] = round(time.perf_counter() - t0, 2)
     res_dir = Path("results")
     res_dir.mkdir(exist_ok=True)
-    out_json = res_dir / f"baseline_at_{subset.lower().replace('-', '_')}.json"
+    out_json = res_dir / f"baseline_at_{_slug(subset)}{args.out_suffix}.json"
     out_json.write_text(json.dumps(result, indent=2), encoding="utf-8")
-    print(f"\n[BASELINE DONE] {json.dumps(result, indent=2)}", flush=True)
+    print(f"\n[BASELINE DONE] {out_json}", flush=True)
+    print(
+        f"  AUROC={metrics_test.get('auroc')} AUPRC={metrics_test.get('auprc')} "
+        f"P@R10_fc={metrics_test.get('p_at_r10_fc')} FA/100FH={metrics_test.get('fa_per_100_fh')} "
+        f"({result['runtime_s']}s)",
+        flush=True,
+    )
     return result
 
 
