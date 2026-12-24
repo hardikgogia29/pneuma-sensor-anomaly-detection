@@ -177,6 +177,40 @@ Verified via [`src/prod_bench.py`](src/prod_bench.py) (`25` concurrent workers, 
 
 ---
 
+## 5D. Leakage-Free Knowledge Distillation on the Hardest 4 Subsets (`src/distill_hard4.py`)
+
+**Strict Scientific Contract:** Zero Val/Test label leakage — all teacher soft targets are generated via **stratified cross-fitting (out-of-fold) strictly inside the `Train` split** (`5`-fold `nvidia/Kumo-Tabular-Small` `sdm 0.4.0` ICL + `5`-fold `LightGBM` for Track A; `5`-fold `Kumo-Small` + `3`-fold `R1RevINConvNeXt` raw `1 Hz` teacher for Track B). Every student is checkpointed to `.pt`, reloaded from disk, exported to `.onnx` (`onnx.checker` + parity `<= 1e-7` / `< 1e-3`), and evaluated blind on deterministic CPU ONNX Runtime (`intra_op=1, inter_op=1`).
+
+- **Track A (`320-HPV`, `320-LOW`):** `ResNetMLP` (`Normal-Train RobustScaler` + `[-10, 10]` clip, **`204.1 KB`**, **`3` seeds each**, **`~38,500×` faster** than `Kumo-Small ne=8` `2,414 ms`).
+- **Track B (`321-WEAV`, `787-CAC`):** `R3TS2VecMIL` (`CausalRevIN + TS2Vec`, **`255.0–256.1 KB`**, raw `1 Hz` `L=128` windows).
+
+| Subset | Track / Recipe | Teacher OOF `AUROC` (Train) | `AUROC` (`mean ± std` or single) | `P@R10_fc` | `FA/100FH` | `ECE` | `PSI` | Size (`KB`) | `p99` (`ms`) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `320-HPV` | A / `hard_only` (`α=0`) | — | `0.8750 ± 0.0157` | `0.3804` | `0.81` | `0.3742` | `0.203` | `204.1` | `0.0793` |
+| **`320-HPV`** | **A / `kd_kumo_a05_T2`** | `Kumo: 0.9997` | **`0.8989 ± 0.0174`** | **`0.4023`** | **`0.78`** | **`0.3442`** | **`0.144`** | `204.1` | **`0.0626`** |
+| `320-HPV` | A / `kd_kumo_a08_T3` | `Kumo: 0.9997` | `0.8683 ± 0.0350` | `0.2424` | `1.22` | `0.3695` | **`0.111`** | `204.1` | `0.0278` |
+| `320-HPV` | A / `kd_ens_a05_T2` (`Kumo+LGBM`) | `Ens: 0.9995` | `0.8782 ± 0.0232` | `0.3920` | **`0.64`** | `0.3461` | `0.159` | `204.1` | `0.1070` |
+| `320-LOW` | A / `hard_only` (`α=0`) | — | `0.6112 ± 0.0219` | `0.5348` | `3.82` | `0.3949` | **`0.298`** | `204.1` | `0.0187` |
+| `320-LOW` | A / `kd_kumo_a05_T2` | `Kumo: 0.9996` | `0.5934 ± 0.0280` | `0.5739` | `3.45` | `0.3927` | `0.349` | `204.1` | `0.0183` |
+| `320-LOW` | A / `kd_kumo_a08_T3` | `Kumo: 0.9996` | `0.5619 ± 0.0151` | `0.5389` | `4.47` | `0.3981` | `0.479` | `204.1` | `0.0707` |
+| **`320-LOW`** | **A / `kd_ens_a05_T2` (`Kumo+LGBM`)** | `Ens: 0.9990` | **`0.6267 ± 0.0152`** | **`0.6237`** | **`3.35`** | **`0.3749`** | `0.419` | `204.1` | **`0.0467`** |
+| **`321-WEAV`** | **B / `hard_only` (`R3`)** | — | **`0.5997`** | `0.2119` | **`3.11`** | `0.3169` | `0.162` | `255.0` | `1.704` |
+| `321-WEAV` | B / `kd_kumo_a03_T2` | `Kumo: 0.9352` | `0.5747` | `0.2404` | **`3.11`** | **`0.2980`** | `0.131` | `255.0` | **`0.785`** |
+| **`321-WEAV`** | **B / `kd_r1_a05_T2`** (`R1→R3`) | `R1: 0.6681` | `0.5912` | **`0.2551`** | `3.53` | `0.3312` | **`0.100`** | `255.0` | `2.222` |
+| `321-WEAV` | B / `kd_hybrid_a05_T2` | `Hyb: 0.9571` | `0.5758` | `0.2000` | `3.40` | `0.3025` | `0.126` | `255.0` | `1.170` |
+| `787-CAC` | B / `hard_only` (`R3`) | — | `0.5339` | `0.3386` | `1.29` | `0.2455` | `0.029` | `256.1` | `1.216` |
+| `787-CAC` | B / `kd_kumo_a03_T2` | `Kumo: 0.7667` | `0.5226` | `0.3116` | `1.29` | `0.2271` | `0.074` | `256.1` | `1.095` |
+| `787-CAC` | B / `kd_r1_a05_T2` (`R1→R3`) | `R1: 0.5306` | `0.5040` | `0.3258` | **`0.99`** | `0.2324` | **`0.018`** | `256.1` | `0.878` |
+| **`787-CAC`** | **B / `kd_hybrid_a05_T2`** (`R1+Kumo→R3`) | `Hyb: 0.7663` | **`0.5369`** | **`0.3707`** | **`1.07`** | **`0.2228`** | **`0.044`** | `256.1` | **`0.873`** |
+
+### Key Distillation Insights
+- **`320-HPV`:** Distilling purely from `nvidia/Kumo-Tabular-Small` (`kd_kumo_a05_T2`) beat `hard_only` (**`+0.024` AUROC**), crushed the teacher itself (**`+0.179` AUROC**), slashed drift **`31×`** (`PSI 4.534 → 0.144`), and ran **`~38,500×` faster** (`0.0626 ms` CPU p99). Adding `LightGBM` (`kd_ens`) hurt slightly because `LightGBM` collapses to `0.3064` under `320-HPV`'s era shift.
+- **`320-LOW`:** Where both teachers carry complementary signal, the multi-teacher ensemble (`kd_ens_a05_T2`) set a **new all-time record `P@R10_fc = 0.6237`** (**`+0.089`** over `hard_only`, beating Pneuma paper #1 `LITE 0.577` by **`+0.047`**).
+- **`321-WEAV`:** Because `Kumo-Small` inverts on future drift (`0.9352` Train OOF → `0.3610` blind Test), cross-architecture **`R1→R3`** distillation won **`P@R10_fc = 0.2551`** (all-time record) and cut drift (`PSI 0.162 → 0.100`), while `hard_only` `R3` set a new **`AUROC = 0.5997`** record.
+- **`787-CAC`:** Multi-modal **`kd_hybrid_a05_T2`** (`R1` waveform + `Kumo-Small` physics → `R3` ONNX) **beat `hard_only` on AUROC, `P@R10_fc`, `FA/100FH`, `ECE`, and latency simultaneously** (`0.873 ms` p99, `FA=1.07 < 2.0` FOQA target), while `kd_r1_a05_T2` hit the **lowest drift score in the entire project (`PSI = 0.018`)**.
+
+---
+
 ## 6. Hardened Flight-System Serving & Tier-2 CI/CD Scorecard
 
 Verified on real `manifest_320_diff.json` (`SHA-256: 2a0eaded8e80...`) via [`src/prod_bench.py`](src/prod_bench.py) (automated on every push inside [`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
