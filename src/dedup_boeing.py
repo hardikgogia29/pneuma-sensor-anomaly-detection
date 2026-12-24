@@ -63,7 +63,7 @@ SUBSETS: dict[str, dict[str, Any]] = {
 }
 
 
-def _pack_canonical_float(hasher: "hashlib._Hash", val: float) -> None:
+def _pack_canonical_float(hasher: hashlib._Hash, val: float) -> None:
     """Feed a canonicalized IEEE-754 float64 (or NAN tag) into a SHA-256 hasher."""
     fval = float(val)
     if math.isnan(fval):
@@ -445,8 +445,8 @@ def render_markdown_report(audit: dict[str, Any]) -> str:
     lines = [
         "# Boeing Deduplication & Leakage-Removal Report (`777-PRSOV` + `787-CAC`)",
         "",
-        f"**Script:** [dedup_boeing.py](file:///c:/Sensor%20Anomalies/src/dedup_boeing.py)  ",
-        f"**Audit JSON:** [boeing_dedup_audit.json](file:///c:/Sensor%20Anomalies/eda/audit/boeing_dedup_audit.json)  ",
+        "**Script:** [dedup_boeing.py](file:///c:/Sensor%20Anomalies/src/dedup_boeing.py)  ",
+        "**Audit JSON:** [boeing_dedup_audit.json](file:///c:/Sensor%20Anomalies/eda/audit/boeing_dedup_audit.json)  ",
         f"**Total Wall-Clock Runtime:** `{audit['total_runtime_s']:.2f} s`",
         "",
         "## 1. Before vs. After Counts & Conservation Math",

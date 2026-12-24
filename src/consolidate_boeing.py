@@ -76,7 +76,7 @@ def expected_label_from_shard(shard_name: str) -> int:
     raise ValueError(f"Unexpected shard filename: {shard_name!r}")
 
 
-def _pack_canonical_float(hasher: "hashlib._Hash", val: float) -> None:
+def _pack_canonical_float(hasher: hashlib._Hash, val: float) -> None:
     """Feed a canonicalized IEEE-754 float64 (or NAN tag) into a SHA-256 hasher."""
     fval = float(val)
     if math.isnan(fval):
@@ -636,8 +636,8 @@ def render_markdown_report(audit: dict[str, Any]) -> str:
     lines: list[str] = [
         "# Boeing Consolidation & Flight-ID Audit Report (`777-PRSOV` + `787-CAC`)",
         "",
-        f"**Script:** [consolidate_boeing.py](file:///c:/Sensor%20Anomalies/src/consolidate_boeing.py)  ",
-        f"**Audit JSON:** [boeing_consolidation_audit.json](file:///c:/Sensor%20Anomalies/eda/audit/boeing_consolidation_audit.json)  ",
+        "**Script:** [consolidate_boeing.py](file:///c:/Sensor%20Anomalies/src/consolidate_boeing.py)  ",
+        "**Audit JSON:** [boeing_consolidation_audit.json](file:///c:/Sensor%20Anomalies/eda/audit/boeing_consolidation_audit.json)  ",
         f"**Total Wall-Clock Runtime:** `{audit['total_runtime_s']:.2f} s`",
         "",
         "## 1. Flight-ID & Content-Fingerprint Overlap Audit",
@@ -698,8 +698,10 @@ def render_markdown_report(audit: dict[str, Any]) -> str:
     m = audit["manifest"]
     lines.extend(
         [
-            f"| `boeing_flight_manifest.parquet` | — | {m['num_rows']:,} | {len(m['columns'])} | "
-            f"{m['file_size_bytes'] / (1024**2):.2f} MiB | — | — | PASS |",
+            (
+                f"| `boeing_flight_manifest.parquet` | — | {m['num_rows']:,} | {len(m['columns'])} | "
+                f"{m['file_size_bytes'] / (1024**2):.2f} MiB | — | — | PASS |"
+            ),
             "",
             "### Key Structural Notes",
             "- Both `777-PRSOV` (`sample_000001..sample_006400`) and `787-CAC` (`sample_000001..sample_012339`) partition a single contiguous ordinal pool across `normal` (`label=0`) and `fault_warning` (`label=1`) with **zero `flight_id` overlap** and **zero duplicate `flight_id`s**.",

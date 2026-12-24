@@ -10,18 +10,18 @@ verifies the outputs, and emits JSON and Markdown audit reports.
 
 from __future__ import annotations
 
-from collections import Counter, defaultdict
-from concurrent.futures import ProcessPoolExecutor
-from datetime import datetime, timezone
 import glob
 import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import re
 import struct
 import time
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -29,7 +29,6 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
-
 
 ROOT_DIR = Path(r"c:\Sensor Anomalies")
 PARQUET_DIR = ROOT_DIR / "data" / "parquet"
@@ -72,7 +71,7 @@ def compute_content_fingerprint(
     n21: np.ndarray,
 ) -> str:
     """Hash num_rows and first/mid/last values of time, bmps1, precool_press1, n21."""
-    n = int(len(tm))
+    n = len(tm)
     mid = n // 2
     indices = (0, mid, n - 1)
     h = hashlib.blake2b(digest_size=16)
@@ -336,9 +335,9 @@ def compute_overlap_audit(df: pd.DataFrame, subset_stats: list[dict[str, Any]]) 
         within_subset[subset] = {
             "aircraft": stat["aircraft"],
             "shards": stat["shard_count"],
-            "total_flights": int(len(sub_df)),
-            "normal_flights": int(len(norm_df)),
-            "fault_flights": int(len(fault_df)),
+            "total_flights": len(sub_df),
+            "normal_flights": len(norm_df),
+            "fault_flights": len(fault_df),
             "total_rows": int(sub_df["num_rows"].sum()),
             "input_bytes": int(stat["total_input_bytes"]),
             "duration_s_min": float(sub_df["duration_s"].min()),
@@ -412,8 +411,8 @@ def compute_overlap_audit(df: pd.DataFrame, subset_stats: list[dict[str, Any]]) 
                     "subset_a": s1,
                     "subset_b": s2,
                     "shared_unique_fps": len(shared_all),
-                    "flights_in_a": int(len(df1_shared)),
-                    "flights_in_b": int(len(df2_shared)),
+                    "flights_in_a": len(df1_shared),
+                    "flights_in_b": len(df2_shared),
                     "normal_normal_fps": len(n_n),
                     "fault_fault_fps": len(f_f),
                     "normal_a_fault_b_fps": len(n_f),
@@ -456,7 +455,7 @@ def compute_overlap_audit(df: pd.DataFrame, subset_stats: list[dict[str, Any]]) 
     return {
         "global_summary": {
             "total_shards": sum(s["shard_count"] for s in subset_stats),
-            "total_flights": int(len(df)),
+            "total_flights": len(df),
             "total_rows": int(df["num_rows"].sum()),
             "total_unique_physical_fingerprints": all_unique_fps,
             "a320_total_flights": int((df["aircraft"] == "A320").sum()),
@@ -636,9 +635,9 @@ def write_markdown_report(audit: dict[str, Any]) -> None:
         "# Airbus Data Consolidation & Flight-ID / Content-Overlap Audit Report",
         "",
         f"**Generated:** {audit['generated_utc']}  ",
-        f"**Script:** [consolidate_airbus.py](file:///c:/Sensor%20Anomalies/src/consolidate_airbus.py)  ",
-        f"**Machine-Readable Audit:** [airbus_consolidation_audit.json](file:///c:/Sensor%20Anomalies/eda/audit/airbus_consolidation_audit.json)  ",
-        f"**Master Manifest:** [airbus_flight_manifest.parquet](file:///c:/Sensor%20Anomalies/data/consolidated/airbus_flight_manifest.parquet)",
+        "**Script:** [consolidate_airbus.py](file:///c:/Sensor%20Anomalies/src/consolidate_airbus.py)  ",
+        "**Machine-Readable Audit:** [airbus_consolidation_audit.json](file:///c:/Sensor%20Anomalies/eda/audit/airbus_consolidation_audit.json)  ",
+        "**Master Manifest:** [airbus_flight_manifest.parquet](file:///c:/Sensor%20Anomalies/data/consolidated/airbus_flight_manifest.parquet)",
         "",
         "---",
         "",
@@ -858,7 +857,7 @@ def main() -> None:
         "manifest": {
             "path": str(MANIFEST_PATH),
             "size_bytes": MANIFEST_PATH.stat().st_size,
-            "num_rows": int(len(manifest_check_df)),
+            "num_rows": len(manifest_check_df),
             "num_columns": int(manifest_check_df.shape[1]),
             "columns": list(manifest_check_df.columns),
             "sorted_match": manifest_sorted_match,
@@ -870,7 +869,7 @@ def main() -> None:
     pass3_s = time.time() - t_p3
     total_s = time.time() - t_start
 
-    audit["generated_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    audit["generated_utc"] = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
     audit["verification"] = verification
     audit["runtime_s"] = {
         "pass1_scan_s": round(pass1_s, 3),

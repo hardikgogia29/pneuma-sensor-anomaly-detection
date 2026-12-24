@@ -20,24 +20,21 @@ with `pq.ParquetFile` across all row groups.
 
 from __future__ import annotations
 
-from collections import Counter
-from concurrent.futures import ProcessPoolExecutor
-from datetime import datetime, timezone
 import hashlib
 import json
 import math
-from pathlib import Path
 import re
 import struct
 import time
+from concurrent.futures import ProcessPoolExecutor
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
-import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
-
 
 ROOT_DIR = Path(r"c:\Sensor Anomalies")
 CONSOLIDATED_DIR = ROOT_DIR / "data" / "consolidated"
@@ -82,7 +79,7 @@ def compute_content_fingerprint(
     precool_press1: np.ndarray,
     n21: np.ndarray,
 ) -> str:
-    n = int(len(tm))
+    n = len(tm)
     mid = n // 2
     h = hashlib.blake2b(digest_size=16)
     h.update(struct.pack("<Q", n))
@@ -314,9 +311,9 @@ def verify_dedup_parquet_worker(args: tuple[str, str, int, int]) -> dict[str, An
         n_dup_fp = int(n_df.duplicated("content_fingerprint").sum())
         f_dup_fp = int(f_df.duplicated("content_fingerprint").sum())
         subset_checks[subset] = {
-            "flights": int(len(grp)),
-            "normal_flights": int(len(n_df)),
-            "fault_flights": int(len(f_df)),
+            "flights": len(grp),
+            "normal_flights": len(n_df),
+            "fault_flights": len(f_df),
             "rows": int(grp["num_rows"].sum()),
             "nf_flight_id_overlap": nf_fid_overlap,
             "dup_flight_id": n_dup_fid + f_dup_fid,
@@ -358,9 +355,9 @@ def write_markdown_report(audit: dict[str, Any]) -> None:
         "# Airbus A320 & A321 Deduplication & Verification Report",
         "",
         f"**Generated:** {audit['generated_utc']}  ",
-        f"**Script:** [dedup_airbus.py](file:///c:/Sensor%20Anomalies/src/dedup_airbus.py)  ",
-        f"**Machine-Readable Audit:** [airbus_dedup_audit.json](file:///c:/Sensor%20Anomalies/eda/audit/airbus_dedup_audit.json)  ",
-        f"**Dedup Manifest:** [airbus_dedup_manifest.parquet](file:///c:/Sensor%20Anomalies/data/dedup/airbus_dedup_manifest.parquet)",
+        "**Script:** [dedup_airbus.py](file:///c:/Sensor%20Anomalies/src/dedup_airbus.py)  ",
+        "**Machine-Readable Audit:** [airbus_dedup_audit.json](file:///c:/Sensor%20Anomalies/eda/audit/airbus_dedup_audit.json)  ",
+        "**Dedup Manifest:** [airbus_dedup_manifest.parquet](file:///c:/Sensor%20Anomalies/data/dedup/airbus_dedup_manifest.parquet)",
         "",
         "---",
         "",
@@ -369,7 +366,7 @@ def write_markdown_report(audit: dict[str, Any]) -> None:
         f"- **Flights Math (`kept + dropped == original`):** `{gs['kept_flights']:,} + {gs['dropped_flights']:,} = {gs['kept_flights'] + gs['dropped_flights']:,}` (original = `{gs['original_flights']:,}`, match = `{gs['flights_math_exact']}`)",
         f"- **Rows Math (`kept + dropped == original`):** `{gs['kept_rows']:,} + {gs['dropped_rows']:,} = {gs['kept_rows'] + gs['dropped_rows']:,}` (original = `{gs['original_rows']:,}`, match = `{gs['rows_math_exact']}`)",
         f"- **Dropped Breakdown:** `{gs['dropped_contradictory_nf_flights']}` contradictory `N ∩ F` flights (`321-WEAV`: `34` normal + `34` fault) + `{gs['dropped_within_class_duplicate_flights']}` within-class duplicate flights (`320-LOW` N: `14`, `320-WEAV` N: `14`, `320-WEAV` F: `34`).",
-        f"- **Post-Dedup Leakage Checks (Directly Verified on Both Output Parquet Files):**",
+        "- **Post-Dedup Leakage Checks (Directly Verified on Both Output Parquet Files):**",
         f"  - Within-subset `N ∩ F` physical fingerprint overlaps: **`{gs['post_dedup_total_nf_fp_overlaps']}`**",
         f"  - Within-subset duplicate physical fingerprints: **`{gs['post_dedup_total_within_class_dup_fps']}`**",
         f"  - Sort order violations `(subset, flight_ordinal)`: **`{gs['post_dedup_sort_violations']}`** | Unsorted-time RGs: **`{gs['post_dedup_unsorted_time_rgs']}`**",
@@ -530,7 +527,7 @@ def main() -> None:
 
         per_subset_summary[subset] = {
             "aircraft": str(orig_sub["aircraft"].iloc[0]),
-            "orig_flights": int(len(orig_sub)),
+            "orig_flights": len(orig_sub),
             "orig_normal": int((orig_sub["label"] == 0).sum()),
             "orig_fault": int((orig_sub["label"] == 1).sum()),
             "orig_rows": int(orig_sub["num_rows"].sum()),
@@ -538,7 +535,7 @@ def main() -> None:
             "dropped_contradictory_nf": n_contra,
             "dropped_within_class_dup": n_dup,
             "dropped_rows": int(sum(d["num_rows"] for d in drop_sub)),
-            "kept_flights": int(len(kept_sub)),
+            "kept_flights": len(kept_sub),
             "kept_normal": int((kept_sub["label"] == 0).sum()),
             "kept_fault": int((kept_sub["label"] == 1).sum()),
             "kept_rows": int(kept_sub["num_rows"].sum()),
@@ -586,11 +583,11 @@ def main() -> None:
         and (manifest_check["content_fingerprint"].values == kept_df["content_fingerprint"].values).all()
     )
 
-    orig_flights = int(len(manifest_df))
+    orig_flights = len(manifest_df)
     orig_rows = int(manifest_df["num_rows"].sum())
-    kept_flights = int(len(kept_df))
+    kept_flights = len(kept_df)
     kept_rows = int(kept_df["num_rows"].sum())
-    dropped_flights = int(len(dropped_df))
+    dropped_flights = len(dropped_df)
     dropped_rows = int(dropped_df["num_rows"].sum())
 
     total_nf_fp_overlaps = sum(c["nf_fingerprint_overlap"] for c in all_subset_checks.values())
@@ -598,7 +595,7 @@ def main() -> None:
 
     total_s = time.time() - t0
     audit = {
-        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+        "generated_utc": datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC"),
         "global_summary": {
             "original_flights": orig_flights,
             "kept_flights": kept_flights,
@@ -631,7 +628,7 @@ def main() -> None:
             "manifest": {
                 "path": str(OUT_MANIFEST_PATH),
                 "size_bytes": OUT_MANIFEST_PATH.stat().st_size,
-                "num_rows": int(len(manifest_check)),
+                "num_rows": len(manifest_check),
                 "num_columns": int(manifest_check.shape[1]),
                 "columns": list(manifest_check.columns),
                 "exact_match_to_kept": manifest_exact,
