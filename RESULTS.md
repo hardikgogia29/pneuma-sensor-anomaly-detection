@@ -211,6 +211,48 @@ Verified via [`src/prod_bench.py`](src/prod_bench.py) (`25` concurrent workers, 
 
 ---
 
+## 5E. Causal Adaptive Weighted Conformal Thresholding ([`src/adaptive_conformal.py`](src/adaptive_conformal.py))
+
+Strictly chronological blind Test streams (**zero Test labels used**) comparing frozen `Val-P95` against **drift-safe EWMA Weighted Conformal (`WC`, `W=200, decay=0.985`, non-alarming buffer gating)** and **Adaptive Conformal Inference (`ACI`, Gibbs & Candès NeurIPS 2021, `α=0.05, γ=0.02`)**:
+
+| Subset / Model | `Frozen Val-P95` (`F1` / `BalAcc` / `Rec` / `FA`) | **`Weighted Conformal`** (`F1` / `BalAcc` / `Rec` / `FA`) | **`ACI Online`** (`F1` / `BalAcc` / `Rec` / `FA`) | `tau` Adaptation (`WC`) |
+|---|---|---|---|---|
+| **`320-HPV` `Kumo-Small` (`ne=4`)** | `0.0082` / `0.4510` / `0.0097` / `3.78` | **`0.2186`** / **`0.7149`** / **`0.9903`** / `19.68` | `0.1117` / `0.5033` / `0.2136` / `7.27` | `0.9948 → 0.1168` |
+| **`320-HPV` `kd_kumo_a05_T2` (ONNX)** | `0.3358` / `0.6074` / `0.2233` / **`0.30`** | `0.3230` / **`0.8224`** / **`0.9612`** / `11.11` | **`0.4984`** / **`0.8204`** / `0.7379` / **`3.41`** | `0.9999 → 0.0036` |
+| **`320-LOW` `kd_ens_a05_T2` (ONNX)** | `0.3379` / `0.5639` / `0.2330` / `4.28` | **`0.6022`** / **`0.6116`** / **`0.7415`** / `21.12` | `0.3916` / `0.5506` / `0.3163` / **`8.77`** | `0.0020 → 0.0003` |
+| **`321-WEAV` `kd_r1_a05_T2` (ONNX)** | `0.1676` / `0.5178` / `0.1224` / **`3.53`** | **`0.3460`** / **`0.5756`** / **`0.4653`** / `12.77` | `0.2222` / `0.5316` / `0.1837` / **`4.89`** | `0.6245 → 0.5361` |
+| **`787-CAC` `kd_hybrid_a05_T2` (ONNX)** | `0.1188` / `0.5036` / `0.0704` / **`1.07`** | **`0.4852`** / **`0.5888`** / **`0.5188`** / `5.78` | `0.2554` / `0.5258` / `0.1808` / **`2.19`** | `0.6279 → 0.5693` |
+
+---
+
+## 5F. Exported Distilled Bundles — Hard-Asserting Tier-2 Stress Scorecard ([`src/export_distill_bundles.py`](src/export_distill_bundles.py))
+
+All 4 manifests exported with full 64-char SHA-256 hashes and verified against thread-safe `src/serve.py` + hard-asserting `src/prod_bench.py` (`25` concurrent workers, unique `flight_id` RSS soak, dropout/flatline/clip/lock guards — **all PASS, `0.0%` error**):
+
+| Subset / Bundle (`SHA-256`) | Throughput | `p50` / `p95` / `p99` | RSS Soak (`300` reqs) | Guards |
+|---|---:|---:|---:|---|
+| **`320-HPV` `kd_kumo_a05_T2`** (`737ad666c543...`, `F=137`) | **`5,426.2 win/s`** | `p99 = 1.4937 ms` | **`-0.64 MB`** (`PASS`) | ORT deterministic |
+| **`320-LOW` `kd_ens_a05_T2`** (`ff9c9757dc70...`, `F=134`) | **`6,683.3 win/s`** | `p99 = 0.9204 ms` | **`-0.57 MB`** (`PASS`) | ORT deterministic |
+| **`321-WEAV` `kd_r1_a05_T2`** (`200d2c4af1de...`, `L=128, F=14`) | **`105.1 win/s`** | `218.81` / `331.03` / `358.41 ms` | **`-13.29 MB`** (`PASS`) | **`4/4 PASS`** |
+| **`787-CAC` `kd_hybrid_a05_T2`** (`29daa3400d1a...`, `L=128, F=20`) | **`125.9 win/s`** | `181.34` / `265.95` / `283.97 ms` | **`-18.72 MB`** (`PASS`) | **`4/4 PASS`** |
+
+---
+
+## 5G. Paced `0.5 Hz` Live Flight Telemetry Simulation ([`src/flight_sim_05hz.py`](src/flight_sim_05hz.py))
+
+Held-out blind Test flights streamed tick-by-tick (`0.5 Hz` cadence = `2,000 ms` SLA budget, `8×` wall-clock pacing `0.25 s`/tick, `dwell=2`) through hardened `/score_window`:
+
+| Subset | Flight ID | Truth | Duration | Decision (`Frozen Val-P95`) | Peak Score | `p50` / `p95` / `p99` (`ms`) | `0.5 Hz` Budget Used |
+|---|---|---|---:|---|---:|---:|---:|
+| `787-CAC` | `sample_012334` | `NORMAL` | `184.3 min` | `CLEARED_NORMAL` (`CORRECT`, 2 `HOLD` suppressed) | `0.70975` | `11.70` / `16.54` / `22.19` | **`1.11%`** (`PASS`) |
+| `787-CAC` | `sample_012338` | `FAULT` | `655.2 min` | `CLEARED_NORMAL` (`MISS`, `7–10` frozen ch flagged) | `0.66056` | `13.48` / `34.73` / `34.74` | **`1.74%`** (`PASS`) |
+| `321-WEAV` | `sample_008052` | `NORMAL` | `148.5 min` | `CLEARED_NORMAL` (`CORRECT`) | `0.52490` | `12.12` / `27.29` / `33.74` | **`1.69%`** (`PASS`) |
+| `321-WEAV` | `sample_007961` | `FAULT` | `147.9 min` | `CLEARED_NORMAL` (`MISS` under frozen `0.610`, peaks `0.664`/`0.609`) | `0.66443` | `11.83` / `35.42` / `48.32` | **`2.42%`** (`PASS`) |
+
+> **Aerospace Takeaway:** Both `MISS` cases occurred right next to the frozen `Val-P95` threshold — directly demonstrating why `src/adaptive_conformal.py` (`WC` lowers `321-WEAV` `tau` `0.625 → 0.536`, lifting `F1` `2.1×`) and sensor-freeze telemetry alerts (`Frozen=7–10 ch` on `sample_012338`) belong together in production.
+
+---
+
 ## 6. Hardened Flight-System Serving & Tier-2 CI/CD Scorecard
 
 Verified on real `manifest_320_diff.json` (`SHA-256: 2a0eaded8e80...`) via [`src/prod_bench.py`](src/prod_bench.py) (automated on every push inside [`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
@@ -222,7 +264,7 @@ Verified on real `manifest_320_diff.json` (`SHA-256: 2a0eaded8e80...`) via [`src
 | **RSS Memory Soak (300 seq reqs)** | `+0.06 MB` delta (`PASS` — zero leak) |
 | **Sensor-Dropout & Security Guards** | `NaN → 422` (`PASS`), flatline ch3 (`PASS`), spike clip (`PASS`), locked threshold (`PASS`), SHA-256 fail-closed (`PASS`) |
 | **Hysteresis `AlarmStateMachine` (`320-DIFF`)** | `dwell=2` cuts `AT (ONNX)` false alarms **`7.16 → 0.38 FA/100FH` (`18.8×`)** |
-| **Code Quality & Tests** | `ruff check src tests` (`0` errors), `pytest tests` (`19/19` passed) |
+| **Code Quality & Tests** | `ruff check src tests` (`0` errors), `pytest tests` (`23/23` passed) |
 
 ---
 

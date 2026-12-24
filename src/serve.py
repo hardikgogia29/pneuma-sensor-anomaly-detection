@@ -19,7 +19,9 @@ import hashlib
 import json
 import math
 import os
+import threading
 import time
+from collections import OrderedDict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -67,7 +69,7 @@ class _FlightAlarmState:
 
 
 class AlarmStateMachine:
-    """Per-flight hysteresis + dwell + cooldown alarm suppressor."""
+    """Thread-safe, bounded-LRU per-flight hysteresis + dwell + cooldown alarm suppressor."""
 
     def __init__(
         self,
@@ -75,39 +77,62 @@ class AlarmStateMachine:
         tau_low: float | None = None,
         dwell_ticks: int = 3,
         cooldown_ticks: int = 0,
+        max_flights: int = 10_000,
     ) -> None:
+        if not math.isfinite(tau_high):
+            raise ValueError(f"tau_high must be finite, got {tau_high!r}")
+        resolved_low = float(tau_low if tau_low is not None else 0.8 * tau_high)
+        if not math.isfinite(resolved_low) or resolved_low > float(tau_high):
+            raise ValueError(f"tau_low ({resolved_low}) must be finite and <= tau_high ({tau_high})")
         self.tau_high = float(tau_high)
-        self.tau_low = float(tau_low if tau_low is not None else 0.8 * tau_high)
+        self.tau_low = resolved_low
         self.dwell_ticks = max(1, dwell_ticks)
         self.cooldown_ticks = max(0, cooldown_ticks)
-        self._states: dict[str, _FlightAlarmState] = {}
+        self.max_flights = max(1, max_flights)
+        self._lock = threading.Lock()
+        self._states: OrderedDict[str, _FlightAlarmState] = OrderedDict()
 
     def update(self, flight_id: str, score: float) -> bool:
-        st = self._states.setdefault(flight_id, _FlightAlarmState())
-        if st.cooldown_remaining > 0:
-            st.cooldown_remaining -= 1
-            st.active = False
-            st.consec_above = 0
-            return False
-
-        if not st.active:
-            if score >= self.tau_high:
-                st.consec_above += 1
-                if st.consec_above >= self.dwell_ticks:
-                    st.active = True
+        with self._lock:
+            st = self._states.get(flight_id)
+            if st is None:
+                st = _FlightAlarmState()
+                self._states[flight_id] = st
+                while len(self._states) > self.max_flights:
+                    self._states.popitem(last=False)
             else:
+                self._states.move_to_end(flight_id)
+
+            if st.cooldown_remaining > 0:
+                st.cooldown_remaining -= 1
+                st.active = False
                 st.consec_above = 0
-        elif score < self.tau_low:
-            st.active = False
-            st.consec_above = 0
-            st.cooldown_remaining = self.cooldown_ticks
-        return st.active
+                return False
+
+            if not st.active:
+                if score >= self.tau_high:
+                    st.consec_above += 1
+                    if st.consec_above >= self.dwell_ticks:
+                        st.active = True
+                else:
+                    st.consec_above = 0
+            elif score < self.tau_low:
+                st.active = False
+                st.consec_above = 0
+                st.cooldown_remaining = self.cooldown_ticks
+            return st.active
 
     def reset(self, flight_id: str | None = None) -> None:
-        if flight_id is None:
-            self._states.clear()
-        else:
-            self._states.pop(flight_id, None)
+        with self._lock:
+            if flight_id is None:
+                self._states.clear()
+            else:
+                self._states.pop(flight_id, None)
+
+    @property
+    def active_flight_count(self) -> int:
+        with self._lock:
+            return len(self._states)
 
 
 class WindowRequest(BaseModel):
@@ -155,41 +180,65 @@ def create_app(
 
     resolved_manifest = manifest_path or os.environ.get("PNEUMA_MANIFEST_PATH")
     manifest_data: dict[str, Any] = {}
-    if resolved_manifest and Path(resolved_manifest).exists():
-        manifest_data = json.loads(Path(resolved_manifest).read_text(encoding="utf-8"))
-        if expected_sha256 is None:
-            expected_sha256 = manifest_data.get("onnx_sha256")
-        if threshold_default is None and manifest_data.get("threshold_p95_val") is not None:
-            state["threshold"] = float(manifest_data["threshold_p95_val"])
+    if resolved_manifest:
+        mp = Path(resolved_manifest)
+        if not mp.exists():
+            state["load_error"] = f"Manifest not found: {mp}"
+        else:
+            try:
+                manifest_data = json.loads(mp.read_text(encoding="utf-8"))
+                if expected_sha256 is None:
+                    expected_sha256 = manifest_data.get("onnx_sha256")
+                if threshold_default is None and manifest_data.get("threshold_p95_val") is not None:
+                    t_val = float(manifest_data["threshold_p95_val"])
+                    if not math.isfinite(t_val):
+                        raise ValueError(f"Non-finite threshold_p95_val in manifest: {t_val!r}")
+                    state["threshold"] = t_val
+            except (OSError, ValueError, TypeError) as exc:
+                state["load_error"] = f"Invalid manifest: {exc}"
 
     resolved = model_path or os.environ.get("PNEUMA_ONNX_PATH") or manifest_data.get("onnx_path")
-    if resolved and Path(resolved).exists() and ort is not None:
-        try:
-            actual_hash = sha256_file(resolved)
-            if expected_sha256 and actual_hash != expected_sha256:
-                raise ValueError(f"ONNX SHA-256 mismatch: expected {expected_sha256[:12]}..., got {actual_hash[:12]}...")
-            sess = build_deterministic_ort_session(resolved, intra_threads=1, inter_threads=1)
-            inp = sess.get_inputs()[0]
-            shape = inp.shape
-            seq_len = int(shape[1]) if isinstance(shape[1], int) else None
-            n_feat = int(shape[2]) if isinstance(shape[2], int) else None
-            state.update(
-                {
-                    "session": sess,
-                    "input_name": inp.name,
-                    "model_path": str(resolved),
-                    "model_sha256": actual_hash,
-                    "seq_len": seq_len,
-                    "n_features": n_feat,
-                }
-            )
-            if seq_len and n_feat and warmup_runs > 0:
-                dummy = np.zeros((1, seq_len, n_feat), dtype=np.float32)
-                for _ in range(warmup_runs):
-                    sess.run(None, {inp.name: dummy})
-            state["warmed_up"] = True
-        except (OSError, ValueError, RuntimeError) as exc:  # fail closed; /readyz reports 503
-            state["load_error"] = str(exc)
+    if state["load_error"] is None and resolved:
+        if not Path(resolved).exists():
+            state["load_error"] = f"ONNX model not found: {resolved}"
+        elif ort is not None:
+            try:
+                actual_hash = sha256_file(resolved)
+                if expected_sha256 and actual_hash != expected_sha256:
+                    raise ValueError(f"ONNX SHA-256 mismatch: expected {expected_sha256[:12]}..., got {actual_hash[:12]}...")
+                sess = build_deterministic_ort_session(resolved, intra_threads=1, inter_threads=1)
+                inp = sess.get_inputs()[0]
+                shape = inp.shape
+                if len(shape) == 2:
+                    input_rank = 2
+                    seq_len = 1
+                    n_feat = int(shape[1]) if isinstance(shape[1], int) else None
+                else:
+                    input_rank = 3
+                    seq_len = int(shape[1]) if isinstance(shape[1], int) else None
+                    n_feat = int(shape[2]) if isinstance(shape[2], int) else None
+                state.update(
+                    {
+                        "session": sess,
+                        "input_name": inp.name,
+                        "input_rank": input_rank,
+                        "model_path": str(resolved),
+                        "model_sha256": actual_hash,
+                        "seq_len": seq_len,
+                        "n_features": n_feat,
+                    }
+                )
+                if seq_len and n_feat and warmup_runs > 0:
+                    dummy = (
+                        np.zeros((1, n_feat), dtype=np.float32)
+                        if input_rank == 2
+                        else np.zeros((1, seq_len, n_feat), dtype=np.float32)
+                    )
+                    for _ in range(warmup_runs):
+                        sess.run(None, {inp.name: dummy})
+                state["warmed_up"] = True
+            except (OSError, ValueError, RuntimeError) as exc:  # fail closed; /readyz reports 503
+                state["load_error"] = str(exc)
 
     alarm_sm = AlarmStateMachine(
         tau_high=state["threshold"],
@@ -214,6 +263,7 @@ def create_app(
             "model_sha256": state["model_sha256"],
             "seq_len": state["seq_len"],
             "n_features": state["n_features"],
+            "threshold": state["threshold"],
             "threshold_locked": not allow_threshold_override,
         }
 
@@ -255,10 +305,12 @@ def create_app(
         arr_clipped = np.clip(arr, -10.0, 10.0)
 
         active_tau = state["threshold"]
-        if allow_threshold_override and req.threshold is not None and math.isfinite(req.threshold):
+        if allow_threshold_override and req.threshold is not None:
+            if not math.isfinite(req.threshold):
+                raise HTTPException(status_code=422, detail="threshold override must be finite.")
             active_tau = float(req.threshold)
 
-        x = np.expand_dims(arr_clipped, axis=0)  # (1, L, F)
+        x = arr_clipped if state.get("input_rank") == 2 else np.expand_dims(arr_clipped, axis=0)
         t0 = time.perf_counter()
         out = state["session"].run(None, {state["input_name"]: x})
         latency_ms = (time.perf_counter() - t0) * 1000.0

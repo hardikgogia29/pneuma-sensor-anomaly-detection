@@ -105,10 +105,10 @@ def run_stress_suite(
         "p99_ms": round(float(np.percentile(lats, 99)), 2),
     }
 
-    # 2. RSS Memory / Leak Soak Test
+    # 2. RSS Memory / Leak Soak Test (unique flight_ids exercise LRU eviction)
     rss_start = _get_rss_mb()
     for i in range(soak_reqs):
-        r = client.post("/score_window", json={"flight_id": "soak_flight", "window": sample_win})
+        r = client.post("/score_window", json={"flight_id": f"soak_flight_{i}", "window": sample_win})
         assert r.status_code == 200
     rss_end = _get_rss_mb()
     rss_delta = round(rss_end - rss_start, 2)
@@ -177,6 +177,14 @@ def run_stress_suite(
     if summary_md is not None:
         with open(summary_md, "a", encoding="utf-8") as f:
             f.write(md + "\n")
+
+    all_ok = (
+        load_stats["error_rate_pct"] == 0.0
+        and bool(soak_stats["pass_no_leak"])
+        and all(bool(v) for v in dropout_stats.values())
+    )
+    if not all_ok:
+        raise RuntimeError(f"Tier-2 production stress suite FAILED: {report}")
     return report
 
 
