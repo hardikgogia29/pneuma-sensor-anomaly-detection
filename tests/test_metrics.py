@@ -11,7 +11,7 @@ def precision_at_recall(labels, scores, target_recall=0.10):
     positives = int(y.sum())
     if positives == 0:
         return 0.0
-    required = max(1, int(math.ceil(target_recall * positives)))
+    required = max(1, math.ceil(target_recall * positives))
     order = np.argsort(-s, kind="stable")
     y_sorted = y[order]
     s_sorted = s[order]
