@@ -48,8 +48,10 @@ def test_static_dft_recovers_exact_sine_peak():
 
 def test_losses_finite_and_backprop_gradients_exist():
     torch.manual_seed(42)
-    z1 = torch.nn.functional.normalize(torch.randn(16, 32, requires_grad=True), dim=-1)
-    z2 = torch.nn.functional.normalize(torch.randn(16, 32, requires_grad=True), dim=-1)
+    raw1 = torch.randn(16, 32, requires_grad=True)
+    raw2 = torch.randn(16, 32, requires_grad=True)
+    z1 = torch.nn.functional.normalize(raw1, dim=-1)
+    z2 = torch.nn.functional.normalize(raw2, dim=-1)
     logits = torch.randn(16, requires_grad=True)
     y = torch.tensor([0, 1] * 8, dtype=torch.float32)
     pw = torch.tensor([1.0])
@@ -68,8 +70,8 @@ def test_losses_finite_and_backprop_gradients_exist():
         assert torch.isfinite(loss), f"Non-finite loss: {loss}"
     total = sum(losses)
     total.backward()
-    assert z1.grad is not None and torch.isfinite(z1.grad).all()
-    assert z2.grad is not None and torch.isfinite(z2.grad).all()
+    assert raw1.grad is not None and torch.isfinite(raw1.grad).all()
+    assert raw2.grad is not None and torch.isfinite(raw2.grad).all()
     assert logits.grad is not None and torch.isfinite(logits.grad).all()
 
 
