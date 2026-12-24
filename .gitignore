@@ -1,0 +1,36 @@
+# Data & upstream reference clone
+data/
+Pneuma/
+*.tsfile
+*.parquet
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.zip
+
+# Model artifacts & experiment outputs
+checkpoints/
+logs/
+results/
+*.pt
+*.pth
+*.onnx
+*.ckpt
+eda_summary.json
+
+# Python / Conda / Jupyter
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.ipynb_checkpoints/
+
+# Secrets / local IDE
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

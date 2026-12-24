@@ -1,0 +1,5589 @@
+{
+  "inventory": {
+    "subset": "787-CAC",
+    "elapsed_s": 25.34,
+    "schema": [
+      {
+        "name": "time",
+        "type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "col_0",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "alt_std",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "caslcac1oupresmp_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "caslcac1outempmp_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "caslcac1rpmpm_ctl_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "caslcac1surgemp_c_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "caslcac2oupresmp_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "caslcac2outempmp_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "caslcac2rpmpm_ctl_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "caslcac2surgemp_c_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "caslpackcotempmp_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "casrcac1oupresmp_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "casrcac1outempmp_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "casrcac1rpmpm_ctl_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "casrcac1surgemp_c_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "casrcac2oupresmp_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "casrcac2outempmp_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "casrcac2rpmpm_ctl_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "casrcac2surgemp_c_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "casrpackcotempmp_01",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "flight_phase",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "ias",
+        "type": "float",
+        "nullable": true
+      },
+      {
+        "name": "flight_id",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "label",
+        "type": "int8",
+        "nullable": true
+      }
+    ],
+    "pneuma_b787_tuple_audit": {
+      "tuple_len": 20,
+      "unique_len": 20,
+      "duplicate_entries": {},
+      "missing_from_parquet": [],
+      "non_sensor_parquet_cols": [
+        "time",
+        "col_0",
+        "flight_phase",
+        "flight_id",
+        "label"
+      ],
+      "note": "All 20 entries in _B787 are unique; caslcac2* vs casrcac2* share near-identical names differing only in l vs r."
+    },
+    "shards": [
+      {
+        "shard": "normal_shard_00.parquet",
+        "label": "normal",
+        "bytes": 883887123,
+        "size_mb": 883.89,
+        "num_row_groups": 1145,
+        "num_unique_flights": 1145,
+        "num_rows": 22391408
+      },
+      {
+        "shard": "normal_shard_01.parquet",
+        "label": "normal",
+        "bytes": 891839404,
+        "size_mb": 891.84,
+        "num_row_groups": 1144,
+        "num_unique_flights": 1144,
+        "num_rows": 22484960
+      },
+      {
+        "shard": "normal_shard_02.parquet",
+        "label": "normal",
+        "bytes": 871697008,
+        "size_mb": 871.7,
+        "num_row_groups": 1144,
+        "num_unique_flights": 1144,
+        "num_rows": 22117471
+      },
+      {
+        "shard": "normal_shard_03.parquet",
+        "label": "normal",
+        "bytes": 865948257,
+        "size_mb": 865.95,
+        "num_row_groups": 1144,
+        "num_unique_flights": 1144,
+        "num_rows": 21665802
+      },
+      {
+        "shard": "normal_shard_04.parquet",
+        "label": "normal",
+        "bytes": 877914764,
+        "size_mb": 877.91,
+        "num_row_groups": 1144,
+        "num_unique_flights": 1144,
+        "num_rows": 21896752
+      },
+      {
+        "shard": "normal_shard_05.parquet",
+        "label": "normal",
+        "bytes": 871983681,
+        "size_mb": 871.98,
+        "num_row_groups": 1144,
+        "num_unique_flights": 1144,
+        "num_rows": 21889792
+      },
+      {
+        "shard": "normal_shard_06.parquet",
+        "label": "normal",
+        "bytes": 885095848,
+        "size_mb": 885.1,
+        "num_row_groups": 1144,
+        "num_unique_flights": 1144,
+        "num_rows": 22337904
+      },
+      {
+        "shard": "normal_shard_07.parquet",
+        "label": "normal",
+        "bytes": 856447018,
+        "size_mb": 856.45,
+        "num_row_groups": 1144,
+        "num_unique_flights": 1144,
+        "num_rows": 21525424
+      },
+      {
+        "shard": "fault_warning_shard_00.parquet",
+        "label": "fault_warning",
+        "bytes": 636351427,
+        "size_mb": 636.35,
+        "num_row_groups": 797,
+        "num_unique_flights": 797,
+        "num_rows": 16278624
+      },
+      {
+        "shard": "fault_warning_shard_01.parquet",
+        "label": "fault_warning",
+        "bytes": 626060079,
+        "size_mb": 626.06,
+        "num_row_groups": 797,
+        "num_unique_flights": 797,
+        "num_rows": 15848815
+      },
+      {
+        "shard": "fault_warning_shard_02.parquet",
+        "label": "fault_warning",
+        "bytes": 649433141,
+        "size_mb": 649.43,
+        "num_row_groups": 796,
+        "num_unique_flights": 796,
+        "num_rows": 16515360
+      },
+      {
+        "shard": "fault_warning_shard_03.parquet",
+        "label": "fault_warning",
+        "bytes": 624850589,
+        "size_mb": 624.85,
+        "num_row_groups": 796,
+        "num_unique_flights": 796,
+        "num_rows": 15897168
+      }
+    ],
+    "total_shards": 12,
+    "total_parquet_mb": 9541.51,
+    "total_parquet_gb": 9.5415,
+    "total_rows": 240849480,
+    "total_flights": 12339,
+    "normal_flights": 9153,
+    "fault_warning_flights": 3186,
+    "fault_rate_pct": 25.82,
+    "flight_id_overlap_count": 0,
+    "row_group_equals_flight_everywhere": true,
+    "ordinal_stats": {
+      "normal": {
+        "count": 9153,
+        "min": 1.0,
+        "p01": 92.52,
+        "p05": 458.6,
+        "p25": 2470.0,
+        "median": 5833.0,
+        "mean": 5747.586365126188,
+        "std": 3551.561133644136,
+        "p75": 8948.0,
+        "p95": 11176.4,
+        "p99": 12046.48,
+        "max": 12334.0
+      },
+      "fault_warning": {
+        "count": 3186,
+        "min": 2006.0,
+        "p01": 2119.85,
+        "p05": 2382.0,
+        "p25": 4331.25,
+        "median": 7813.0,
+        "mean": 7383.544256120527,
+        "std": 3304.8784598860043,
+        "p75": 10528.0,
+        "p95": 12123.75,
+        "p99": 12294.15,
+        "max": 12339.0
+      },
+      "normal_before_first_fault": 2005,
+      "normal_before_first_fault_pct": 21.91
+    },
+    "pneuma_70_10_20_split_audit": {
+      "normal": {
+        "count": 9153,
+        "train_n": 6407,
+        "val_n": 915,
+        "test_n": 1831,
+        "train_ord_range": [
+          1,
+          8067
+        ],
+        "val_ord_range": [
+          8068,
+          9497
+        ],
+        "test_ord_range": [
+          9498,
+          12334
+        ]
+      },
+      "fault_warning": {
+        "count": 3186,
+        "train_n": 2230,
+        "val_n": 318,
+        "test_n": 638,
+        "train_ord_range": [
+          2006,
+          9645
+        ],
+        "val_ord_range": [
+          9646,
+          11333
+        ],
+        "test_ord_range": [
+          11334,
+          12339
+        ]
+      }
+    },
+    "row_count_and_duration_min": {
+      "normal_rows": {
+        "count": 9153,
+        "min": 2752.0,
+        "p01": 5320.32,
+        "p05": 6704.0,
+        "p25": 8800.0,
+        "median": 15360.0,
+        "mean": 19262.48366655741,
+        "std": 12278.673545204276,
+        "p75": 31680.0,
+        "p95": 42256.0,
+        "p99": 46256.0,
+        "max": 57728.0
+      },
+      "fault_warning_rows": {
+        "count": 3186,
+        "min": 2752.0,
+        "p01": 5072.0,
+        "p05": 6784.0,
+        "p25": 8848.0,
+        "median": 15176.0,
+        "mean": 20257.36566227244,
+        "std": 12858.187238205406,
+        "p75": 32352.0,
+        "p95": 42348.0,
+        "p99": 46242.4,
+        "max": 56880.0
+      },
+      "normal_dur_min": {
+        "count": 9153,
+        "min": 45.85,
+        "p01": 88.65533333333333,
+        "p05": 111.71666666666667,
+        "p25": 146.65,
+        "median": 255.98333333333332,
+        "mean": 321.0247277759568,
+        "std": 204.64455908673793,
+        "p75": 527.9833333333333,
+        "p95": 704.25,
+        "p99": 770.9166666666666,
+        "max": 962.1166666666667
+      },
+      "fault_warning_dur_min": {
+        "count": 3186,
+        "min": 45.85,
+        "p01": 84.51666666666667,
+        "p05": 113.05,
+        "p25": 147.45,
+        "median": 252.91666666666669,
+        "mean": 337.60609437120735,
+        "std": 214.30312063675672,
+        "p75": 539.1833333333333,
+        "p95": 705.7833333333333,
+        "p99": 770.69,
+        "max": 947.9833333333333
+      },
+      "duration_cohens_d": 0.08,
+      "duration_ks": 0.0662
+    },
+    "full_cohort_phase_occupancy_pct": {
+      "normal": {
+        "0": 0.4953,
+        "1": 0.7229,
+        "2": 3.8742,
+        "3": 0.209,
+        "4": 0.4123,
+        "5": 6.8209,
+        "6": 69.9168,
+        "7": 1.8044,
+        "8": 8.9855,
+        "9": 2.0413,
+        "10": 0.9961,
+        "11": 0.0434,
+        "12": 0.2818,
+        "13": 3.3843,
+        "15": 0.0117
+      },
+      "fault_warning": {
+        "0": 0.4765,
+        "1": 0.7179,
+        "2": 3.5799,
+        "3": 0.2023,
+        "4": 0.3928,
+        "5": 6.5793,
+        "6": 71.0692,
+        "7": 1.7179,
+        "8": 8.5757,
+        "9": 1.9653,
+        "10": 0.9634,
+        "11": 0.0406,
+        "12": 0.2633,
+        "13": 3.4347,
+        "15": 0.0213
+      }
+    },
+    "fractional_phase_rows_pct": {
+      "normal": 0.0,
+      "fault_warning": 0.0
+    },
+    "full_cohort_b787_windows_attrition": {
+      "seq_len": 2920,
+      "normal_eligible": 9041,
+      "normal_eligible_pct": 98.78,
+      "fault_eligible": 3169,
+      "fault_eligible_pct": 99.47,
+      "normal_drop_reasons": {
+        "missing_10->11": 81,
+        "missing_9->10": 74,
+        "missing_5->6": 19,
+        "missing_0->1": 7,
+        "missing_1->2": 7,
+        "missing_11->12": 7,
+        "short_9->10": 6,
+        "short_8->9": 3,
+        "short_0->1": 3,
+        "missing_8->9": 2,
+        "short_2->3": 1,
+        "short_3->4": 1,
+        "missing_2->3": 1,
+        "missing_3->4": 1,
+        "missing_4->5": 1
+      },
+      "fault_drop_reasons": {
+        "missing_5->6": 12,
+        "missing_10->11": 4,
+        "missing_11->12": 4,
+        "missing_9->10": 2,
+        "short_9->10": 2,
+        "missing_8->9": 1,
+        "short_0->1": 1,
+        "short_8->9": 1
+      },
+      "forecast_anchors_eligible_pct": {
+        "predict_2_3": {
+          "normal_pct": 99.98,
+          "fault_pct": 100.0
+        },
+        "predict_4_5": {
+          "normal_pct": 99.99,
+          "fault_pct": 100.0
+        },
+        "predict_5_6": {
+          "normal_pct": 99.79,
+          "fault_pct": 99.62
+        },
+        "predict_8_9": {
+          "normal_pct": 99.98,
+          "fault_pct": 99.97
+        }
+      }
+    }
+  },
+  "sample_25v25": [
+    {
+      "flight_id": "sample_000001",
+      "label": "normal",
+      "ordinal": 1,
+      "rows": 20368,
+      "shard": "normal_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_000382",
+      "label": "normal",
+      "ordinal": 382,
+      "rows": 14448,
+      "shard": "normal_shard_05.parquet"
+    },
+    {
+      "flight_id": "sample_000763",
+      "label": "normal",
+      "ordinal": 763,
+      "rows": 19104,
+      "shard": "normal_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_001145",
+      "label": "normal",
+      "ordinal": 1145,
+      "rows": 43456,
+      "shard": "normal_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_001526",
+      "label": "normal",
+      "ordinal": 1526,
+      "rows": 9696,
+      "shard": "normal_shard_05.parquet"
+    },
+    {
+      "flight_id": "sample_001907",
+      "label": "normal",
+      "ordinal": 1907,
+      "rows": 8176,
+      "shard": "normal_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_002470",
+      "label": "normal",
+      "ordinal": 2470,
+      "rows": 7824,
+      "shard": "normal_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_002955",
+      "label": "normal",
+      "ordinal": 2955,
+      "rows": 14624,
+      "shard": "normal_shard_05.parquet"
+    },
+    {
+      "flight_id": "sample_003611",
+      "label": "normal",
+      "ordinal": 3611,
+      "rows": 5072,
+      "shard": "normal_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_004126",
+      "label": "normal",
+      "ordinal": 4126,
+      "rows": 7552,
+      "shard": "normal_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_004858",
+      "label": "normal",
+      "ordinal": 4858,
+      "rows": 19104,
+      "shard": "normal_shard_05.parquet"
+    },
+    {
+      "flight_id": "sample_005407",
+      "label": "normal",
+      "ordinal": 5407,
+      "rows": 15840,
+      "shard": "normal_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_005833",
+      "label": "normal",
+      "ordinal": 5833,
+      "rows": 33680,
+      "shard": "normal_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_006214",
+      "label": "normal",
+      "ordinal": 6214,
+      "rows": 23680,
+      "shard": "normal_shard_05.parquet"
+    },
+    {
+      "flight_id": "sample_006749",
+      "label": "normal",
+      "ordinal": 6749,
+      "rows": 25568,
+      "shard": "normal_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_007237",
+      "label": "normal",
+      "ordinal": 7237,
+      "rows": 37328,
+      "shard": "normal_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_007684",
+      "label": "normal",
+      "ordinal": 7684,
+      "rows": 29472,
+      "shard": "normal_shard_05.parquet"
+    },
+    {
+      "flight_id": "sample_008191",
+      "label": "normal",
+      "ordinal": 8191,
+      "rows": 21248,
+      "shard": "normal_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_008948",
+      "label": "normal",
+      "ordinal": 8948,
+      "rows": 35888,
+      "shard": "normal_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_009392",
+      "label": "normal",
+      "ordinal": 9392,
+      "rows": 6976,
+      "shard": "normal_shard_05.parquet"
+    },
+    {
+      "flight_id": "sample_009941",
+      "label": "normal",
+      "ordinal": 9941,
+      "rows": 40448,
+      "shard": "normal_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_010366",
+      "label": "normal",
+      "ordinal": 10366,
+      "rows": 24832,
+      "shard": "normal_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_010812",
+      "label": "normal",
+      "ordinal": 10812,
+      "rows": 8064,
+      "shard": "normal_shard_05.parquet"
+    },
+    {
+      "flight_id": "sample_011310",
+      "label": "normal",
+      "ordinal": 11310,
+      "rows": 17952,
+      "shard": "normal_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_012334",
+      "label": "normal",
+      "ordinal": 12334,
+      "rows": 11056,
+      "shard": "normal_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_002006",
+      "label": "fault_warning",
+      "ordinal": 2006,
+      "rows": 16384,
+      "shard": "fault_warning_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_002328",
+      "label": "fault_warning",
+      "ordinal": 2328,
+      "rows": 16448,
+      "shard": "fault_warning_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_002904",
+      "label": "fault_warning",
+      "ordinal": 2904,
+      "rows": 40048,
+      "shard": "fault_warning_shard_01.parquet"
+    },
+    {
+      "flight_id": "sample_003191",
+      "label": "fault_warning",
+      "ordinal": 3191,
+      "rows": 10912,
+      "shard": "fault_warning_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_003523",
+      "label": "fault_warning",
+      "ordinal": 3523,
+      "rows": 15040,
+      "shard": "fault_warning_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_004027",
+      "label": "fault_warning",
+      "ordinal": 4027,
+      "rows": 28368,
+      "shard": "fault_warning_shard_03.parquet"
+    },
+    {
+      "flight_id": "sample_004331",
+      "label": "fault_warning",
+      "ordinal": 4331,
+      "rows": 13280,
+      "shard": "fault_warning_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_004570",
+      "label": "fault_warning",
+      "ordinal": 4570,
+      "rows": 52768,
+      "shard": "fault_warning_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_004908",
+      "label": "fault_warning",
+      "ordinal": 4908,
+      "rows": 19568,
+      "shard": "fault_warning_shard_01.parquet"
+    },
+    {
+      "flight_id": "sample_005350",
+      "label": "fault_warning",
+      "ordinal": 5350,
+      "rows": 48880,
+      "shard": "fault_warning_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_006569",
+      "label": "fault_warning",
+      "ordinal": 6569,
+      "rows": 8128,
+      "shard": "fault_warning_shard_03.parquet"
+    },
+    {
+      "flight_id": "sample_006865",
+      "label": "fault_warning",
+      "ordinal": 6865,
+      "rows": 7840,
+      "shard": "fault_warning_shard_03.parquet"
+    },
+    {
+      "flight_id": "sample_007804",
+      "label": "fault_warning",
+      "ordinal": 7804,
+      "rows": 18304,
+      "shard": "fault_warning_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_008222",
+      "label": "fault_warning",
+      "ordinal": 8222,
+      "rows": 8416,
+      "shard": "fault_warning_shard_01.parquet"
+    },
+    {
+      "flight_id": "sample_008437",
+      "label": "fault_warning",
+      "ordinal": 8437,
+      "rows": 17952,
+      "shard": "fault_warning_shard_01.parquet"
+    },
+    {
+      "flight_id": "sample_008706",
+      "label": "fault_warning",
+      "ordinal": 8706,
+      "rows": 29344,
+      "shard": "fault_warning_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_009239",
+      "label": "fault_warning",
+      "ordinal": 9239,
+      "rows": 18400,
+      "shard": "fault_warning_shard_03.parquet"
+    },
+    {
+      "flight_id": "sample_009715",
+      "label": "fault_warning",
+      "ordinal": 9715,
+      "rows": 8112,
+      "shard": "fault_warning_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_010519",
+      "label": "fault_warning",
+      "ordinal": 10519,
+      "rows": 35232,
+      "shard": "fault_warning_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_011282",
+      "label": "fault_warning",
+      "ordinal": 11282,
+      "rows": 13456,
+      "shard": "fault_warning_shard_01.parquet"
+    },
+    {
+      "flight_id": "sample_011540",
+      "label": "fault_warning",
+      "ordinal": 11540,
+      "rows": 41648,
+      "shard": "fault_warning_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_011797",
+      "label": "fault_warning",
+      "ordinal": 11797,
+      "rows": 13824,
+      "shard": "fault_warning_shard_02.parquet"
+    },
+    {
+      "flight_id": "sample_011958",
+      "label": "fault_warning",
+      "ordinal": 11958,
+      "rows": 6464,
+      "shard": "fault_warning_shard_03.parquet"
+    },
+    {
+      "flight_id": "sample_012157",
+      "label": "fault_warning",
+      "ordinal": 12157,
+      "rows": 7360,
+      "shard": "fault_warning_shard_00.parquet"
+    },
+    {
+      "flight_id": "sample_012339",
+      "label": "fault_warning",
+      "ordinal": 12339,
+      "rows": 41728,
+      "shard": "fault_warning_shard_01.parquet"
+    }
+  ],
+  "quality": {
+    "n_sampled_per_class": 250,
+    "n_pooled_per_class": 80,
+    "pooled_rows_normal": 1598912,
+    "pooled_rows_fault": 1717840,
+    "dt_median_ms_all": 1000.0,
+    "dt_non1s_total": 8,
+    "col0_null_frac_mean": 1.0,
+    "sensor_max_null_frac": 0.0,
+    "exact_duplicate_col_pairs_in_first10": [],
+    "zero_spike_per10k_mean": {
+      "normal": {
+        "alt_std": 0.025,
+        "ias": 0.0,
+        "caslcac1oupresmp_01": 0.0,
+        "caslcac1outempmp_01": 0.0,
+        "caslcac1rpmpm_ctl_01": 0.101,
+        "caslcac1surgemp_c_01": 0.367,
+        "caslcac2oupresmp_01": 0.0,
+        "caslcac2outempmp_01": 0.0,
+        "caslcac2rpmpm_ctl_01": 0.214,
+        "caslcac2surgemp_c_01": 0.142,
+        "caslpackcotempmp_01": 0.373,
+        "casrcac1oupresmp_01": 0.001,
+        "casrcac1outempmp_01": 0.001,
+        "casrcac1rpmpm_ctl_01": 0.083,
+        "casrcac1surgemp_c_01": 0.165,
+        "casrcac2oupresmp_01": 0.001,
+        "casrcac2outempmp_01": 0.001,
+        "casrcac2rpmpm_ctl_01": 0.318,
+        "casrcac2surgemp_c_01": 0.075,
+        "casrpackcotempmp_01": 0.667
+      },
+      "fault_warning": {
+        "alt_std": 0.044,
+        "ias": 0.0,
+        "caslcac1oupresmp_01": 0.0,
+        "caslcac1outempmp_01": 0.0,
+        "caslcac1rpmpm_ctl_01": 0.131,
+        "caslcac1surgemp_c_01": 0.328,
+        "caslcac2oupresmp_01": 0.0,
+        "caslcac2outempmp_01": 0.0,
+        "caslcac2rpmpm_ctl_01": 0.142,
+        "caslcac2surgemp_c_01": 0.103,
+        "caslpackcotempmp_01": 0.669,
+        "casrcac1oupresmp_01": 0.009,
+        "casrcac1outempmp_01": 0.009,
+        "casrcac1rpmpm_ctl_01": 0.09,
+        "casrcac1surgemp_c_01": 0.15,
+        "casrcac2oupresmp_01": 0.009,
+        "casrcac2outempmp_01": 0.009,
+        "casrcac2rpmpm_ctl_01": 0.271,
+        "casrcac2surgemp_c_01": 0.02,
+        "casrpackcotempmp_01": 0.141
+      }
+    },
+    "frozen_or_offline_cac_rates": {
+      "normal": {
+        "flights_with_any_frozen_cas_pct": 28.4,
+        "flights_with_airborne_offline_cac_pct": 30.8,
+        "per_cac": {
+          "L1": {
+            "frozen_pct": 2.0,
+            "air_rpm0_gt5pct_flights_pct": 2.4,
+            "air_srg95_mean_pct": 0.755,
+            "air_temp_max_mean": 152.42
+          },
+          "L2": {
+            "frozen_pct": 1.6,
+            "air_rpm0_gt5pct_flights_pct": 2.4,
+            "air_srg95_mean_pct": 0.718,
+            "air_temp_max_mean": 152.28
+          },
+          "R1": {
+            "frozen_pct": 26.0,
+            "air_rpm0_gt5pct_flights_pct": 24.4,
+            "air_srg95_mean_pct": 1.373,
+            "air_temp_max_mean": 119.17
+          },
+          "R2": {
+            "frozen_pct": 26.4,
+            "air_rpm0_gt5pct_flights_pct": 27.2,
+            "air_srg95_mean_pct": 0.702,
+            "air_temp_max_mean": 118.56
+          }
+        }
+      },
+      "fault_warning": {
+        "flights_with_any_frozen_cas_pct": 35.2,
+        "flights_with_airborne_offline_cac_pct": 36.4,
+        "per_cac": {
+          "L1": {
+            "frozen_pct": 3.2,
+            "air_rpm0_gt5pct_flights_pct": 3.6,
+            "air_srg95_mean_pct": 0.865,
+            "air_temp_max_mean": 152.15
+          },
+          "L2": {
+            "frozen_pct": 1.6,
+            "air_rpm0_gt5pct_flights_pct": 2.4,
+            "air_srg95_mean_pct": 0.51,
+            "air_temp_max_mean": 152.86
+          },
+          "R1": {
+            "frozen_pct": 31.2,
+            "air_rpm0_gt5pct_flights_pct": 31.6,
+            "air_srg95_mean_pct": 0.456,
+            "air_temp_max_mean": 114.02
+          },
+          "R2": {
+            "frozen_pct": 31.6,
+            "air_rpm0_gt5pct_flights_pct": 32.0,
+            "air_srg95_mean_pct": 0.244,
+            "air_temp_max_mean": 113.24
+          }
+        }
+      }
+    }
+  },
+  "sensor_stats": {
+    "alt_std": {
+      "short_name": "alt_std",
+      "normal": {
+        "count": 1598912,
+        "min": -553.6561279296875,
+        "p01": -181.0959930419922,
+        "p05": 210.76141357421875,
+        "p25": 27690.693359375,
+        "median": 35995.546875,
+        "mean": 29726.95629673977,
+        "std": 12621.322527090919,
+        "p75": 37997.3359375,
+        "p95": 40094.98828125,
+        "p99": 40109.8828125,
+        "max": 41166.5859375,
+        "skew": -1.4411525909394196,
+        "kurtosis_excess": 0.5575212041681938
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": -315.77801513671875,
+        "p01": -128.3295281982422,
+        "p05": 216.69969177246094,
+        "p25": 29286.64453125,
+        "median": 35098.1015625,
+        "mean": 29788.120786139887,
+        "std": 12523.845082551701,
+        "p75": 37997.125,
+        "p95": 39103.28125,
+        "p99": 41097.4609375,
+        "max": 41149.48046875,
+        "skew": -1.48927072153029,
+        "kurtosis_excess": 0.6888005462060094
+      },
+      "timestep_effect": {
+        "cohens_d": 0.0049,
+        "ks": 0.0321,
+        "auroc": 0.5081,
+        "mutual_info": 0.04309
+      },
+      "flight_level_effect": {
+        "mean_d": -0.0355,
+        "mean_ks": 0.1,
+        "mean_auroc": 0.5028,
+        "std_d": -0.1131,
+        "std_auroc": 0.5345,
+        "p99_d": -0.1336,
+        "p99_auroc": 0.5525
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.0718,
+          "ks": 0.0944,
+          "auroc": 0.5031
+        },
+        "climb_5": {
+          "d": 0.0519,
+          "ks": 0.0434,
+          "auroc": 0.5167
+        },
+        "cruise_6": {
+          "d": -0.0244,
+          "ks": 0.0457,
+          "auroc": 0.5193
+        },
+        "descent_8": {
+          "d": -0.1243,
+          "ks": 0.0588,
+          "auroc": 0.5367
+        },
+        "approach_9_12": {
+          "d": -0.1898,
+          "ks": 0.0915,
+          "auroc": 0.5431
+        }
+      }
+    },
+    "ias": {
+      "short_name": "ias",
+      "normal": {
+        "count": 1598912,
+        "min": 30.0,
+        "p01": 30.0,
+        "p05": 30.0,
+        "p25": 261.6348876953125,
+        "median": 274.3317565917969,
+        "mean": 255.13175471464925,
+        "std": 71.38607266307412,
+        "p75": 289.8331604003906,
+        "p95": 309.7616714477539,
+        "p99": 320.05412139892576,
+        "max": 339.92364501953125,
+        "skew": -2.4629243074580685,
+        "kurtosis_excess": 4.974599132899529
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 30.0,
+        "p01": 30.0,
+        "p05": 30.0,
+        "p25": 262.7866668701172,
+        "median": 275.3415832519531,
+        "mean": 256.5403571734624,
+        "std": 71.4304646272278,
+        "p75": 290.92730712890625,
+        "p95": 309.91174468994143,
+        "p99": 320.9335372924804,
+        "max": 338.1409606933594,
+        "skew": -2.4889164076859083,
+        "kurtosis_excess": 5.104090626259266
+      },
+      "timestep_effect": {
+        "cohens_d": 0.0197,
+        "ks": 0.0423,
+        "auroc": 0.5162,
+        "mutual_info": 0.01317
+      },
+      "flight_level_effect": {
+        "mean_d": 0.0697,
+        "mean_ks": 0.048,
+        "mean_auroc": 0.5121,
+        "std_d": 0.0197,
+        "std_auroc": 0.5042,
+        "p99_d": 0.1263,
+        "p99_auroc": 0.5193
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": 0.0051,
+          "ks": 0.0007,
+          "auroc": 0.5002
+        },
+        "climb_5": {
+          "d": 0.1083,
+          "ks": 0.0583,
+          "auroc": 0.5362
+        },
+        "cruise_6": {
+          "d": 0.0747,
+          "ks": 0.0537,
+          "auroc": 0.5223
+        },
+        "descent_8": {
+          "d": -0.0279,
+          "ks": 0.0556,
+          "auroc": 0.5007
+        },
+        "approach_9_12": {
+          "d": 0.0112,
+          "ks": 0.0497,
+          "auroc": 0.5148
+        }
+      }
+    },
+    "caslcac1oupresmp_01": {
+      "short_name": "L1_pres",
+      "normal": {
+        "count": 1598912,
+        "min": 12.425000190734863,
+        "p01": 14.4375,
+        "p05": 14.637499809265137,
+        "p25": 15.387499809265137,
+        "median": 16.412500381469727,
+        "mean": 17.49940271234391,
+        "std": 3.064484857775588,
+        "p75": 18.537500381469727,
+        "p95": 23.850000381469727,
+        "p99": 28.537500381469727,
+        "max": 33.70000076293945,
+        "skew": 1.6635563111629161,
+        "kurtosis_excess": 2.858105015054263
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 3.987499952316284,
+        "p01": 4.587500095367432,
+        "p05": 14.675000190734863,
+        "p25": 15.862500190734863,
+        "median": 16.75,
+        "mean": 17.74721022688884,
+        "std": 3.5816952466528402,
+        "p75": 18.899999618530273,
+        "p95": 24.537500381469727,
+        "p99": 29.362499237060547,
+        "max": 33.20000076293945,
+        "skew": 0.3723517874317785,
+        "kurtosis_excess": 3.5905956305444615
+      },
+      "timestep_effect": {
+        "cohens_d": 0.0741,
+        "ks": 0.1091,
+        "auroc": 0.5567,
+        "mutual_info": 0.03143
+      },
+      "flight_level_effect": {
+        "mean_d": 0.032,
+        "mean_ks": 0.1,
+        "mean_auroc": 0.5223,
+        "std_d": 0.1216,
+        "std_auroc": 0.5371,
+        "p99_d": 0.1569,
+        "p99_auroc": 0.5765
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": 0.1128,
+          "ks": 0.088,
+          "auroc": 0.528
+        },
+        "climb_5": {
+          "d": 0.1445,
+          "ks": 0.0583,
+          "auroc": 0.5343
+        },
+        "cruise_6": {
+          "d": 0.0776,
+          "ks": 0.1393,
+          "auroc": 0.5859
+        },
+        "descent_8": {
+          "d": 0.3436,
+          "ks": 0.1827,
+          "auroc": 0.6212
+        },
+        "approach_9_12": {
+          "d": 0.2327,
+          "ks": 0.1625,
+          "auroc": 0.5839
+        }
+      }
+    },
+    "caslcac1outempmp_01": {
+      "short_name": "L1_temp",
+      "normal": {
+        "count": 1598912,
+        "min": 36.400001525878906,
+        "p01": 60.79999923706055,
+        "p05": 67.2750015258789,
+        "p25": 120.55000305175781,
+        "median": 127.17500305175781,
+        "mean": 122.25132331915711,
+        "std": 24.11064243334633,
+        "p75": 137.1999969482422,
+        "p95": 152.3000030517578,
+        "p99": 162.8000030517578,
+        "max": 187.0749969482422,
+        "skew": -1.058093358250711,
+        "kurtosis_excess": 0.674645145091715
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 22.5,
+        "p01": 26.850000381469727,
+        "p05": 73.69999694824219,
+        "p25": 121.3499984741211,
+        "median": 131.10000610351562,
+        "mean": 127.16817523529448,
+        "std": 24.564724679785204,
+        "p75": 142.3000030517578,
+        "p95": 157.25,
+        "p99": 164.3000030517578,
+        "max": 252.9250030517578,
+        "skew": -1.6508867756947136,
+        "kurtosis_excess": 3.7934873370813493
+      },
+      "timestep_effect": {
+        "cohens_d": 0.2019,
+        "ks": 0.1156,
+        "auroc": 0.5723,
+        "mutual_info": 0.03657
+      },
+      "flight_level_effect": {
+        "mean_d": 0.0244,
+        "mean_ks": 0.116,
+        "mean_auroc": 0.5343,
+        "std_d": -0.1643,
+        "std_auroc": 0.5441,
+        "p99_d": -0.0346,
+        "p99_auroc": 0.5285
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.0324,
+          "ks": 0.0393,
+          "auroc": 0.5056
+        },
+        "climb_5": {
+          "d": 0.1902,
+          "ks": 0.0735,
+          "auroc": 0.5466
+        },
+        "cruise_6": {
+          "d": 0.2488,
+          "ks": 0.1366,
+          "auroc": 0.5875
+        },
+        "descent_8": {
+          "d": 0.2884,
+          "ks": 0.1403,
+          "auroc": 0.5892
+        },
+        "approach_9_12": {
+          "d": 0.2066,
+          "ks": 0.1166,
+          "auroc": 0.5608
+        }
+      }
+    },
+    "caslcac1rpmpm_ctl_01": {
+      "short_name": "L1_rpm",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 31250.0,
+        "median": 34592.0,
+        "mean": 31237.014882205243,
+        "std": 9023.775560459408,
+        "p75": 35736.0,
+        "p95": 37591.0,
+        "p99": 39243.0,
+        "max": 41562.0,
+        "skew": -2.5411083887936696,
+        "kurtosis_excess": 5.944707310323071
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 20503.0,
+        "p25": 32914.0,
+        "median": 34782.0,
+        "mean": 32726.843101802264,
+        "std": 6778.6922591064085,
+        "p75": 36126.0,
+        "p95": 38275.0,
+        "p99": 39291.0,
+        "max": 40523.0,
+        "skew": -3.062516413032938,
+        "kurtosis_excess": 11.213064536751938
+      },
+      "timestep_effect": {
+        "cohens_d": 0.1876,
+        "ks": 0.0678,
+        "auroc": 0.5436,
+        "mutual_info": 0.02352
+      },
+      "flight_level_effect": {
+        "mean_d": -0.0398,
+        "mean_ks": 0.12,
+        "mean_auroc": 0.523,
+        "std_d": -0.2056,
+        "std_auroc": 0.555,
+        "p99_d": -0.09,
+        "p99_auroc": 0.5218
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": 0.1358,
+          "ks": 0.0597,
+          "auroc": 0.5049
+        },
+        "climb_5": {
+          "d": 0.2466,
+          "ks": 0.0731,
+          "auroc": 0.5433
+        },
+        "cruise_6": {
+          "d": 0.2222,
+          "ks": 0.0827,
+          "auroc": 0.5519
+        },
+        "descent_8": {
+          "d": 0.1567,
+          "ks": 0.0678,
+          "auroc": 0.5263
+        },
+        "approach_9_12": {
+          "d": 0.1189,
+          "ks": 0.1087,
+          "auroc": 0.5377
+        }
+      }
+    },
+    "caslcac1surgemp_c_01": {
+      "short_name": "L1_surge",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 16.399999618530273,
+        "median": 23.100000381469727,
+        "mean": 29.942161779308396,
+        "std": 23.01985291436309,
+        "p75": 36.25,
+        "p95": 90.375,
+        "p99": 100.0,
+        "max": 100.0,
+        "skew": 1.6121141424767451,
+        "kurtosis_excess": 2.325573182588741
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 9.375,
+        "p25": 15.574999809265137,
+        "median": 21.149999618530273,
+        "mean": 28.05658197194916,
+        "std": 21.74326376900995,
+        "p75": 31.149999618530273,
+        "p95": 87.7750015258789,
+        "p99": 100.0,
+        "max": 100.0,
+        "skew": 2.019038220357937,
+        "kurtosis_excess": 3.671676749346478
+      },
+      "timestep_effect": {
+        "cohens_d": -0.0843,
+        "ks": 0.0691,
+        "auroc": 0.536,
+        "mutual_info": 0.01677
+      },
+      "flight_level_effect": {
+        "mean_d": -0.1165,
+        "mean_ks": 0.088,
+        "mean_auroc": 0.5299,
+        "std_d": -0.0809,
+        "std_auroc": 0.5141,
+        "p99_d": -0.086,
+        "p99_auroc": 0.5262
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": 0.2287,
+          "ks": 0.1115,
+          "auroc": 0.5203
+        },
+        "climb_5": {
+          "d": -0.0338,
+          "ks": 0.0509,
+          "auroc": 0.5032
+        },
+        "cruise_6": {
+          "d": -0.2092,
+          "ks": 0.0939,
+          "auroc": 0.5566
+        },
+        "descent_8": {
+          "d": -0.0973,
+          "ks": 0.0704,
+          "auroc": 0.5103
+        },
+        "approach_9_12": {
+          "d": -0.0669,
+          "ks": 0.0731,
+          "auroc": 0.5272
+        }
+      }
+    },
+    "caslcac2oupresmp_01": {
+      "short_name": "L2_pres",
+      "normal": {
+        "count": 1598912,
+        "min": 4.987500190734863,
+        "p01": 13.612500190734863,
+        "p05": 14.612500190734863,
+        "p25": 15.137499809265137,
+        "median": 16.325000762939453,
+        "mean": 17.107640432175163,
+        "std": 2.920661481405733,
+        "p75": 17.737499237060547,
+        "p95": 23.112499237060547,
+        "p99": 28.762500762939453,
+        "max": 33.837501525878906,
+        "skew": 1.9050896500142593,
+        "kurtosis_excess": 5.074788776062105
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 9.649999618530273,
+        "p01": 14.175000190734863,
+        "p05": 14.550000190734863,
+        "p25": 15.625,
+        "median": 16.649999618530273,
+        "mean": 17.49798159544732,
+        "std": 3.0220432294035358,
+        "p75": 18.412500381469727,
+        "p95": 23.787500381469727,
+        "p99": 29.600000381469727,
+        "max": 33.537498474121094,
+        "skew": 1.9051996517129157,
+        "kurtosis_excess": 4.299831649686649
+      },
+      "timestep_effect": {
+        "cohens_d": 0.1313,
+        "ks": 0.1123,
+        "auroc": 0.5515,
+        "mutual_info": 0.02776
+      },
+      "flight_level_effect": {
+        "mean_d": 0.0846,
+        "mean_ks": 0.136,
+        "mean_auroc": 0.5402,
+        "std_d": 0.0924,
+        "std_auroc": 0.5338,
+        "p99_d": 0.1902,
+        "p99_auroc": 0.5748
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.0571,
+          "ks": 0.1333,
+          "auroc": 0.5231
+        },
+        "climb_5": {
+          "d": 0.1744,
+          "ks": 0.06,
+          "auroc": 0.5364
+        },
+        "cruise_6": {
+          "d": 0.2607,
+          "ks": 0.1433,
+          "auroc": 0.5826
+        },
+        "descent_8": {
+          "d": 0.4695,
+          "ks": 0.1885,
+          "auroc": 0.6269
+        },
+        "approach_9_12": {
+          "d": 0.1785,
+          "ks": 0.1608,
+          "auroc": 0.5789
+        }
+      }
+    },
+    "caslcac2outempmp_01": {
+      "short_name": "L2_temp",
+      "normal": {
+        "count": 1598912,
+        "min": 22.725000381469727,
+        "p01": 34.0,
+        "p05": 55.67499923706055,
+        "p25": 120.44999694824219,
+        "median": 126.8499984741211,
+        "mean": 119.77559533660136,
+        "std": 28.423982600305536,
+        "p75": 136.625,
+        "p95": 151.1999969482422,
+        "p99": 160.85000610351562,
+        "max": 181.25,
+        "skew": -1.4704279028048097,
+        "kurtosis_excess": 1.56629528684201
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 21.350000381469727,
+        "p01": 35.275001525878906,
+        "p05": 65.5,
+        "p25": 121.6500015258789,
+        "median": 131.14999389648438,
+        "mean": 127.2145088997195,
+        "std": 24.994986004687057,
+        "p75": 141.77499389648438,
+        "p95": 156.375,
+        "p99": 163.10000610351562,
+        "max": 252.27499389648438,
+        "skew": -1.867620602892358,
+        "kurtosis_excess": 4.186512533358326
+      },
+      "timestep_effect": {
+        "cohens_d": 0.2786,
+        "ks": 0.1266,
+        "auroc": 0.5848,
+        "mutual_info": 0.0311
+      },
+      "flight_level_effect": {
+        "mean_d": 0.0949,
+        "mean_ks": 0.1,
+        "mean_auroc": 0.535,
+        "std_d": -0.0691,
+        "std_auroc": 0.5164,
+        "p99_d": 0.0187,
+        "p99_auroc": 0.5296
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.0388,
+          "ks": 0.055,
+          "auroc": 0.5026
+        },
+        "climb_5": {
+          "d": 0.2021,
+          "ks": 0.0783,
+          "auroc": 0.5507
+        },
+        "cruise_6": {
+          "d": 0.4679,
+          "ks": 0.1504,
+          "auroc": 0.6037
+        },
+        "descent_8": {
+          "d": 0.4475,
+          "ks": 0.1618,
+          "auroc": 0.6063
+        },
+        "approach_9_12": {
+          "d": 0.3415,
+          "ks": 0.151,
+          "auroc": 0.5823
+        }
+      }
+    },
+    "caslcac2rpmpm_ctl_01": {
+      "short_name": "L2_rpm",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 31112.0,
+        "median": 34483.0,
+        "mean": 29342.6130585206,
+        "std": 12139.814567393558,
+        "p75": 35599.0,
+        "p95": 37446.0,
+        "p99": 39057.0,
+        "max": 41275.0,
+        "skew": -1.8744494630931685,
+        "kurtosis_excess": 1.8109493460124435
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 33107.0,
+        "median": 34757.0,
+        "mean": 31519.026053066642,
+        "std": 10017.030263417339,
+        "p75": 36073.0,
+        "p95": 38147.0,
+        "p99": 39103.0,
+        "max": 40360.0,
+        "skew": -2.585523025736492,
+        "kurtosis_excess": 5.362272837749806
+      },
+      "timestep_effect": {
+        "cohens_d": 0.1962,
+        "ks": 0.085,
+        "auroc": 0.5585,
+        "mutual_info": 0.02406
+      },
+      "flight_level_effect": {
+        "mean_d": 0.0206,
+        "mean_ks": 0.092,
+        "mean_auroc": 0.5135,
+        "std_d": -0.045,
+        "std_auroc": 0.5089,
+        "p99_d": -0.0466,
+        "p99_auroc": 0.5206
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.0903,
+          "ks": 0.0225,
+          "auroc": 0.507
+        },
+        "climb_5": {
+          "d": 0.2872,
+          "ks": 0.0795,
+          "auroc": 0.5486
+        },
+        "cruise_6": {
+          "d": 0.4054,
+          "ks": 0.1054,
+          "auroc": 0.574
+        },
+        "descent_8": {
+          "d": 0.3157,
+          "ks": 0.093,
+          "auroc": 0.5419
+        },
+        "approach_9_12": {
+          "d": 0.1012,
+          "ks": 0.1099,
+          "auroc": 0.5426
+        }
+      }
+    },
+    "caslcac2surgemp_c_01": {
+      "short_name": "L2_surge",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 14.850000381469727,
+        "median": 20.700000762939453,
+        "mean": 22.9787739251912,
+        "std": 15.781003880506434,
+        "p75": 30.5,
+        "p95": 50.75,
+        "p99": 75.07499694824219,
+        "max": 100.0,
+        "skew": 1.1153144139298428,
+        "kurtosis_excess": 3.0631849162624842
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 14.574999809265137,
+        "median": 20.25,
+        "mean": 23.091421436418425,
+        "std": 15.73574808498804,
+        "p75": 28.649999618530273,
+        "p95": 50.474998474121094,
+        "p99": 82.94999694824219,
+        "max": 100.0,
+        "skew": 1.7404079464430031,
+        "kurtosis_excess": 5.0733523173548924
+      },
+      "timestep_effect": {
+        "cohens_d": 0.0071,
+        "ks": 0.0545,
+        "auroc": 0.5102,
+        "mutual_info": 0.01607
+      },
+      "flight_level_effect": {
+        "mean_d": 0.0274,
+        "mean_ks": 0.048,
+        "mean_auroc": 0.506,
+        "std_d": -0.157,
+        "std_auroc": 0.5375,
+        "p99_d": -0.0915,
+        "p99_auroc": 0.5323
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.0953,
+          "ks": 0.0169,
+          "auroc": 0.5069
+        },
+        "climb_5": {
+          "d": -0.0091,
+          "ks": 0.052,
+          "auroc": 0.5066
+        },
+        "cruise_6": {
+          "d": 0.0148,
+          "ks": 0.0619,
+          "auroc": 0.525
+        },
+        "descent_8": {
+          "d": 0.085,
+          "ks": 0.0831,
+          "auroc": 0.5338
+        },
+        "approach_9_12": {
+          "d": 0.0552,
+          "ks": 0.0538,
+          "auroc": 0.507
+        }
+      }
+    },
+    "caslpackcotempmp_01": {
+      "short_name": "L_packT",
+      "normal": {
+        "count": 1598912,
+        "min": -12.199999809265137,
+        "p01": 1.6749999523162842,
+        "p05": 10.199999809265137,
+        "p25": 27.475000381469727,
+        "median": 40.75,
+        "mean": 41.96274039283086,
+        "std": 21.80249172641299,
+        "p75": 53.400001525878906,
+        "p95": 80.30000305175781,
+        "p99": 112.32499694824219,
+        "max": 156.14999389648438,
+        "skew": 0.9154859307715311,
+        "kurtosis_excess": 2.0578156085672177
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": -14.725000381469727,
+        "p01": 3.7097499918937538,
+        "p05": 12.800000190734863,
+        "p25": 30.649999618530273,
+        "median": 44.07500076293945,
+        "mean": 45.14974171128304,
+        "std": 21.8194748239919,
+        "p75": 55.79999923706055,
+        "p95": 84.5999984741211,
+        "p99": 114.375,
+        "max": 155.9499969482422,
+        "skew": 0.8447743550907686,
+        "kurtosis_excess": 1.7844739232434872
+      },
+      "timestep_effect": {
+        "cohens_d": 0.1461,
+        "ks": 0.0977,
+        "auroc": 0.5469,
+        "mutual_info": 0.02285
+      },
+      "flight_level_effect": {
+        "mean_d": 0.11,
+        "mean_ks": 0.08,
+        "mean_auroc": 0.531,
+        "std_d": 0.1363,
+        "std_auroc": 0.5414,
+        "p99_d": 0.228,
+        "p99_auroc": 0.5692
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": 0.0308,
+          "ks": 0.0715,
+          "auroc": 0.513
+        },
+        "climb_5": {
+          "d": 0.0305,
+          "ks": 0.0322,
+          "auroc": 0.5028
+        },
+        "cruise_6": {
+          "d": 0.1973,
+          "ks": 0.1069,
+          "auroc": 0.5567
+        },
+        "descent_8": {
+          "d": 0.433,
+          "ks": 0.1955,
+          "auroc": 0.6259
+        },
+        "approach_9_12": {
+          "d": 0.269,
+          "ks": 0.1497,
+          "auroc": 0.5814
+        }
+      }
+    },
+    "casrcac1oupresmp_01": {
+      "short_name": "R1_pres",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 14.512499809265137,
+        "median": 15.337499618530273,
+        "mean": 13.895713246705983,
+        "std": 7.148356248804923,
+        "p75": 16.862499237060547,
+        "p95": 22.625,
+        "p99": 27.950000762939453,
+        "max": 35.1875,
+        "skew": -0.9267044902544922,
+        "kurtosis_excess": 0.28134171345987546
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 14.550000190734863,
+        "median": 15.012499809265137,
+        "mean": 13.954963910077263,
+        "std": 6.78356007072402,
+        "p75": 16.587499618530273,
+        "p95": 22.762500762939453,
+        "p99": 28.162500381469727,
+        "max": 34.76250076293945,
+        "skew": -0.9731978150138709,
+        "kurtosis_excess": 0.7705674325345839
+      },
+      "timestep_effect": {
+        "cohens_d": 0.0085,
+        "ks": 0.0664,
+        "auroc": 0.5167,
+        "mutual_info": 0.09278
+      },
+      "flight_level_effect": {
+        "mean_d": -0.0545,
+        "mean_ks": 0.1,
+        "mean_auroc": 0.5301,
+        "std_d": -0.066,
+        "std_auroc": 0.5052,
+        "p99_d": -0.0597,
+        "p99_auroc": 0.511
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.1202,
+          "ks": 0.185,
+          "auroc": 0.5322
+        },
+        "climb_5": {
+          "d": -0.055,
+          "ks": 0.1237,
+          "auroc": 0.5536
+        },
+        "cruise_6": {
+          "d": 0.0188,
+          "ks": 0.0605,
+          "auroc": 0.5069
+        },
+        "descent_8": {
+          "d": 0.0846,
+          "ks": 0.0806,
+          "auroc": 0.5167
+        },
+        "approach_9_12": {
+          "d": 0.1455,
+          "ks": 0.0916,
+          "auroc": 0.5363
+        }
+      }
+    },
+    "casrcac1outempmp_01": {
+      "short_name": "R1_temp",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 57.57500076293945,
+        "median": 121.05000305175781,
+        "mean": 92.9661263301876,
+        "std": 50.17260347198081,
+        "p75": 128.3249969482422,
+        "p95": 145.02499389648438,
+        "p99": 152.4250030517578,
+        "max": 178.77499389648438,
+        "skew": -0.9317319494585174,
+        "kurtosis_excess": -0.5918530758219438
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 60.775001525878906,
+        "median": 120.5999984741211,
+        "mean": 91.59673729720093,
+        "std": 49.312176349434914,
+        "p75": 129.14999389648438,
+        "p95": 145.875,
+        "p99": 153.60000610351562,
+        "max": 168.3000030517578,
+        "skew": -0.7873243432989535,
+        "kurtosis_excess": -0.7135370764294273
+      },
+      "timestep_effect": {
+        "cohens_d": -0.0275,
+        "ks": 0.0737,
+        "auroc": 0.5077,
+        "mutual_info": 0.11862
+      },
+      "flight_level_effect": {
+        "mean_d": -0.0732,
+        "mean_ks": 0.076,
+        "mean_auroc": 0.5174,
+        "std_d": -0.1497,
+        "std_auroc": 0.5447,
+        "p99_d": -0.0858,
+        "p99_auroc": 0.5237
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.0572,
+          "ks": 0.1422,
+          "auroc": 0.5381
+        },
+        "climb_5": {
+          "d": -0.1013,
+          "ks": 0.1254,
+          "auroc": 0.5477
+        },
+        "cruise_6": {
+          "d": -0.0379,
+          "ks": 0.0725,
+          "auroc": 0.5059
+        },
+        "descent_8": {
+          "d": 0.0584,
+          "ks": 0.0822,
+          "auroc": 0.5184
+        },
+        "approach_9_12": {
+          "d": 0.0892,
+          "ks": 0.0773,
+          "auroc": 0.5115
+        }
+      }
+    },
+    "casrcac1rpmpm_ctl_01": {
+      "short_name": "R1_rpm",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 32709.0,
+        "mean": 22860.165700583668,
+        "std": 15387.899412169385,
+        "p75": 34957.0,
+        "p95": 36672.0,
+        "p99": 38110.0,
+        "max": 40617.0,
+        "skew": -0.7102130412898526,
+        "kurtosis_excess": -1.3291036102433358
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 31628.0,
+        "mean": 20561.63244772505,
+        "std": 16386.56097516214,
+        "p75": 34812.0,
+        "p95": 36776.0,
+        "p99": 38631.0,
+        "max": 39508.0,
+        "skew": -0.3978659152767902,
+        "kurtosis_excess": -1.7451780750067896
+      },
+      "timestep_effect": {
+        "cohens_d": -0.1444,
+        "ks": 0.081,
+        "auroc": 0.5318,
+        "mutual_info": 0.0212
+      },
+      "flight_level_effect": {
+        "mean_d": -0.1449,
+        "mean_ks": 0.096,
+        "mean_auroc": 0.5226,
+        "std_d": -0.1397,
+        "std_auroc": 0.5398,
+        "p99_d": -0.1445,
+        "p99_auroc": 0.5434
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.3371,
+          "ks": 0.185,
+          "auroc": 0.5389
+        },
+        "climb_5": {
+          "d": -0.2542,
+          "ks": 0.125,
+          "auroc": 0.5539
+        },
+        "cruise_6": {
+          "d": -0.1325,
+          "ks": 0.0705,
+          "auroc": 0.532
+        },
+        "descent_8": {
+          "d": -0.1483,
+          "ks": 0.0824,
+          "auroc": 0.5253
+        },
+        "approach_9_12": {
+          "d": -0.1383,
+          "ks": 0.0721,
+          "auroc": 0.5464
+        }
+      }
+    },
+    "casrcac1surgemp_c_01": {
+      "short_name": "R1_surge",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 21.350000381469727,
+        "mean": 25.56314069350749,
+        "std": 26.725550389138714,
+        "p75": 33.54999923706055,
+        "p95": 99.25,
+        "p99": 100.0,
+        "max": 100.0,
+        "skew": 1.422056729002334,
+        "kurtosis_excess": 1.6424713759702172
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 19.375,
+        "mean": 20.814231754440225,
+        "std": 23.541151804505482,
+        "p75": 30.174999237060547,
+        "p95": 79.625,
+        "p99": 100.0,
+        "max": 100.0,
+        "skew": 1.63981030252663,
+        "kurtosis_excess": 3.1015584449169484
+      },
+      "timestep_effect": {
+        "cohens_d": -0.189,
+        "ks": 0.0839,
+        "auroc": 0.5451,
+        "mutual_info": 0.01261
+      },
+      "flight_level_effect": {
+        "mean_d": -0.1825,
+        "mean_ks": 0.1,
+        "mean_auroc": 0.5365,
+        "std_d": -0.1318,
+        "std_auroc": 0.535,
+        "p99_d": -0.1581,
+        "p99_auroc": 0.5404
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.4367,
+          "ks": 0.2639,
+          "auroc": 0.6224
+        },
+        "climb_5": {
+          "d": -0.2279,
+          "ks": 0.1247,
+          "auroc": 0.5605
+        },
+        "cruise_6": {
+          "d": -0.2092,
+          "ks": 0.0782,
+          "auroc": 0.5354
+        },
+        "descent_8": {
+          "d": -0.2051,
+          "ks": 0.0824,
+          "auroc": 0.547
+        },
+        "approach_9_12": {
+          "d": -0.1199,
+          "ks": 0.0613,
+          "auroc": 0.5297
+        }
+      }
+    },
+    "casrcac2oupresmp_01": {
+      "short_name": "R2_pres",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 14.287500381469727,
+        "median": 15.112500190734863,
+        "mean": 13.516745214751225,
+        "std": 6.921547074175151,
+        "p75": 16.475000381469727,
+        "p95": 22.075000762939453,
+        "p99": 28.149999618530273,
+        "max": 35.474998474121094,
+        "skew": -0.9329769945691951,
+        "kurtosis_excess": 0.42716149078583854
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 14.637499809265137,
+        "median": 14.962499618530273,
+        "mean": 13.74907299338847,
+        "std": 6.6392745349630236,
+        "p75": 16.287500381469727,
+        "p95": 22.237499237060547,
+        "p99": 28.487499237060547,
+        "max": 35.17499923706055,
+        "skew": -0.9986486855174034,
+        "kurtosis_excess": 0.9285273629841919
+      },
+      "timestep_effect": {
+        "cohens_d": 0.0343,
+        "ks": 0.076,
+        "auroc": 0.505,
+        "mutual_info": 0.05897
+      },
+      "flight_level_effect": {
+        "mean_d": -0.0365,
+        "mean_ks": 0.092,
+        "mean_auroc": 0.5212,
+        "std_d": -0.0994,
+        "std_auroc": 0.5221,
+        "p99_d": -0.0413,
+        "p99_auroc": 0.5072
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.0355,
+          "ks": 0.1144,
+          "auroc": 0.522
+        },
+        "climb_5": {
+          "d": -0.0361,
+          "ks": 0.1101,
+          "auroc": 0.5388
+        },
+        "cruise_6": {
+          "d": 0.0415,
+          "ks": 0.0853,
+          "auroc": 0.5103
+        },
+        "descent_8": {
+          "d": 0.0985,
+          "ks": 0.0769,
+          "auroc": 0.5278
+        },
+        "approach_9_12": {
+          "d": 0.217,
+          "ks": 0.1543,
+          "auroc": 0.6034
+        }
+      }
+    },
+    "casrcac2outempmp_01": {
+      "short_name": "R2_temp",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 52.79999923706055,
+        "median": 120.9749984741211,
+        "mean": 90.45017128848922,
+        "std": 50.997620378435094,
+        "p75": 127.5999984741211,
+        "p95": 145.0,
+        "p99": 152.77499389648438,
+        "max": 182.27499389648438,
+        "skew": -0.7778981128617426,
+        "kurtosis_excess": -0.8834862926009253
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 50.974998474121094,
+        "median": 120.7750015258789,
+        "mean": 89.29897651746643,
+        "std": 50.60874564579441,
+        "p75": 129.5,
+        "p95": 146.0,
+        "p99": 153.0749969482422,
+        "max": 165.625,
+        "skew": -0.6385610235924519,
+        "kurtosis_excess": -1.021105392523377
+      },
+      "timestep_effect": {
+        "cohens_d": -0.0227,
+        "ks": 0.0729,
+        "auroc": 0.5029,
+        "mutual_info": 0.12403
+      },
+      "flight_level_effect": {
+        "mean_d": -0.0715,
+        "mean_ks": 0.076,
+        "mean_auroc": 0.5173,
+        "std_d": -0.1226,
+        "std_auroc": 0.5323,
+        "p99_d": -0.0864,
+        "p99_auroc": 0.521
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": 0.0025,
+          "ks": 0.1015,
+          "auroc": 0.5133
+        },
+        "climb_5": {
+          "d": -0.1131,
+          "ks": 0.1115,
+          "auroc": 0.5427
+        },
+        "cruise_6": {
+          "d": -0.0318,
+          "ks": 0.0819,
+          "auroc": 0.5082
+        },
+        "descent_8": {
+          "d": 0.0383,
+          "ks": 0.0736,
+          "auroc": 0.52
+        },
+        "approach_9_12": {
+          "d": 0.0973,
+          "ks": 0.0711,
+          "auroc": 0.5161
+        }
+      }
+    },
+    "casrcac2rpmpm_ctl_01": {
+      "short_name": "R2_rpm",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 32642.0,
+        "mean": 21188.181848943328,
+        "std": 16357.519583805972,
+        "p75": 34832.0,
+        "p95": 36506.0,
+        "p99": 37927.0,
+        "max": 40417.0,
+        "skew": -0.47587015378011827,
+        "kurtosis_excess": -1.6968920932260407
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 31557.0,
+        "mean": 19357.35767359009,
+        "std": 16875.20979611026,
+        "p75": 34693.0,
+        "p95": 36608.0,
+        "p99": 38393.0,
+        "max": 39261.0,
+        "skew": -0.24563629579435717,
+        "kurtosis_excess": -1.8897486984377598
+      },
+      "timestep_effect": {
+        "cohens_d": -0.1101,
+        "ks": 0.061,
+        "auroc": 0.5267,
+        "mutual_info": 0.01974
+      },
+      "flight_level_effect": {
+        "mean_d": -0.1207,
+        "mean_ks": 0.08,
+        "mean_auroc": 0.5242,
+        "std_d": -0.1018,
+        "std_auroc": 0.5217,
+        "p99_d": -0.1247,
+        "p99_auroc": 0.5402
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.1257,
+          "ks": 0.0908,
+          "auroc": 0.5157
+        },
+        "climb_5": {
+          "d": -0.2333,
+          "ks": 0.1132,
+          "auroc": 0.5519
+        },
+        "cruise_6": {
+          "d": -0.1148,
+          "ks": 0.0678,
+          "auroc": 0.5297
+        },
+        "descent_8": {
+          "d": -0.1257,
+          "ks": 0.0697,
+          "auroc": 0.5227
+        },
+        "approach_9_12": {
+          "d": -0.0713,
+          "ks": 0.0113,
+          "auroc": 0.5044
+        }
+      }
+    },
+    "casrcac2surgemp_c_01": {
+      "short_name": "R2_surge",
+      "normal": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 18.174999237060547,
+        "mean": 18.803694715561527,
+        "std": 19.5006805230963,
+        "p75": 28.450000762939453,
+        "p95": 50.400001525878906,
+        "p99": 100.0,
+        "max": 100.0,
+        "skew": 1.4136991774265664,
+        "kurtosis_excess": 3.2278023654986514
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 16.299999237060547,
+        "mean": 15.265981712402425,
+        "std": 15.965209691734875,
+        "p75": 25.674999237060547,
+        "p95": 40.650001525878906,
+        "p99": 61.70000076293945,
+        "max": 100.0,
+        "skew": 1.0768118999920417,
+        "kurtosis_excess": 2.362507924480912
+      },
+      "timestep_effect": {
+        "cohens_d": -0.1992,
+        "ks": 0.0692,
+        "auroc": 0.5427,
+        "mutual_info": 0.00809
+      },
+      "flight_level_effect": {
+        "mean_d": -0.1648,
+        "mean_ks": 0.088,
+        "mean_auroc": 0.5413,
+        "std_d": -0.1682,
+        "std_auroc": 0.5462,
+        "p99_d": -0.1683,
+        "p99_auroc": 0.5496
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": -0.3162,
+          "ks": 0.1606,
+          "auroc": 0.574
+        },
+        "climb_5": {
+          "d": -0.2295,
+          "ks": 0.1132,
+          "auroc": 0.5626
+        },
+        "cruise_6": {
+          "d": -0.2052,
+          "ks": 0.0721,
+          "auroc": 0.5423
+        },
+        "descent_8": {
+          "d": -0.1719,
+          "ks": 0.0697,
+          "auroc": 0.5391
+        },
+        "approach_9_12": {
+          "d": -0.0843,
+          "ks": 0.0105,
+          "auroc": 0.5044
+        }
+      }
+    },
+    "casrpackcotempmp_01": {
+      "short_name": "R_packT",
+      "normal": {
+        "count": 1598912,
+        "min": -5.824999809265137,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 14.300000190734863,
+        "median": 32.20000076293945,
+        "mean": 34.08805981326868,
+        "std": 26.718512807108457,
+        "p75": 48.849998474121094,
+        "p95": 78.4749984741211,
+        "p99": 109.375,
+        "max": 183.60000610351562,
+        "skew": 0.9321169784585601,
+        "kurtosis_excess": 1.6512942391106957
+      },
+      "fault_warning": {
+        "count": 1717840,
+        "min": -5.300000190734863,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 20.524999618530273,
+        "median": 35.025001525878906,
+        "mean": 38.007126579769285,
+        "std": 26.74852674611745,
+        "p75": 57.474998474121094,
+        "p95": 78.125,
+        "p99": 108.2750015258789,
+        "max": 186.0500030517578,
+        "skew": 0.6660298198728782,
+        "kurtosis_excess": 1.4912546865461636
+      },
+      "timestep_effect": {
+        "cohens_d": 0.1466,
+        "ks": 0.1049,
+        "auroc": 0.55,
+        "mutual_info": 0.11996
+      },
+      "flight_level_effect": {
+        "mean_d": 0.0225,
+        "mean_ks": 0.044,
+        "mean_auroc": 0.5042,
+        "std_d": -0.1138,
+        "std_auroc": 0.5243,
+        "p99_d": -0.0529,
+        "p99_auroc": 0.5125
+      },
+      "phase_effect": {
+        "takeoff_2": {
+          "d": 0.0038,
+          "ks": 0.1024,
+          "auroc": 0.514
+        },
+        "climb_5": {
+          "d": 0.0538,
+          "ks": 0.0556,
+          "auroc": 0.517
+        },
+        "cruise_6": {
+          "d": 0.1957,
+          "ks": 0.1145,
+          "auroc": 0.5583
+        },
+        "descent_8": {
+          "d": 0.2365,
+          "ks": 0.1423,
+          "auroc": 0.581
+        },
+        "approach_9_12": {
+          "d": 0.269,
+          "ks": 0.1668,
+          "auroc": 0.5936
+        }
+      }
+    }
+  },
+  "symmetry_stats": {
+    "oupres_std4": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0667315274477005,
+        "p05": 0.10130966454744339,
+        "p25": 0.2162128984928131,
+        "median": 0.5196430683135986,
+        "mean": 2.4256292868111355,
+        "std": 3.3896098422776375,
+        "p75": 3.5020435452461243,
+        "p95": 9.094592094421387,
+        "p99": 11.484477996826172,
+        "max": 16.87511444091797
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.07180710136890411,
+        "p05": 0.11336518079042435,
+        "p25": 0.2890583872795105,
+        "median": 0.7263186275959015,
+        "mean": 2.4475821243998537,
+        "std": 3.2630545992822366,
+        "p75": 3.7976213097572327,
+        "p95": 9.087654113769531,
+        "p99": 11.515658779144285,
+        "max": 16.271881103515625
+      },
+      "ts_d": 0.0066,
+      "ts_ks": 0.0926,
+      "ts_auroc": 0.5394,
+      "cruise_ts_d": 0.0178,
+      "cruise_ts_auroc": 0.5621,
+      "flight_mean_d": 0.0769,
+      "flight_mean_auroc": 0.5371,
+      "flight_cruise_mean_d": 0.0648,
+      "flight_cruise_mean_auroc": 0.5411,
+      "flight_p99_d": 0.1062,
+      "flight_p99_auroc": 0.5402
+    },
+    "oupres_range4": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.17499923706054688,
+        "p05": 0.2624998092651367,
+        "p25": 0.5625,
+        "median": 1.2124996185302734,
+        "mean": 5.140766954895461,
+        "std": 6.960988356541769,
+        "p75": 7.94999885559082,
+        "p95": 18.725000381469727,
+        "p99": 24.012500762939453,
+        "max": 33.837501525878906
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.1750011444091797,
+        "p05": 0.28750038146972656,
+        "p25": 0.7250003814697266,
+        "median": 1.6250009536743164,
+        "mean": 5.19615252025414,
+        "std": 6.730716626116348,
+        "p75": 8.075000762939453,
+        "p95": 18.549999237060547,
+        "p99": 24.450000762939453,
+        "max": 32.599998474121094
+      },
+      "ts_d": 0.0081,
+      "ts_ks": 0.0984,
+      "ts_auroc": 0.5405,
+      "cruise_ts_d": 0.0205,
+      "cruise_ts_auroc": 0.5639,
+      "flight_mean_d": 0.081,
+      "flight_mean_auroc": 0.5359,
+      "flight_cruise_mean_d": 0.0684,
+      "flight_cruise_mean_auroc": 0.5411,
+      "flight_p99_d": 0.1008,
+      "flight_p99_auroc": 0.5294
+    },
+    "oupres_abs_L1_L2": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.024999618530273438,
+        "p25": 0.11250114440917969,
+        "median": 0.1999988555908203,
+        "mean": 0.7330236989797958,
+        "std": 1.9654756950583054,
+        "p75": 0.2999992370605469,
+        "p95": 6.137500762939453,
+        "p99": 10.362499237060547,
+        "max": 15.4375
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.037499427795410156,
+        "p25": 0.125,
+        "median": 0.1875,
+        "mean": 0.933642533024439,
+        "std": 2.407201917513776,
+        "p75": 0.27499961853027344,
+        "p95": 7.350000381469727,
+        "p99": 10.787500381469727,
+        "max": 13.550000190734863
+      },
+      "ts_d": 0.091,
+      "ts_ks": 0.0472,
+      "ts_auroc": 0.5039,
+      "cruise_ts_d": 0.1784,
+      "cruise_ts_auroc": 0.5026,
+      "flight_mean_d": 0.183,
+      "flight_mean_auroc": 0.537,
+      "flight_cruise_mean_d": 0.1173,
+      "flight_cruise_mean_auroc": 0.5249,
+      "flight_p99_d": 0.241,
+      "flight_p99_auroc": 0.5767
+    },
+    "oupres_abs_R1_R2": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.05000019073486328,
+        "median": 0.13749980926513672,
+        "mean": 0.6226223171692531,
+        "std": 1.815540205063869,
+        "p75": 0.2624998092651367,
+        "p95": 5.700000762939453,
+        "p99": 9.475000381469727,
+        "max": 12.824999809265137
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.024999618530273438,
+        "median": 0.14999961853027344,
+        "mean": 0.5002603526153835,
+        "std": 1.5595079071781512,
+        "p75": 0.2999992370605469,
+        "p95": 0.9875011444091797,
+        "p99": 9.250000953674316,
+        "max": 12.562499046325684
+      },
+      "ts_d": -0.0725,
+      "ts_ks": 0.0776,
+      "ts_auroc": 0.5016,
+      "cruise_ts_d": -0.1229,
+      "cruise_ts_auroc": 0.5121,
+      "flight_mean_d": -0.0504,
+      "flight_mean_auroc": 0.5156,
+      "flight_cruise_mean_d": -0.0534,
+      "flight_cruise_mean_auroc": 0.5358,
+      "flight_p99_d": -0.0669,
+      "flight_p99_auroc": 0.5033
+    },
+    "oupres_abs_L_R_mean": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.012498855590820312,
+        "p05": 0.05624961853027344,
+        "p25": 0.2999992370605469,
+        "median": 0.8812503814697266,
+        "mean": 4.424344451412167,
+        "std": 6.773151115785642,
+        "p75": 3.9437503814697266,
+        "p95": 17.975000381469727,
+        "p99": 22.96875,
+        "max": 33.75
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.012500762939453125,
+        "p05": 0.08124923706054688,
+        "p25": 0.46875,
+        "median": 1.2937488555908203,
+        "mean": 4.463846427443442,
+        "std": 6.477074491451969,
+        "p75": 4.756250381469727,
+        "p95": 18.0,
+        "p99": 23.03125,
+        "max": 32.54375076293945
+      },
+      "ts_d": 0.006,
+      "ts_ks": 0.094,
+      "ts_auroc": 0.5473,
+      "cruise_ts_d": 0.0164,
+      "cruise_ts_auroc": 0.5669,
+      "flight_mean_d": 0.0676,
+      "flight_mean_auroc": 0.538,
+      "flight_cruise_mean_d": 0.0629,
+      "flight_cruise_mean_auroc": 0.5425,
+      "flight_p99_d": 0.0909,
+      "flight_p99_auroc": 0.5384
+    },
+    "outemp_std4": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.41055214405059814,
+        "p05": 0.7681889593601227,
+        "p25": 2.37269788980484,
+        "median": 7.3314149379730225,
+        "mean": 20.820286284790598,
+        "std": 23.32850894143244,
+        "p75": 35.75731945037842,
+        "p95": 67.55000305175781,
+        "p99": 71.48820495605469,
+        "max": 80.44392395019531
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.01082597952336073,
+        "p01": 0.43391439735889437,
+        "p05": 0.8057182937860489,
+        "p25": 2.771527886390686,
+        "median": 8.134217739105225,
+        "mean": 21.28046507199688,
+        "std": 23.473216442204627,
+        "p75": 37.204864501953125,
+        "p95": 70.18218994140625,
+        "p99": 76.36023437499998,
+        "max": 100.76278686523438
+      },
+      "ts_d": 0.0197,
+      "ts_ks": 0.0386,
+      "ts_auroc": 0.5154,
+      "cruise_ts_d": 0.0134,
+      "cruise_ts_auroc": 0.5192,
+      "flight_mean_d": 0.1102,
+      "flight_mean_auroc": 0.5504,
+      "flight_cruise_mean_d": 0.1087,
+      "flight_cruise_mean_auroc": 0.5399,
+      "flight_p99_d": 0.127,
+      "flight_p99_auroc": 0.5516
+    },
+    "outemp_range4": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 1.0500030517578125,
+        "p05": 1.9499969482421875,
+        "p25": 5.725006103515625,
+        "median": 16.425003051757812,
+        "mean": 44.04681691668845,
+        "std": 47.23107972338356,
+        "p75": 76.9749984741211,
+        "p95": 135.4250030517578,
+        "p99": 143.4250030517578,
+        "max": 161.375
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.02500152587890625,
+        "p01": 1.125,
+        "p05": 2.0500030517578125,
+        "p25": 6.524993896484375,
+        "median": 17.824996948242188,
+        "mean": 45.28293876079577,
+        "std": 47.857457190773175,
+        "p75": 82.4749984741211,
+        "p95": 140.9250030517578,
+        "p99": 153.6750030517578,
+        "max": 201.95001220703125
+      },
+      "ts_d": 0.026,
+      "ts_ks": 0.0369,
+      "ts_auroc": 0.5152,
+      "cruise_ts_d": 0.0186,
+      "cruise_ts_auroc": 0.519,
+      "flight_mean_d": 0.1211,
+      "flight_mean_auroc": 0.5502,
+      "flight_cruise_mean_d": 0.1182,
+      "flight_cruise_mean_auroc": 0.537,
+      "flight_p99_d": 0.1444,
+      "flight_p99_auroc": 0.5474
+    },
+    "outemp_abs_L1_L2": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.100006103515625,
+        "p25": 0.5749969482421875,
+        "median": 1.4749984741210938,
+        "mean": 4.6382226233273265,
+        "std": 8.612613448802025,
+        "p75": 4.125,
+        "p95": 25.074996948242188,
+        "p99": 43.04999923706055,
+        "max": 80.55000305175781
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.100006103515625,
+        "p25": 0.47499847412109375,
+        "median": 1.100006103515625,
+        "mean": 5.129207682637316,
+        "std": 14.517887215355767,
+        "p75": 2.274993896484375,
+        "p95": 29.57500457763672,
+        "p99": 98.5,
+        "max": 108.05000305175781
+      },
+      "ts_d": 0.0408,
+      "ts_ks": 0.1317,
+      "ts_auroc": 0.5618,
+      "cruise_ts_d": 0.0638,
+      "cruise_ts_auroc": 0.5791,
+      "flight_mean_d": 0.1335,
+      "flight_mean_auroc": 0.5034,
+      "flight_cruise_mean_d": 0.1209,
+      "flight_cruise_mean_auroc": 0.5018,
+      "flight_p99_d": 0.234,
+      "flight_p99_auroc": 0.5498
+    },
+    "outemp_abs_R1_R2": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.22499847412109375,
+        "median": 1.125,
+        "mean": 4.015986182986413,
+        "std": 7.704377624016057,
+        "p75": 3.0,
+        "p95": 20.349998474121094,
+        "p99": 38.0,
+        "max": 76.42499542236328
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.22499847412109375,
+        "median": 1.2249984741210938,
+        "mean": 4.317397796951697,
+        "std": 7.866393712471215,
+        "p75": 2.7249984741210938,
+        "p95": 24.775001525878906,
+        "p99": 36.29999923706055,
+        "max": 78.77499389648438
+      },
+      "ts_d": 0.0387,
+      "ts_ks": 0.0547,
+      "ts_auroc": 0.5119,
+      "cruise_ts_d": 0.0554,
+      "cruise_ts_auroc": 0.5059,
+      "flight_mean_d": 0.0717,
+      "flight_mean_auroc": 0.5016,
+      "flight_cruise_mean_d": 0.0853,
+      "flight_cruise_mean_auroc": 0.5003,
+      "flight_p99_d": -0.0634,
+      "flight_p99_auroc": 0.5205
+    },
+    "outemp_abs_L_R_mean": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.087493896484375,
+        "p05": 0.4375,
+        "p25": 3.0,
+        "median": 10.850006103515625,
+        "mean": 39.60731235629052,
+        "std": 47.50250060076358,
+        "p75": 70.91249084472656,
+        "p95": 135.10000610351562,
+        "p99": 142.97500610351562,
+        "max": 160.8874969482422
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.125,
+        "p05": 0.6374969482421875,
+        "p25": 4.2375030517578125,
+        "median": 13.387496948242188,
+        "mean": 40.127558673118195,
+        "std": 47.39599677828134,
+        "p75": 71.92499542236328,
+        "p95": 140.3625030517578,
+        "p99": 152.71249389648438,
+        "max": 201.52500915527344
+      },
+      "ts_d": 0.011,
+      "ts_ks": 0.0683,
+      "ts_auroc": 0.5248,
+      "cruise_ts_d": 0.0016,
+      "cruise_ts_auroc": 0.5295,
+      "flight_mean_d": 0.0967,
+      "flight_mean_auroc": 0.5524,
+      "flight_cruise_mean_d": 0.0971,
+      "flight_cruise_mean_auroc": 0.5431,
+      "flight_p99_d": 0.1309,
+      "flight_p99_auroc": 0.5475
+    },
+    "rpm_std4": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 23.21745456695557,
+        "p05": 60.63827133178711,
+        "p25": 202.93490982055664,
+        "median": 688.3755798339844,
+        "mean": 7060.6284393062015,
+        "std": 7828.087684296783,
+        "p75": 16801.03125,
+        "p95": 18217.28349609375,
+        "p99": 18825.82791015625,
+        "max": 19570.455078125
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 29.685213623046874,
+        "p05": 73.71736907958984,
+        "p25": 258.278076171875,
+        "median": 829.0935974121094,
+        "mean": 7188.10814146648,
+        "std": 7920.4807814501655,
+        "p75": 16732.525390625,
+        "p95": 18396.028124999997,
+        "p99": 19295.181640625,
+        "max": 20220.83203125
+      },
+      "ts_d": 0.0162,
+      "ts_ks": 0.0592,
+      "ts_auroc": 0.5278,
+      "cruise_ts_d": 0.0035,
+      "cruise_ts_auroc": 0.5399,
+      "flight_mean_d": 0.1371,
+      "flight_mean_auroc": 0.5362,
+      "flight_cruise_mean_d": 0.1344,
+      "flight_cruise_mean_auroc": 0.5425,
+      "flight_p99_d": 0.1847,
+      "flight_p99_auroc": 0.563
+    },
+    "rpm_range4": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 53.0,
+        "p05": 153.0,
+        "p25": 496.95703125,
+        "median": 1508.0,
+        "mean": 14536.820508475716,
+        "std": 15907.850222826324,
+        "p75": 33894.0,
+        "p95": 36642.0,
+        "p99": 37928.8899999999,
+        "max": 39592.0
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 67.0,
+        "p05": 186.0,
+        "p25": 608.0,
+        "median": 1794.0,
+        "mean": 14804.367716434592,
+        "std": 16096.351824410813,
+        "p75": 34091.0,
+        "p95": 37251.0,
+        "p99": 38699.0,
+        "max": 40523.0
+      },
+      "ts_d": 0.0167,
+      "ts_ks": 0.0593,
+      "ts_auroc": 0.529,
+      "cruise_ts_d": 0.0048,
+      "cruise_ts_auroc": 0.5426,
+      "flight_mean_d": 0.1383,
+      "flight_mean_auroc": 0.5372,
+      "flight_cruise_mean_d": 0.1339,
+      "flight_cruise_mean_auroc": 0.5414,
+      "flight_p99_d": 0.1925,
+      "flight_p99_auroc": 0.5602
+    },
+    "rpm_abs_L1_L2": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 71.0,
+        "median": 116.0,
+        "mean": 1899.7633019900707,
+        "std": 6219.789735284423,
+        "p75": 150.96875,
+        "p95": 20762.0,
+        "p99": 26391.0,
+        "max": 37327.0
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 3.0,
+        "p25": 86.0,
+        "median": 118.0,
+        "mean": 2576.990777371583,
+        "std": 7746.259261185178,
+        "p75": 152.0,
+        "p95": 23633.049999999814,
+        "p99": 37579.0,
+        "max": 38487.0
+      },
+      "ts_d": 0.096,
+      "ts_ks": 0.0631,
+      "ts_auroc": 0.5286,
+      "cruise_ts_d": 0.1935,
+      "cruise_ts_auroc": 0.5229,
+      "flight_mean_d": 0.1438,
+      "flight_mean_auroc": 0.5217,
+      "flight_cruise_mean_d": 0.1057,
+      "flight_cruise_mean_auroc": 0.5306,
+      "flight_p99_d": 0.1686,
+      "flight_p99_auroc": 0.5503
+    },
+    "rpm_abs_R1_R2": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 86.0,
+        "mean": 1674.0318835736973,
+        "std": 5950.756323160657,
+        "p75": 137.0,
+        "p95": 22826.0,
+        "p99": 25723.0,
+        "max": 30749.0
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 78.0,
+        "mean": 1205.4123923066177,
+        "std": 5087.565557029443,
+        "p75": 131.0,
+        "p95": 270.0,
+        "p99": 25625.0,
+        "max": 30515.0
+      },
+      "ts_d": -0.0849,
+      "ts_ks": 0.0796,
+      "ts_auroc": 0.535,
+      "cruise_ts_d": -0.1647,
+      "cruise_ts_auroc": 0.5327,
+      "flight_mean_d": -0.0606,
+      "flight_mean_auroc": 0.5301,
+      "flight_cruise_mean_d": -0.0345,
+      "flight_cruise_mean_auroc": 0.551,
+      "flight_p99_d": -0.1356,
+      "flight_p99_auroc": 0.5139
+    },
+    "rpm_abs_L_R_mean": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.5,
+        "p05": 42.0,
+        "p25": 332.0,
+        "median": 1115.5,
+        "mean": 12742.62397711897,
+        "std": 15553.034891466594,
+        "p75": 33602.0,
+        "p95": 36434.5,
+        "p99": 37651.5,
+        "max": 39140.5
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 1.5,
+        "p05": 56.5,
+        "p25": 431.0,
+        "median": 1440.0,
+        "mean": 12908.814577318028,
+        "std": 15619.965014838925,
+        "p75": 33465.0,
+        "p95": 36792.0,
+        "p99": 38590.0,
+        "max": 40441.5
+      },
+      "ts_d": 0.0107,
+      "ts_ks": 0.063,
+      "ts_auroc": 0.5291,
+      "cruise_ts_d": -0.0102,
+      "cruise_ts_auroc": 0.539,
+      "flight_mean_d": 0.1183,
+      "flight_mean_auroc": 0.5406,
+      "flight_cruise_mean_d": 0.1232,
+      "flight_cruise_mean_auroc": 0.5432,
+      "flight_p99_d": 0.1342,
+      "flight_p99_auroc": 0.5477
+    },
+    "surge_std4": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.29441426157951356,
+        "p05": 1.2034071922302247,
+        "p25": 2.856297254562378,
+        "median": 5.954737901687622,
+        "mean": 10.730413452203004,
+        "std": 12.107134600327512,
+        "p75": 12.300812721252441,
+        "p95": 40.14382762908935,
+        "p99": 50.0,
+        "max": 50.0
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.44878248393535614,
+        "p05": 1.253121256828308,
+        "p25": 2.9401581287384033,
+        "median": 5.8099524974823,
+        "mean": 10.500146278278088,
+        "std": 11.914675496800141,
+        "p75": 11.689222574234009,
+        "p95": 39.84422645568845,
+        "p99": 49.81320571899414,
+        "max": 50.0
+      },
+      "ts_d": -0.0192,
+      "ts_ks": 0.0385,
+      "ts_auroc": 0.504,
+      "cruise_ts_d": -0.0124,
+      "cruise_ts_auroc": 0.5037,
+      "flight_mean_d": 0.0545,
+      "flight_mean_auroc": 0.5237,
+      "flight_cruise_mean_d": 0.0465,
+      "flight_cruise_mean_auroc": 0.5222,
+      "flight_p99_d": -0.2067,
+      "flight_p99_auroc": 0.5573
+    },
+    "surge_range4": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.75,
+        "p05": 3.075000762939453,
+        "p25": 7.299999237060547,
+        "median": 14.274999618530273,
+        "mean": 24.59147075429722,
+        "std": 27.714294743687862,
+        "p75": 26.0,
+        "p95": 100.0,
+        "p99": 100.0,
+        "max": 100.0
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 1.1499996185302734,
+        "p05": 3.200000762939453,
+        "p25": 7.474998474121094,
+        "median": 13.774999618530273,
+        "mean": 24.037736460879135,
+        "std": 27.01536741626687,
+        "p75": 25.625,
+        "p95": 100.0,
+        "p99": 100.0,
+        "max": 100.0
+      },
+      "ts_d": -0.0202,
+      "ts_ks": 0.0374,
+      "ts_auroc": 0.505,
+      "cruise_ts_d": -0.008,
+      "cruise_ts_auroc": 0.5046,
+      "flight_mean_d": 0.0442,
+      "flight_mean_auroc": 0.5227,
+      "flight_cruise_mean_d": 0.0345,
+      "flight_cruise_mean_auroc": 0.5215,
+      "flight_p99_d": -0.1008,
+      "flight_p99_auroc": 0.514
+    },
+    "surge_abs_L1_L2": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 1.1499996185302734,
+        "median": 2.8999996185302734,
+        "mean": 10.074812310179077,
+        "std": 23.699036335208795,
+        "p75": 5.59999942779541,
+        "p95": 85.92500305175781,
+        "p99": 100.0,
+        "max": 100.0
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.20000076293945312,
+        "p25": 1.25,
+        "median": 2.84999942779541,
+        "mean": 11.532974942980621,
+        "std": 25.493808977019725,
+        "p75": 5.600000381469727,
+        "p95": 86.875,
+        "p99": 100.0,
+        "max": 100.0
+      },
+      "ts_d": 0.0592,
+      "ts_ks": 0.0556,
+      "ts_auroc": 0.5112,
+      "cruise_ts_d": 0.1848,
+      "cruise_ts_auroc": 0.5156,
+      "flight_mean_d": 0.0874,
+      "flight_mean_auroc": 0.5182,
+      "flight_cruise_mean_d": 0.0531,
+      "flight_cruise_mean_auroc": 0.5081,
+      "flight_p99_d": 0.019,
+      "flight_p99_auroc": 0.5156
+    },
+    "surge_abs_R1_R2": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 1.5,
+        "mean": 8.770259644656374,
+        "std": 23.552945454288636,
+        "p75": 4.69999885559082,
+        "p95": 94.94999694824219,
+        "p99": 100.0,
+        "max": 100.0
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 1.2000007629394531,
+        "mean": 6.9283129986863266,
+        "std": 20.220681549613058,
+        "p75": 4.5,
+        "p95": 17.125,
+        "p99": 100.0,
+        "max": 100.0
+      },
+      "ts_d": -0.0841,
+      "ts_ks": 0.0696,
+      "ts_auroc": 0.526,
+      "cruise_ts_d": -0.1355,
+      "cruise_ts_auroc": 0.5164,
+      "flight_mean_d": -0.1088,
+      "flight_mean_auroc": 0.5248,
+      "flight_cruise_mean_d": -0.1032,
+      "flight_cruise_mean_auroc": 0.5294,
+      "flight_p99_d": -0.1487,
+      "flight_p99_auroc": 0.5339
+    },
+    "surge_abs_L_R_mean": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.34999847412109375,
+        "p25": 2.837501287460327,
+        "median": 8.1875,
+        "mean": 13.603195687036216,
+        "std": 14.644066389426023,
+        "p75": 19.887500762939453,
+        "p95": 45.23749923706055,
+        "p99": 67.125,
+        "max": 100.0
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.4500007629394531,
+        "p25": 3.299999237060547,
+        "median": 9.025001525878906,
+        "mean": 13.753908200017941,
+        "std": 14.133991554886087,
+        "p75": 18.787498474121094,
+        "p95": 44.537498474121094,
+        "p99": 56.75,
+        "max": 100.0
+      },
+      "ts_d": 0.0105,
+      "ts_ks": 0.0362,
+      "ts_auroc": 0.5107,
+      "cruise_ts_d": -0.01,
+      "cruise_ts_auroc": 0.5041,
+      "flight_mean_d": 0.0993,
+      "flight_mean_auroc": 0.5314,
+      "flight_cruise_mean_d": 0.0902,
+      "flight_cruise_mean_auroc": 0.5307,
+      "flight_p99_d": 0.0217,
+      "flight_p99_auroc": 0.5191
+    },
+    "pack_cotemp_abs_L_R": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": 0.0,
+        "p01": 0.15000152587890625,
+        "p05": 0.7749996185302734,
+        "p25": 3.9749984741210938,
+        "median": 9.875,
+        "mean": 17.638072576958237,
+        "std": 18.95899108476899,
+        "p75": 26.850000381469727,
+        "p95": 54.32499694824219,
+        "p99": 80.4749984741211,
+        "max": 156.125
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": 0.0,
+        "p01": 0.125,
+        "p05": 0.6749992370605469,
+        "p25": 3.7749977111816406,
+        "median": 10.675003051757812,
+        "mean": 17.94742825545108,
+        "std": 19.667605357561253,
+        "p75": 25.30000114440918,
+        "p95": 57.14999771118164,
+        "p99": 87.57499694824219,
+        "max": 153.5
+      },
+      "ts_d": 0.016,
+      "ts_ks": 0.0241,
+      "ts_auroc": 0.5001,
+      "cruise_ts_d": 0.0355,
+      "cruise_ts_auroc": 0.5058,
+      "flight_mean_d": 0.067,
+      "flight_mean_auroc": 0.5042,
+      "flight_cruise_mean_d": 0.069,
+      "flight_cruise_mean_auroc": 0.513,
+      "flight_p99_d": 0.0798,
+      "flight_p99_auroc": 0.5155
+    },
+    "pack_cotemp_signed_L_R": {
+      "normal_ts": {
+        "count": 1598912,
+        "min": -100.29999542236328,
+        "p01": -52.849998474121094,
+        "p05": -25.125,
+        "p25": -5.40625,
+        "median": 2.200000762939453,
+        "mean": 7.874680577768072,
+        "std": 24.668492227301467,
+        "p75": 19.400001525878906,
+        "p95": 51.75,
+        "p99": 77.2750015258789,
+        "max": 156.125
+      },
+      "fault_ts": {
+        "count": 1717840,
+        "min": -107.99999237060547,
+        "p01": -53.22500228881836,
+        "p05": -30.450000762939453,
+        "p25": -5.024997711181641,
+        "median": 2.674999237060547,
+        "mean": 7.142615131834696,
+        "std": 25.64971907008803,
+        "p75": 16.349998474121094,
+        "p95": 55.150001525878906,
+        "p99": 82.6500015258789,
+        "max": 153.5
+      },
+      "ts_d": -0.0291,
+      "ts_ks": 0.0358,
+      "ts_auroc": 0.5006,
+      "cruise_ts_d": -0.0528,
+      "cruise_ts_auroc": 0.5038,
+      "flight_mean_d": 0.0366,
+      "flight_mean_auroc": 0.5135,
+      "flight_cruise_mean_d": -0.0462,
+      "flight_cruise_mean_auroc": 0.5002,
+      "flight_p99_d": 0.098,
+      "flight_p99_auroc": 0.516
+    }
+  },
+  "cruise_corr": {
+    "sensors": [
+      "alt_std",
+      "ias",
+      "L1_pres",
+      "L1_temp",
+      "L1_rpm",
+      "L1_surge",
+      "L2_pres",
+      "L2_temp",
+      "L2_rpm",
+      "L2_surge",
+      "L_packT",
+      "R1_pres",
+      "R1_temp",
+      "R1_rpm",
+      "R1_surge",
+      "R2_pres",
+      "R2_temp",
+      "R2_rpm",
+      "R2_surge",
+      "R_packT"
+    ],
+    "normal": [
+      [
+        1.0,
+        -0.8807688250712844,
+        -0.5660246727318251,
+        0.1615205684344978,
+        0.16888091809279507,
+        0.0008897259153658448,
+        -0.5392418257817243,
+        0.1412090666777677,
+        0.16870362050739415,
+        0.028959001394438664,
+        -0.11918416007242447,
+        -0.0765610930057713,
+        0.03032363137939604,
+        0.076414955255403,
+        0.07124608862246838,
+        -0.0787268296731456,
+        0.038056696563097944,
+        0.07216081289539693,
+        0.07116718195319509,
+        -0.11026554291070942
+      ],
+      [
+        -0.8807688250712844,
+        1.0,
+        0.41363279803561676,
+        -0.21651677737783717,
+        -0.21831956942259875,
+        0.0021914195907651534,
+        0.3959448971210295,
+        -0.19368274264912036,
+        -0.21731064621644292,
+        -0.030049351551290487,
+        0.07149063226481243,
+        0.04043547737026457,
+        -0.05807814516573093,
+        -0.1092366203741263,
+        -0.12056430564230902,
+        0.051552563856811895,
+        -0.06545339519911926,
+        -0.09588033524923474,
+        -0.10109063241063308,
+        0.06828177283951503
+      ],
+      [
+        -0.5660246727318251,
+        0.41363279803561676,
+        1.0,
+        0.4417464933522082,
+        0.26852753840129384,
+        -0.24187274313526716,
+        0.9567471970524428,
+        0.4365776475967435,
+        0.26934370796849716,
+        -0.1754635889701404,
+        0.5591425492342129,
+        0.015390988721557858,
+        -0.06382086929262092,
+        -0.12272317787013097,
+        -0.1513321589474972,
+        -0.0016886344327394262,
+        -0.08167099177809868,
+        -0.13569916598995846,
+        -0.20971341675240474,
+        0.2953612405747681
+      ],
+      [
+        0.1615205684344978,
+        -0.21651677737783717,
+        0.4417464933522082,
+        1.0,
+        0.893450939535818,
+        0.19132877063252468,
+        0.43234836955310535,
+        0.969401929684251,
+        0.8855823991886885,
+        0.26069140151499803,
+        0.07717298225274839,
+        -0.03799161050413387,
+        -0.038906702876517436,
+        -0.08924427505213696,
+        0.011337280657956503,
+        -0.06183308526766247,
+        -0.0640007467358578,
+        -0.11095789852541402,
+        -0.07886135603735582,
+        0.12271145499976369
+      ],
+      [
+        0.16888091809279507,
+        -0.21831956942259875,
+        0.26852753840129384,
+        0.893450939535818,
+        1.0,
+        0.42555810253295995,
+        0.2562838499611058,
+        0.9091751426087776,
+        0.9888961282394497,
+        0.4634373235227626,
+        -0.2154765062063754,
+        -0.10973834486640353,
+        -0.13100210045263005,
+        -0.15614454097137292,
+        -0.0050345739993469035,
+        -0.12150890935831937,
+        -0.14283628362061507,
+        -0.16345145535181752,
+        -0.03782350557925987,
+        -0.053063088000880713
+      ],
+      [
+        0.0008897259153658448,
+        0.0021914195907651534,
+        -0.24187274313526716,
+        0.19132877063252468,
+        0.42555810253295995,
+        1.0,
+        -0.261476638714216,
+        0.20021027840251346,
+        0.39110568086424086,
+        0.8953239348712321,
+        -0.5242445954133481,
+        0.04265405952278795,
+        -0.008732694149806278,
+        -0.022934727446961182,
+        0.2674787401797871,
+        0.0457809683448386,
+        -0.006337559794466372,
+        -0.020642359451817704,
+        0.3032907495688456,
+        -0.17052747933453843
+      ],
+      [
+        -0.5392418257817243,
+        0.3959448971210295,
+        0.9567471970524428,
+        0.43234836955310535,
+        0.2562838499611058,
+        -0.261476638714216,
+        1.0,
+        0.44678687686623186,
+        0.29747173340391364,
+        -0.13462109679967169,
+        0.5409751659787088,
+        0.028739499668788988,
+        -0.06332659914101525,
+        -0.12651902572751417,
+        -0.12306937539105163,
+        0.008565235326399986,
+        -0.08309808570664726,
+        -0.14335693402242178,
+        -0.20685965734206424,
+        0.2960673192902282
+      ],
+      [
+        0.1412090666777677,
+        -0.19368274264912036,
+        0.4365776475967435,
+        0.969401929684251,
+        0.9091751426087776,
+        0.20021027840251346,
+        0.44678687686623186,
+        1.0,
+        0.9151585890759649,
+        0.28764924072248205,
+        0.02251903141586076,
+        -0.052879054220100676,
+        -0.07764894807825932,
+        -0.13308173974501628,
+        -0.04726881662036914,
+        -0.07670507538917254,
+        -0.09882027743518897,
+        -0.1529490526230206,
+        -0.12924451612743063,
+        0.11413981743764881
+      ],
+      [
+        0.16870362050739415,
+        -0.21731064621644292,
+        0.26934370796849716,
+        0.8855823991886885,
+        0.9888961282394497,
+        0.39110568086424086,
+        0.29747173340391364,
+        0.9151585890759649,
+        1.0,
+        0.4695239852925051,
+        -0.2068980168153412,
+        -0.11342062291146418,
+        -0.1357073959712684,
+        -0.15970884551007858,
+        -0.009801851697528233,
+        -0.12539984570702592,
+        -0.14758502128279696,
+        -0.16696782633300636,
+        -0.04638273669678483,
+        -0.05517087969688316
+      ],
+      [
+        0.028959001394438664,
+        -0.030049351551290487,
+        -0.1754635889701404,
+        0.26069140151499803,
+        0.4634373235227626,
+        0.8953239348712321,
+        -0.13462109679967169,
+        0.28764924072248205,
+        0.4695239852925051,
+        1.0,
+        -0.43610403593837727,
+        0.027386580056235375,
+        -0.003353949192277287,
+        -0.015188936617053544,
+        0.25295880005311455,
+        0.03176329234234839,
+        -0.005656070082847659,
+        -0.00736845239043464,
+        0.333988659611165,
+        -0.16658617769679776
+      ],
+      [
+        -0.11918416007242447,
+        0.07149063226481243,
+        0.5591425492342129,
+        0.07717298225274839,
+        -0.2154765062063754,
+        -0.5242445954133481,
+        0.5409751659787088,
+        0.02251903141586076,
+        -0.2068980168153412,
+        -0.43610403593837727,
+        1.0,
+        0.00582793693680449,
+        0.005579958181084735,
+        -0.01424766886995147,
+        -0.0988978725440024,
+        -0.021426446002534825,
+        -0.013763772764041636,
+        -0.04010971378427198,
+        -0.18819693666262102,
+        0.4147155480221084
+      ],
+      [
+        -0.0765610930057713,
+        0.04043547737026457,
+        0.015390988721557858,
+        -0.03799161050413387,
+        -0.10973834486640353,
+        0.04265405952278795,
+        0.028739499668788988,
+        -0.052879054220100676,
+        -0.11342062291146418,
+        0.027386580056235375,
+        0.00582793693680449,
+        1.0,
+        0.897535557074827,
+        0.7211960228254534,
+        0.545796461760846,
+        0.9892170038294763,
+        0.8779975933457442,
+        0.6855489687177125,
+        0.503968100990687,
+        0.7132811208131806
+      ],
+      [
+        0.03032363137939604,
+        -0.05807814516573093,
+        -0.06382086929262092,
+        -0.038906702876517436,
+        -0.13100210045263005,
+        -0.008732694149806278,
+        -0.06332659914101525,
+        -0.07764894807825932,
+        -0.1357073959712684,
+        -0.003353949192277287,
+        0.005579958181084735,
+        0.897535557074827,
+        1.0,
+        0.936101745422117,
+        0.6010822452158651,
+        0.9103814945532139,
+        0.99422147884825,
+        0.9228973493436986,
+        0.6661317770108701,
+        0.5211421881566783
+      ],
+      [
+        0.076414955255403,
+        -0.1092366203741263,
+        -0.12272317787013097,
+        -0.08924427505213696,
+        -0.15614454097137292,
+        -0.022934727446961182,
+        -0.12651902572751417,
+        -0.13308173974501628,
+        -0.15970884551007858,
+        -0.015188936617053544,
+        -0.01424766886995147,
+        0.7211960228254534,
+        0.936101745422117,
+        1.0,
+        0.6579211807768203,
+        0.734838936502007,
+        0.9476408261187916,
+        0.9878359418692488,
+        0.734884942054926,
+        0.2961170334661436
+      ],
+      [
+        0.07124608862246838,
+        -0.12056430564230902,
+        -0.1513321589474972,
+        0.011337280657956503,
+        -0.0050345739993469035,
+        0.2674787401797871,
+        -0.12306937539105163,
+        -0.04726881662036914,
+        -0.009801851697528233,
+        0.25295880005311455,
+        -0.0988978725440024,
+        0.545796461760846,
+        0.6010822452158651,
+        0.6579211807768203,
+        1.0,
+        0.49100985330971014,
+        0.5814905906238231,
+        0.5786247977216487,
+        0.7993135805997412,
+        0.23590431291948716
+      ],
+      [
+        -0.0787268296731456,
+        0.051552563856811895,
+        -0.0016886344327394262,
+        -0.06183308526766247,
+        -0.12150890935831937,
+        0.0457809683448386,
+        0.008565235326399986,
+        -0.07670507538917254,
+        -0.12539984570702592,
+        0.03176329234234839,
+        -0.021426446002534825,
+        0.9892170038294763,
+        0.9103814945532139,
+        0.734838936502007,
+        0.49100985330971014,
+        1.0,
+        0.8988404926503047,
+        0.7213457065601165,
+        0.529660476250039,
+        0.6581599305017062
+      ],
+      [
+        0.038056696563097944,
+        -0.06545339519911926,
+        -0.08167099177809868,
+        -0.0640007467358578,
+        -0.14283628362061507,
+        -0.006337559794466372,
+        -0.08309808570664726,
+        -0.09882027743518897,
+        -0.14758502128279696,
+        -0.005656070082847659,
+        -0.013763772764041636,
+        0.8779975933457442,
+        0.99422147884825,
+        0.9476408261187916,
+        0.5814905906238231,
+        0.8988404926503047,
+        1.0,
+        0.9428488158900546,
+        0.6809778718592344,
+        0.46962775619665725
+      ],
+      [
+        0.07216081289539693,
+        -0.09588033524923474,
+        -0.13569916598995846,
+        -0.11095789852541402,
+        -0.16345145535181752,
+        -0.020642359451817704,
+        -0.14335693402242178,
+        -0.1529490526230206,
+        -0.16696782633300636,
+        -0.00736845239043464,
+        -0.04010971378427198,
+        0.6855489687177125,
+        0.9228973493436986,
+        0.9878359418692488,
+        0.5786247977216487,
+        0.7213457065601165,
+        0.9428488158900546,
+        1.0,
+        0.7449609692894078,
+        0.22561842513680946
+      ],
+      [
+        0.07116718195319509,
+        -0.10109063241063308,
+        -0.20971341675240474,
+        -0.07886135603735582,
+        -0.03782350557925987,
+        0.3032907495688456,
+        -0.20685965734206424,
+        -0.12924451612743063,
+        -0.04638273669678483,
+        0.333988659611165,
+        -0.18819693666262102,
+        0.503968100990687,
+        0.6661317770108701,
+        0.734884942054926,
+        0.7993135805997412,
+        0.529660476250039,
+        0.6809778718592344,
+        0.7449609692894078,
+        1.0,
+        0.011374991194421773
+      ],
+      [
+        -0.11026554291070942,
+        0.06828177283951503,
+        0.2953612405747681,
+        0.12271145499976369,
+        -0.053063088000880713,
+        -0.17052747933453843,
+        0.2960673192902282,
+        0.11413981743764881,
+        -0.05517087969688316,
+        -0.16658617769679776,
+        0.4147155480221084,
+        0.7132811208131806,
+        0.5211421881566783,
+        0.2961170334661436,
+        0.23590431291948716,
+        0.6581599305017062,
+        0.46962775619665725,
+        0.22561842513680946,
+        0.011374991194421773,
+        1.0
+      ]
+    ],
+    "fault_warning": [
+      [
+        1.0,
+        -0.905420835611118,
+        -0.44437096144324983,
+        0.01128960903143884,
+        0.07936401665812767,
+        -0.0951462902107013,
+        -0.6143811053426603,
+        0.11871002404702838,
+        0.5556982149798236,
+        0.013186710457369142,
+        -0.07917794096479482,
+        -0.04452953235500895,
+        0.0688610383661729,
+        0.13050816526580547,
+        0.05958116937914447,
+        -0.04647664242917542,
+        0.07866348919124264,
+        0.12984948694567341,
+        0.05858900016112756,
+        -0.1327846363921354
+      ],
+      [
+        -0.905420835611118,
+        1.0,
+        0.3955055105229557,
+        -0.01417118281828059,
+        -0.07582375050513787,
+        0.08555453828586133,
+        0.5346375043631019,
+        -0.12801961152193767,
+        -0.5548797225548601,
+        -0.03377767566390885,
+        0.05714062771418868,
+        0.07544088611218726,
+        -0.04401087615858298,
+        -0.11383331832904856,
+        -0.03948074332872521,
+        0.07749915723674583,
+        -0.05132068912361569,
+        -0.11313641463089727,
+        -0.03972645345918769,
+        0.14121454830608163
+      ],
+      [
+        -0.44437096144324983,
+        0.3955055105229557,
+        1.0,
+        0.8304838780772417,
+        0.8019813700726841,
+        0.17329006286039864,
+        0.7678998036301659,
+        0.42517146891748087,
+        -0.007600247520743693,
+        -0.5993016269447359,
+        0.4296337416161455,
+        0.027511507586401373,
+        0.08427931210862105,
+        0.07199988694529781,
+        0.08881868406874803,
+        0.02735317291609164,
+        0.08378317149963983,
+        0.07190309500071763,
+        0.08973755246299966,
+        0.20572904142209353
+      ],
+      [
+        0.01128960903143884,
+        -0.01417118281828059,
+        0.8304838780772417,
+        1.0,
+        0.9048195176278919,
+        0.0924034285507268,
+        0.5010553869007063,
+        0.6954354501172609,
+        0.33010065262393223,
+        -0.6690834559227468,
+        0.41801950001209115,
+        0.00678965116154844,
+        0.14570612884681128,
+        0.14191747351770248,
+        0.10674147822965091,
+        0.005385002208302809,
+        0.15029136792569192,
+        0.141505599915096,
+        0.09750548863803765,
+        0.14987560137718148
+      ],
+      [
+        0.07936401665812767,
+        -0.07582375050513787,
+        0.8019813700726841,
+        0.9048195176278919,
+        1.0,
+        0.28285483672261924,
+        0.28393973246483595,
+        0.36166922249665723,
+        0.09388045398272502,
+        -0.6637057123537734,
+        0.19294191117117487,
+        -0.04432356464141173,
+        0.13069588845473057,
+        0.186674387165766,
+        0.16132777821110866,
+        -0.04561951106253918,
+        0.1431892786352089,
+        0.18638509344601326,
+        0.16110768409504808,
+        0.02707079881985619
+      ],
+      [
+        -0.0951462902107013,
+        0.08555453828586133,
+        0.17329006286039864,
+        0.0924034285507268,
+        0.28285483672261924,
+        1.0,
+        -0.06543608665664644,
+        -0.21900642387912309,
+        -0.19045747126168414,
+        0.39489706277358994,
+        -0.3106062041756402,
+        -0.1203709415409394,
+        0.0027349746737495234,
+        0.10456268145654186,
+        0.26504644321739357,
+        -0.11591176846694577,
+        0.017146979042194848,
+        0.10428216268357414,
+        0.25863260749821876,
+        -0.21732697595440345
+      ],
+      [
+        -0.6143811053426603,
+        0.5346375043631019,
+        0.7678998036301659,
+        0.5010553869007063,
+        0.28393973246483595,
+        -0.06543608665664644,
+        1.0,
+        0.5466585812552239,
+        0.20393726236168105,
+        -0.2664052187589853,
+        0.6480969006024795,
+        0.10285298303709284,
+        0.027548866734976904,
+        -0.054515353383478515,
+        -0.007640810616589486,
+        0.10248417974822563,
+        0.014258836408929896,
+        -0.0546882129918142,
+        -0.0015935471007622912,
+        0.33869625342928145
+      ],
+      [
+        0.11871002404702838,
+        -0.12801961152193767,
+        0.42517146891748087,
+        0.6954354501172609,
+        0.36166922249665723,
+        -0.21900642387912309,
+        0.5466585812552239,
+        1.0,
+        0.7633714903076463,
+        -0.3136976267195597,
+        0.6304215757650243,
+        0.08869350934016157,
+        0.1272408029817494,
+        0.041200793682391594,
+        0.027988264324613234,
+        0.08766994560998351,
+        0.11991830614323531,
+        0.040547626461797104,
+        0.003966226817669271,
+        0.2668950577050293
+      ],
+      [
+        0.5556982149798236,
+        -0.5548797225548601,
+        -0.007600247520743693,
+        0.33010065262393223,
+        0.09388045398272502,
+        -0.19045747126168414,
+        0.20393726236168105,
+        0.7633714903076463,
+        1.0,
+        0.04966866521462495,
+        0.5544705653807144,
+        -0.004893787628469705,
+        0.0067738641980668425,
+        -0.030451221468598185,
+        -0.03707404762873477,
+        -0.007468346105253668,
+        0.004469731296906891,
+        -0.0314680628958439,
+        -0.04409366122310862,
+        0.15448709729275842
+      ],
+      [
+        0.013186710457369142,
+        -0.03377767566390885,
+        -0.5993016269447359,
+        -0.6690834559227468,
+        -0.6637057123537734,
+        0.39489706277358994,
+        -0.2664052187589853,
+        -0.3136976267195597,
+        0.04966866521462495,
+        1.0,
+        -0.2237713239168448,
+        -0.16046060112396138,
+        -0.20172747382265804,
+        -0.15848585995239592,
+        -0.027087272430410533,
+        -0.1565391503566838,
+        -0.20572509097434719,
+        -0.15869450718131986,
+        -0.03046539228719224,
+        -0.18979432507115776
+      ],
+      [
+        -0.07917794096479482,
+        0.05714062771418868,
+        0.4296337416161455,
+        0.41801950001209115,
+        0.19294191117117487,
+        -0.3106062041756402,
+        0.6480969006024795,
+        0.6304215757650243,
+        0.5544705653807144,
+        -0.2237713239168448,
+        1.0,
+        -0.033598005052242384,
+        -0.12072741154547155,
+        -0.19359709438526843,
+        -0.19804199735971742,
+        -0.034376339325925216,
+        -0.13349171377419178,
+        -0.19409493385702278,
+        -0.2075411650839482,
+        0.36942469613292434
+      ],
+      [
+        -0.04452953235500895,
+        0.07544088611218726,
+        0.027511507586401373,
+        0.00678965116154844,
+        -0.04432356464141173,
+        -0.1203709415409394,
+        0.10285298303709284,
+        0.08869350934016157,
+        -0.004893787628469705,
+        -0.16046060112396138,
+        -0.033598005052242384,
+        1.0,
+        0.86595124190112,
+        0.6193417262090724,
+        0.5315496137818415,
+        0.9994844677356021,
+        0.8483262498302991,
+        0.6193748592161366,
+        0.5424883504534892,
+        0.6831217295668416
+      ],
+      [
+        0.0688610383661729,
+        -0.04401087615858298,
+        0.08427931210862105,
+        0.14570612884681128,
+        0.13069588845473057,
+        0.0027349746737495234,
+        0.027548866734976904,
+        0.1272408029817494,
+        0.0067738641980668425,
+        -0.20172747382265804,
+        -0.12072741154547155,
+        0.86595124190112,
+        1.0,
+        0.9119902722323029,
+        0.7890946338877989,
+        0.8697781068227114,
+        0.99218274810332,
+        0.9119445275509434,
+        0.7914537904523948,
+        0.42236591816496605
+      ],
+      [
+        0.13050816526580547,
+        -0.11383331832904856,
+        0.07199988694529781,
+        0.14191747351770248,
+        0.186674387165766,
+        0.10456268145654186,
+        -0.054515353383478515,
+        0.041200793682391594,
+        -0.030451221468598185,
+        -0.15848585995239592,
+        -0.19359709438526843,
+        0.6193417262090724,
+        0.9119902722323029,
+        1.0,
+        0.8737675832305818,
+        0.6248073871111162,
+        0.9262818666315806,
+        0.9999985718221601,
+        0.8827018242149073,
+        0.07124077079133684
+      ],
+      [
+        0.05958116937914447,
+        -0.03948074332872521,
+        0.08881868406874803,
+        0.10674147822965091,
+        0.16132777821110866,
+        0.26504644321739357,
+        -0.007640810616589486,
+        0.027988264324613234,
+        -0.03707404762873477,
+        -0.027087272430410533,
+        -0.19804199735971742,
+        0.5315496137818415,
+        0.7890946338877989,
+        0.8737675832305818,
+        1.0,
+        0.5409913536972308,
+        0.7994543255948365,
+        0.8736770189416493,
+        0.9608169561880776,
+        -0.01539919347239588
+      ],
+      [
+        -0.04647664242917542,
+        0.07749915723674583,
+        0.02735317291609164,
+        0.005385002208302809,
+        -0.04561951106253918,
+        -0.11591176846694577,
+        0.10248417974822563,
+        0.08766994560998351,
+        -0.007468346105253668,
+        -0.1565391503566838,
+        -0.034376339325925216,
+        0.9994844677356021,
+        0.8697781068227114,
+        0.6248073871111162,
+        0.5409913536972308,
+        1.0,
+        0.8519731536728402,
+        0.624838726833683,
+        0.5458492593639809,
+        0.6817425799203307
+      ],
+      [
+        0.07866348919124264,
+        -0.05132068912361569,
+        0.08378317149963983,
+        0.15029136792569192,
+        0.1431892786352089,
+        0.017146979042194848,
+        0.014258836408929896,
+        0.11991830614323531,
+        0.004469731296906891,
+        -0.20572509097434719,
+        -0.13349171377419178,
+        0.8483262498302991,
+        0.99218274810332,
+        0.9262818666315806,
+        0.7994543255948365,
+        0.8519731536728402,
+        1.0,
+        0.9262433792356068,
+        0.8031896282729534,
+        0.3851645339911158
+      ],
+      [
+        0.12984948694567341,
+        -0.11313641463089727,
+        0.07190309500071763,
+        0.141505599915096,
+        0.18638509344601326,
+        0.10428216268357414,
+        -0.0546882129918142,
+        0.040547626461797104,
+        -0.0314680628958439,
+        -0.15869450718131986,
+        -0.19409493385702278,
+        0.6193748592161366,
+        0.9119445275509434,
+        0.9999985718221601,
+        0.8736770189416493,
+        0.624838726833683,
+        0.9262433792356068,
+        1.0,
+        0.8826410150587145,
+        0.07093814914944696
+      ],
+      [
+        0.05858900016112756,
+        -0.03972645345918769,
+        0.08973755246299966,
+        0.09750548863803765,
+        0.16110768409504808,
+        0.25863260749821876,
+        -0.0015935471007622912,
+        0.003966226817669271,
+        -0.04409366122310862,
+        -0.03046539228719224,
+        -0.2075411650839482,
+        0.5424883504534892,
+        0.7914537904523948,
+        0.8827018242149073,
+        0.9608169561880776,
+        0.5458492593639809,
+        0.8031896282729534,
+        0.8826410150587145,
+        1.0,
+        -0.018506924549938908
+      ],
+      [
+        -0.1327846363921354,
+        0.14121454830608163,
+        0.20572904142209353,
+        0.14987560137718148,
+        0.02707079881985619,
+        -0.21732697595440345,
+        0.33869625342928145,
+        0.2668950577050293,
+        0.15448709729275842,
+        -0.18979432507115776,
+        0.36942469613292434,
+        0.6831217295668416,
+        0.42236591816496605,
+        0.07124077079133684,
+        -0.01539919347239588,
+        0.6817425799203307,
+        0.3851645339911158,
+        0.07093814914944696,
+        -0.018506924549938908,
+        1.0
+      ]
+    ],
+    "delta": [
+      [
+        0.0,
+        -0.02465201053983357,
+        0.12165371128857527,
+        -0.15023095940305897,
+        -0.0895169014346674,
+        -0.09603601612606714,
+        -0.07513927956093602,
+        -0.02249904263073932,
+        0.38699459447242945,
+        -0.01577229093706952,
+        0.04000621910762965,
+        0.03203156065076235,
+        0.03853740698677686,
+        0.05409321001040247,
+        -0.011664919243323912,
+        0.032250187243970184,
+        0.04060679262814469,
+        0.05768867405027649,
+        -0.01257818179206753,
+        -0.022519093481425972
+      ],
+      [
+        -0.02465201053983357,
+        0.0,
+        -0.018127287512661072,
+        0.20234559455955659,
+        0.14249581891746088,
+        0.08336311869509618,
+        0.13869260724207239,
+        0.0656631311271827,
+        -0.33756907633841715,
+        -0.003728324112618364,
+        -0.014350004550623754,
+        0.035005408741922685,
+        0.01406726900714795,
+        -0.004596697954922249,
+        0.08108356231358381,
+        0.025946593379933935,
+        0.01413270607550357,
+        -0.01725607938166253,
+        0.06136417895144539,
+        0.0729327754665666
+      ],
+      [
+        0.12165371128857527,
+        -0.018127287512661072,
+        0.0,
+        0.38873738472503344,
+        0.5334538316713903,
+        0.4151628059956658,
+        -0.18884739342227697,
+        -0.011406178679262635,
+        -0.27694395548924083,
+        -0.4238380379745955,
+        -0.12950880761806743,
+        0.012120518864843515,
+        0.14810018140124198,
+        0.19472306481542878,
+        0.24015084301624523,
+        0.029041807348831064,
+        0.16545416327773851,
+        0.20760226099067608,
+        0.2994509692154044,
+        -0.08963219915267456
+      ],
+      [
+        -0.15023095940305897,
+        0.20234559455955659,
+        0.38873738472503344,
+        0.0,
+        0.011368578092073922,
+        -0.09892534208179789,
+        0.06870701734760093,
+        -0.27396647956699005,
+        -0.5554817465647564,
+        -0.9297748574377448,
+        0.34084651775934277,
+        0.04478126166568231,
+        0.1846128317233287,
+        0.23116174856983945,
+        0.09540419757169441,
+        0.06721808747596528,
+        0.21429211466154974,
+        0.25246349844051,
+        0.17636684467539349,
+        0.02716414637741779
+      ],
+      [
+        -0.0895169014346674,
+        0.14249581891746088,
+        0.5334538316713903,
+        0.011368578092073922,
+        0.0,
+        -0.1427032658103407,
+        0.027655882503730134,
+        -0.5475059201121204,
+        -0.8950156742567247,
+        -1.127143035876536,
+        0.40841841737755025,
+        0.06541478022499181,
+        0.2616979889073606,
+        0.34281892813713893,
+        0.16636235221045556,
+        0.0758893982957802,
+        0.286025562255824,
+        0.34983654879783077,
+        0.19893118967430795,
+        0.08013388682073691
+      ],
+      [
+        -0.09603601612606714,
+        0.08336311869509618,
+        0.4151628059956658,
+        -0.09892534208179789,
+        -0.1427032658103407,
+        0.0,
+        0.19604055205756957,
+        -0.41921670228163654,
+        -0.581563152125925,
+        -0.5004268720976421,
+        0.2136383912377079,
+        -0.16302500106372736,
+        0.0114676688235558,
+        0.12749740890350306,
+        -0.002432296962393554,
+        -0.16169273681178437,
+        0.02348453883666122,
+        0.12492452213539185,
+        -0.04465814207062685,
+        -0.046799496619865016
+      ],
+      [
+        -0.07513927956093602,
+        0.13869260724207239,
+        -0.18884739342227697,
+        0.06870701734760093,
+        0.027655882503730134,
+        0.19604055205756957,
+        0.0,
+        0.09987170438899207,
+        -0.09353447104223259,
+        -0.13178412195931363,
+        0.10712173462377073,
+        0.07411348336830385,
+        0.09087546587599216,
+        0.07200367234403565,
+        0.11542856477446214,
+        0.09391894442182565,
+        0.09735692211557716,
+        0.08866872103060758,
+        0.20526611024130195,
+        0.04262893413905322
+      ],
+      [
+        -0.02249904263073932,
+        0.0656631311271827,
+        -0.011406178679262635,
+        -0.27396647956699005,
+        -0.5475059201121204,
+        -0.41921670228163654,
+        0.09987170438899207,
+        0.0,
+        -0.15178709876831864,
+        -0.6013468674420417,
+        0.6079025443491636,
+        0.14157256356026224,
+        0.20488975106000873,
+        0.17428253342740788,
+        0.07525708094498237,
+        0.16437502099915605,
+        0.2187385835784243,
+        0.1934966790848177,
+        0.1332107429450999,
+        0.1527552402673805
+      ],
+      [
+        0.38699459447242945,
+        -0.33756907633841715,
+        -0.27694395548924083,
+        -0.5554817465647564,
+        -0.8950156742567247,
+        -0.581563152125925,
+        -0.09353447104223259,
+        -0.15178709876831864,
+        0.0,
+        -0.4198553200778802,
+        0.7613685821960556,
+        0.10852683528299448,
+        0.14248126016933524,
+        0.1292576240414804,
+        -0.027272195931206538,
+        0.11793149960177225,
+        0.15205475257970386,
+        0.13549976343716247,
+        0.002289075473676211,
+        0.2096579769896416
+      ],
+      [
+        -0.01577229093706952,
+        -0.003728324112618364,
+        -0.4238380379745955,
+        -0.9297748574377448,
+        -1.127143035876536,
+        -0.5004268720976421,
+        -0.13178412195931363,
+        -0.6013468674420417,
+        -0.4198553200778802,
+        0.0,
+        0.21233271202153248,
+        -0.18784718118019675,
+        -0.19837352463038074,
+        -0.14329692333534239,
+        -0.2800460724835251,
+        -0.1883024426990322,
+        -0.20006902089149953,
+        -0.15132605479088523,
+        -0.3644540518983572,
+        -0.02320814737436
+      ],
+      [
+        0.04000621910762965,
+        -0.014350004550623754,
+        -0.12950880761806743,
+        0.34084651775934277,
+        0.40841841737755025,
+        0.2136383912377079,
+        0.10712173462377073,
+        0.6079025443491636,
+        0.7613685821960556,
+        0.21233271202153248,
+        0.0,
+        -0.03942594198904687,
+        -0.1263073697265563,
+        -0.17934942551531696,
+        -0.09914412481571502,
+        -0.012949893323390391,
+        -0.11972794101015014,
+        -0.1539852200727508,
+        -0.019344228421327186,
+        -0.04529085188918408
+      ],
+      [
+        0.03203156065076235,
+        0.035005408741922685,
+        0.012120518864843515,
+        0.04478126166568231,
+        0.06541478022499181,
+        -0.16302500106372736,
+        0.07411348336830385,
+        0.14157256356026224,
+        0.10852683528299448,
+        -0.18784718118019675,
+        -0.03942594198904687,
+        0.0,
+        -0.03158431517370697,
+        -0.10185429661638101,
+        -0.01424684797900444,
+        0.010267463906125762,
+        -0.029671343515445092,
+        -0.06617410950157598,
+        0.03852024946280219,
+        -0.03015939124633904
+      ],
+      [
+        0.03853740698677686,
+        0.01406726900714795,
+        0.14810018140124198,
+        0.1846128317233287,
+        0.2616979889073606,
+        0.0114676688235558,
+        0.09087546587599216,
+        0.20488975106000873,
+        0.14248126016933524,
+        -0.19837352463038074,
+        -0.1263073697265563,
+        -0.03158431517370697,
+        0.0,
+        -0.024111473189814103,
+        0.18801238867193382,
+        -0.04060338773050254,
+        -0.002038730744929995,
+        -0.010952821792755252,
+        0.12532201344152472,
+        -0.0987762699917123
+      ],
+      [
+        0.05409321001040247,
+        -0.004596697954922249,
+        0.19472306481542878,
+        0.23116174856983945,
+        0.34281892813713893,
+        0.12749740890350306,
+        0.07200367234403565,
+        0.17428253342740788,
+        0.1292576240414804,
+        -0.14329692333534239,
+        -0.17934942551531696,
+        -0.10185429661638101,
+        -0.024111473189814103,
+        0.0,
+        0.21584640245376152,
+        -0.11003154939089088,
+        -0.021358959487211004,
+        0.012162629952911286,
+        0.14781688215998123,
+        -0.22487626267480676
+      ],
+      [
+        -0.011664919243323912,
+        0.08108356231358381,
+        0.24015084301624523,
+        0.09540419757169441,
+        0.16636235221045556,
+        -0.002432296962393554,
+        0.11542856477446214,
+        0.07525708094498237,
+        -0.027272195931206538,
+        -0.2800460724835251,
+        -0.09914412481571502,
+        -0.01424684797900444,
+        0.18801238867193382,
+        0.21584640245376152,
+        0.0,
+        0.049981500387520694,
+        0.2179637349710134,
+        0.29505222122000063,
+        0.16150337558833638,
+        -0.25130350639188304
+      ],
+      [
+        0.032250187243970184,
+        0.025946593379933935,
+        0.029041807348831064,
+        0.06721808747596528,
+        0.0758893982957802,
+        -0.16169273681178437,
+        0.09391894442182565,
+        0.16437502099915605,
+        0.11793149960177225,
+        -0.1883024426990322,
+        -0.012949893323390391,
+        0.010267463906125762,
+        -0.04060338773050254,
+        -0.11003154939089088,
+        0.049981500387520694,
+        0.0,
+        -0.046867338977464534,
+        -0.09650697972643352,
+        0.016188783113941896,
+        0.023582649418624535
+      ],
+      [
+        0.04060679262814469,
+        0.01413270607550357,
+        0.16545416327773851,
+        0.21429211466154974,
+        0.286025562255824,
+        0.02348453883666122,
+        0.09735692211557716,
+        0.2187385835784243,
+        0.15205475257970386,
+        -0.20006902089149953,
+        -0.11972794101015014,
+        -0.029671343515445092,
+        -0.002038730744929995,
+        -0.021358959487211004,
+        0.2179637349710134,
+        -0.046867338977464534,
+        0.0,
+        -0.016605436654447803,
+        0.12221175641371895,
+        -0.08446322220554148
+      ],
+      [
+        0.05768867405027649,
+        -0.01725607938166253,
+        0.20760226099067608,
+        0.25246349844051,
+        0.34983654879783077,
+        0.12492452213539185,
+        0.08866872103060758,
+        0.1934966790848177,
+        0.13549976343716247,
+        -0.15132605479088523,
+        -0.1539852200727508,
+        -0.06617410950157598,
+        -0.010952821792755252,
+        0.012162629952911286,
+        0.29505222122000063,
+        -0.09650697972643352,
+        -0.016605436654447803,
+        0.0,
+        0.1376800457693067,
+        -0.1546802759873625
+      ],
+      [
+        -0.01257818179206753,
+        0.06136417895144539,
+        0.2994509692154044,
+        0.17636684467539349,
+        0.19893118967430795,
+        -0.04465814207062685,
+        0.20526611024130195,
+        0.1332107429450999,
+        0.002289075473676211,
+        -0.3644540518983572,
+        -0.019344228421327186,
+        0.03852024946280219,
+        0.12532201344152472,
+        0.14781688215998123,
+        0.16150337558833638,
+        0.016188783113941896,
+        0.12221175641371895,
+        0.1376800457693067,
+        0.0,
+        -0.02988191574436068
+      ],
+      [
+        -0.022519093481425972,
+        0.0729327754665666,
+        -0.08963219915267456,
+        0.02716414637741779,
+        0.08013388682073691,
+        -0.046799496619865016,
+        0.04262893413905322,
+        0.1527552402673805,
+        0.2096579769896416,
+        -0.02320814737436,
+        -0.04529085188918408,
+        -0.03015939124633904,
+        -0.0987762699917123,
+        -0.22487626267480676,
+        -0.25130350639188304,
+        0.023582649418624535,
+        -0.08446322220554148,
+        -0.1546802759873625,
+        -0.02988191574436068,
+        0.0
+      ]
+    ],
+    "top_shifts": [
+      {
+        "s1": "L1_rpm",
+        "s2": "L2_surge",
+        "r_normal": 0.4634,
+        "r_fault": -0.6637,
+        "delta_r": -1.1271,
+        "abs_delta_r": 1.1271
+      },
+      {
+        "s1": "L1_temp",
+        "s2": "L2_surge",
+        "r_normal": 0.2607,
+        "r_fault": -0.6691,
+        "delta_r": -0.9298,
+        "abs_delta_r": 0.9298
+      },
+      {
+        "s1": "L1_rpm",
+        "s2": "L2_rpm",
+        "r_normal": 0.9889,
+        "r_fault": 0.0939,
+        "delta_r": -0.895,
+        "abs_delta_r": 0.895
+      },
+      {
+        "s1": "L2_rpm",
+        "s2": "L_packT",
+        "r_normal": -0.2069,
+        "r_fault": 0.5545,
+        "delta_r": 0.7614,
+        "abs_delta_r": 0.7614
+      },
+      {
+        "s1": "L2_temp",
+        "s2": "L_packT",
+        "r_normal": 0.0225,
+        "r_fault": 0.6304,
+        "delta_r": 0.6079,
+        "abs_delta_r": 0.6079
+      },
+      {
+        "s1": "L2_temp",
+        "s2": "L2_surge",
+        "r_normal": 0.2876,
+        "r_fault": -0.3137,
+        "delta_r": -0.6013,
+        "abs_delta_r": 0.6013
+      },
+      {
+        "s1": "L1_surge",
+        "s2": "L2_rpm",
+        "r_normal": 0.3911,
+        "r_fault": -0.1905,
+        "delta_r": -0.5816,
+        "abs_delta_r": 0.5816
+      },
+      {
+        "s1": "L1_temp",
+        "s2": "L2_rpm",
+        "r_normal": 0.8856,
+        "r_fault": 0.3301,
+        "delta_r": -0.5555,
+        "abs_delta_r": 0.5555
+      },
+      {
+        "s1": "L1_rpm",
+        "s2": "L2_temp",
+        "r_normal": 0.9092,
+        "r_fault": 0.3617,
+        "delta_r": -0.5475,
+        "abs_delta_r": 0.5475
+      },
+      {
+        "s1": "L1_pres",
+        "s2": "L1_rpm",
+        "r_normal": 0.2685,
+        "r_fault": 0.802,
+        "delta_r": 0.5335,
+        "abs_delta_r": 0.5335
+      },
+      {
+        "s1": "L1_surge",
+        "s2": "L2_surge",
+        "r_normal": 0.8953,
+        "r_fault": 0.3949,
+        "delta_r": -0.5004,
+        "abs_delta_r": 0.5004
+      },
+      {
+        "s1": "L1_pres",
+        "s2": "L2_surge",
+        "r_normal": -0.1755,
+        "r_fault": -0.5993,
+        "delta_r": -0.4238,
+        "abs_delta_r": 0.4238
+      },
+      {
+        "s1": "L2_rpm",
+        "s2": "L2_surge",
+        "r_normal": 0.4695,
+        "r_fault": 0.0497,
+        "delta_r": -0.4199,
+        "abs_delta_r": 0.4199
+      },
+      {
+        "s1": "L1_surge",
+        "s2": "L2_temp",
+        "r_normal": 0.2002,
+        "r_fault": -0.219,
+        "delta_r": -0.4192,
+        "abs_delta_r": 0.4192
+      },
+      {
+        "s1": "L1_pres",
+        "s2": "L1_surge",
+        "r_normal": -0.2419,
+        "r_fault": 0.1733,
+        "delta_r": 0.4152,
+        "abs_delta_r": 0.4152
+      },
+      {
+        "s1": "L1_rpm",
+        "s2": "L_packT",
+        "r_normal": -0.2155,
+        "r_fault": 0.1929,
+        "delta_r": 0.4084,
+        "abs_delta_r": 0.4084
+      },
+      {
+        "s1": "L1_pres",
+        "s2": "L1_temp",
+        "r_normal": 0.4417,
+        "r_fault": 0.8305,
+        "delta_r": 0.3887,
+        "abs_delta_r": 0.3887
+      },
+      {
+        "s1": "alt_std",
+        "s2": "L2_rpm",
+        "r_normal": 0.1687,
+        "r_fault": 0.5557,
+        "delta_r": 0.387,
+        "abs_delta_r": 0.387
+      },
+      {
+        "s1": "L2_surge",
+        "s2": "R2_surge",
+        "r_normal": 0.334,
+        "r_fault": -0.0305,
+        "delta_r": -0.3645,
+        "abs_delta_r": 0.3645
+      },
+      {
+        "s1": "L1_rpm",
+        "s2": "R2_rpm",
+        "r_normal": -0.1635,
+        "r_fault": 0.1864,
+        "delta_r": 0.3498,
+        "abs_delta_r": 0.3498
+      }
+    ]
+  },
+  "spectral_summary": {
+    "lags": [
+      1,
+      5,
+      10,
+      30,
+      60
+    ],
+    "channels": {
+      "caslcac1oupresmp_01": {
+        "lf_power_normal": 0.01514,
+        "lf_power_fault": 0.01495,
+        "lf_ratio_fault_to_norm": 0.987,
+        "hf_power_normal": 0.00291,
+        "hf_power_fault": 0.00311,
+        "hf_ratio_fault_to_norm": 1.068,
+        "acf_normal": [
+          0.9323,
+          0.919,
+          0.9088,
+          0.8445,
+          0.7478
+        ],
+        "acf_fault": [
+          0.9206,
+          0.9068,
+          0.8959,
+          0.834,
+          0.7433
+        ]
+      },
+      "caslcac2oupresmp_01": {
+        "lf_power_normal": 0.01514,
+        "lf_power_fault": 0.01517,
+        "lf_ratio_fault_to_norm": 1.002,
+        "hf_power_normal": 0.00348,
+        "hf_power_fault": 0.00367,
+        "hf_ratio_fault_to_norm": 1.054,
+        "acf_normal": [
+          0.9217,
+          0.9082,
+          0.8988,
+          0.8352,
+          0.7396
+        ],
+        "acf_fault": [
+          0.9183,
+          0.9044,
+          0.8931,
+          0.8314,
+          0.7395
+        ]
+      },
+      "casrcac1oupresmp_01": {
+        "lf_power_normal": 0.0186,
+        "lf_power_fault": 0.01858,
+        "lf_ratio_fault_to_norm": 0.999,
+        "hf_power_normal": 0.00274,
+        "hf_power_fault": 0.00297,
+        "hf_ratio_fault_to_norm": 1.083,
+        "acf_normal": [
+          0.9303,
+          0.9178,
+          0.9104,
+          0.8487,
+          0.7386
+        ],
+        "acf_fault": [
+          0.9401,
+          0.9278,
+          0.9191,
+          0.8557,
+          0.7488
+        ]
+      },
+      "casrcac2oupresmp_01": {
+        "lf_power_normal": 0.01852,
+        "lf_power_fault": 0.01845,
+        "lf_ratio_fault_to_norm": 0.996,
+        "hf_power_normal": 0.00321,
+        "hf_power_fault": 0.00342,
+        "hf_ratio_fault_to_norm": 1.067,
+        "acf_normal": [
+          0.917,
+          0.9053,
+          0.8993,
+          0.8378,
+          0.7304
+        ],
+        "acf_fault": [
+          0.9326,
+          0.9204,
+          0.9135,
+          0.8499,
+          0.7434
+        ]
+      },
+      "caslcac1outempmp_01": {
+        "lf_power_normal": 0.58689,
+        "lf_power_fault": 0.57723,
+        "lf_ratio_fault_to_norm": 0.984,
+        "hf_power_normal": 0.2017,
+        "hf_power_fault": 0.19848,
+        "hf_ratio_fault_to_norm": 0.984,
+        "acf_normal": [
+          0.9406,
+          0.936,
+          0.9299,
+          0.8886,
+          0.8195
+        ],
+        "acf_fault": [
+          0.9328,
+          0.9276,
+          0.921,
+          0.8793,
+          0.8116
+        ]
+      },
+      "casrcac1outempmp_01": {
+        "lf_power_normal": 0.74963,
+        "lf_power_fault": 0.71677,
+        "lf_ratio_fault_to_norm": 0.956,
+        "hf_power_normal": 0.20958,
+        "hf_power_fault": 0.21999,
+        "hf_ratio_fault_to_norm": 1.05,
+        "acf_normal": [
+          0.9228,
+          0.9159,
+          0.9085,
+          0.8608,
+          0.7769
+        ],
+        "acf_fault": [
+          0.9239,
+          0.9181,
+          0.9105,
+          0.859,
+          0.774
+        ]
+      },
+      "caslcac1rpmpm_ctl_01": {
+        "lf_power_normal": 12803.10472,
+        "lf_power_fault": 12422.17855,
+        "lf_ratio_fault_to_norm": 0.97,
+        "hf_power_normal": 157.22382,
+        "hf_power_fault": 185.07368,
+        "hf_ratio_fault_to_norm": 1.177,
+        "acf_normal": [
+          0.9969,
+          0.9869,
+          0.9712,
+          0.9001,
+          0.8032
+        ],
+        "acf_fault": [
+          0.9959,
+          0.9831,
+          0.966,
+          0.8987,
+          0.8054
+        ]
+      },
+      "casrcac1rpmpm_ctl_01": {
+        "lf_power_normal": 16192.90245,
+        "lf_power_fault": 15041.72737,
+        "lf_ratio_fault_to_norm": 0.929,
+        "hf_power_normal": 458.06227,
+        "hf_power_fault": 1302.41156,
+        "hf_ratio_fault_to_norm": 2.843,
+        "acf_normal": [
+          0.9929,
+          0.982,
+          0.966,
+          0.8935,
+          0.7848
+        ],
+        "acf_fault": [
+          0.9937,
+          0.9823,
+          0.965,
+          0.8942,
+          0.7878
+        ]
+      },
+      "caslcac1surgemp_c_01": {
+        "lf_power_normal": 1.21764,
+        "lf_power_fault": 1.25073,
+        "lf_ratio_fault_to_norm": 1.027,
+        "hf_power_normal": 4.26875,
+        "hf_power_fault": 4.25751,
+        "hf_ratio_fault_to_norm": 0.997,
+        "acf_normal": [
+          0.567,
+          0.5594,
+          0.5531,
+          0.5117,
+          0.4575
+        ],
+        "acf_fault": [
+          0.5453,
+          0.537,
+          0.5315,
+          0.4937,
+          0.4424
+        ]
+      },
+      "casrcac1surgemp_c_01": {
+        "lf_power_normal": 1.43255,
+        "lf_power_fault": 1.4407,
+        "lf_ratio_fault_to_norm": 1.006,
+        "hf_power_normal": 4.62577,
+        "hf_power_fault": 4.56541,
+        "hf_ratio_fault_to_norm": 0.987,
+        "acf_normal": [
+          0.5909,
+          0.5837,
+          0.5765,
+          0.535,
+          0.4708
+        ],
+        "acf_fault": [
+          0.5926,
+          0.5835,
+          0.5769,
+          0.5344,
+          0.4691
+        ]
+      },
+      "caslpackcotempmp_01": {
+        "lf_power_normal": 0.89769,
+        "lf_power_fault": 0.88947,
+        "lf_ratio_fault_to_norm": 0.991,
+        "hf_power_normal": 0.21808,
+        "hf_power_fault": 0.21361,
+        "hf_ratio_fault_to_norm": 0.979,
+        "acf_normal": [
+          0.9751,
+          0.9705,
+          0.9656,
+          0.9359,
+          0.879
+        ],
+        "acf_fault": [
+          0.9719,
+          0.9674,
+          0.9619,
+          0.9319,
+          0.8774
+        ]
+      },
+      "casrpackcotempmp_01": {
+        "lf_power_normal": 0.86694,
+        "lf_power_fault": 1.00479,
+        "lf_ratio_fault_to_norm": 1.159,
+        "hf_power_normal": 0.22236,
+        "hf_power_fault": 0.2273,
+        "hf_ratio_fault_to_norm": 1.022,
+        "acf_normal": [
+          0.9733,
+          0.9691,
+          0.9636,
+          0.9328,
+          0.8739
+        ],
+        "acf_fault": [
+          0.9729,
+          0.9685,
+          0.9634,
+          0.9339,
+          0.8777
+        ]
+      },
+      "oupres_std4": {
+        "lf_power_normal": 0.00251,
+        "lf_power_fault": 0.00312,
+        "lf_ratio_fault_to_norm": 1.244,
+        "hf_power_normal": 0.00087,
+        "hf_power_fault": 0.00094,
+        "hf_ratio_fault_to_norm": 1.073,
+        "acf_normal": [
+          0.8924,
+          0.8764,
+          0.8689,
+          0.8066,
+          0.7105
+        ],
+        "acf_fault": [
+          0.9041,
+          0.8888,
+          0.8786,
+          0.8096,
+          0.7083
+        ]
+      },
+      "outemp_std4": {
+        "lf_power_normal": 0.12158,
+        "lf_power_fault": 0.12909,
+        "lf_ratio_fault_to_norm": 1.062,
+        "hf_power_normal": 0.06094,
+        "hf_power_fault": 0.06301,
+        "hf_ratio_fault_to_norm": 1.034,
+        "acf_normal": [
+          0.9226,
+          0.9178,
+          0.9126,
+          0.8699,
+          0.7965
+        ],
+        "acf_fault": [
+          0.9173,
+          0.9132,
+          0.9077,
+          0.8618,
+          0.7809
+        ]
+      },
+      "rpm_std4": {
+        "lf_power_normal": 2305.35209,
+        "lf_power_fault": 2571.28826,
+        "lf_ratio_fault_to_norm": 1.115,
+        "hf_power_normal": 103.88461,
+        "hf_power_fault": 250.65761,
+        "hf_ratio_fault_to_norm": 2.413,
+        "acf_normal": [
+          0.9913,
+          0.9778,
+          0.9597,
+          0.8881,
+          0.7857
+        ],
+        "acf_fault": [
+          0.9915,
+          0.9749,
+          0.9527,
+          0.874,
+          0.7643
+        ]
+      },
+      "surge_std4": {
+        "lf_power_normal": 0.22982,
+        "lf_power_fault": 0.24331,
+        "lf_ratio_fault_to_norm": 1.059,
+        "hf_power_normal": 0.89647,
+        "hf_power_fault": 0.90752,
+        "hf_ratio_fault_to_norm": 1.012,
+        "acf_normal": [
+          0.4716,
+          0.4637,
+          0.4579,
+          0.4257,
+          0.3779
+        ],
+        "acf_fault": [
+          0.4848,
+          0.4747,
+          0.4713,
+          0.4358,
+          0.3883
+        ]
+      },
+      "pack_cotemp_abs_L_R": {
+        "lf_power_normal": 0.8183,
+        "lf_power_fault": 0.85086,
+        "lf_ratio_fault_to_norm": 1.04,
+        "hf_power_normal": 0.36355,
+        "hf_power_fault": 0.35086,
+        "hf_ratio_fault_to_norm": 0.965,
+        "acf_normal": [
+          0.9343,
+          0.93,
+          0.9266,
+          0.894,
+          0.8288
+        ],
+        "acf_fault": [
+          0.9349,
+          0.931,
+          0.9263,
+          0.8899,
+          0.8167
+        ]
+      }
+    }
+  },
+  "chronological_drift": {
+    "normal_q1_ord_range": [
+      1,
+      2410
+    ],
+    "normal_q4_ord_range": [
+      8999,
+      12334
+    ],
+    "fault_q1_ord_range": [
+      2006,
+      4295
+    ],
+    "fault_q4_ord_range": [
+      10646,
+      12339
+    ],
+    "sensors": {
+      "alt_std": {
+        "short_name": "alt_std",
+        "normal_q1_mean": 24900.482,
+        "normal_q4_mean": 26940.516,
+        "normal_q1_vs_q4_d": 0.329,
+        "normal_q1_vs_q4_ks": 0.2581,
+        "normal_q1_vs_q4_psi": 0.3013,
+        "fault_q1_vs_q4_d": -0.2806
+      },
+      "ias": {
+        "short_name": "ias",
+        "normal_q1_mean": 234.524,
+        "normal_q4_mean": 246.299,
+        "normal_q1_vs_q4_d": 0.5553,
+        "normal_q1_vs_q4_ks": 0.3226,
+        "normal_q1_vs_q4_psi": 0.6874,
+        "fault_q1_vs_q4_d": -0.1303
+      },
+      "caslcac1oupresmp_01": {
+        "short_name": "L1_pres",
+        "normal_q1_mean": 18.501,
+        "normal_q4_mean": 18.399,
+        "normal_q1_vs_q4_d": -0.0457,
+        "normal_q1_vs_q4_ks": 0.1613,
+        "normal_q1_vs_q4_psi": 0.2701,
+        "fault_q1_vs_q4_d": 0.0757
+      },
+      "caslcac1outempmp_01": {
+        "short_name": "L1_temp",
+        "normal_q1_mean": 119.847,
+        "normal_q4_mean": 121.398,
+        "normal_q1_vs_q4_d": 0.0867,
+        "normal_q1_vs_q4_ks": 0.1613,
+        "normal_q1_vs_q4_psi": 0.3172,
+        "fault_q1_vs_q4_d": -0.4023
+      },
+      "caslcac1rpmpm_ctl_01": {
+        "short_name": "L1_rpm",
+        "normal_q1_mean": 30677.152,
+        "normal_q4_mean": 30383.095,
+        "normal_q1_vs_q4_d": -0.0415,
+        "normal_q1_vs_q4_ks": 0.2581,
+        "normal_q1_vs_q4_psi": 0.3161,
+        "fault_q1_vs_q4_d": -0.3317
+      },
+      "caslcac1surgemp_c_01": {
+        "short_name": "L1_surge",
+        "normal_q1_mean": 35.618,
+        "normal_q4_mean": 30.205,
+        "normal_q1_vs_q4_d": -0.4904,
+        "normal_q1_vs_q4_ks": 0.3226,
+        "normal_q1_vs_q4_psi": 1.4996,
+        "fault_q1_vs_q4_d": -0.1185
+      },
+      "caslcac2oupresmp_01": {
+        "short_name": "L2_pres",
+        "normal_q1_mean": 17.842,
+        "normal_q4_mean": 17.857,
+        "normal_q1_vs_q4_d": 0.0107,
+        "normal_q1_vs_q4_ks": 0.0968,
+        "normal_q1_vs_q4_psi": 0.4506,
+        "fault_q1_vs_q4_d": 0.2985
+      },
+      "caslcac2outempmp_01": {
+        "short_name": "L2_temp",
+        "normal_q1_mean": 118.601,
+        "normal_q4_mean": 118.158,
+        "normal_q1_vs_q4_d": -0.0285,
+        "normal_q1_vs_q4_ks": 0.1774,
+        "normal_q1_vs_q4_psi": 0.4343,
+        "fault_q1_vs_q4_d": -0.3939
+      },
+      "caslcac2rpmpm_ctl_01": {
+        "short_name": "L2_rpm",
+        "normal_q1_mean": 28138.581,
+        "normal_q4_mean": 27878.343,
+        "normal_q1_vs_q4_d": -0.0391,
+        "normal_q1_vs_q4_ks": 0.2419,
+        "normal_q1_vs_q4_psi": 0.4651,
+        "fault_q1_vs_q4_d": -0.2414
+      },
+      "caslcac2surgemp_c_01": {
+        "short_name": "L2_surge",
+        "normal_q1_mean": 23.829,
+        "normal_q4_mean": 19.954,
+        "normal_q1_vs_q4_d": -0.3731,
+        "normal_q1_vs_q4_ks": 0.2097,
+        "normal_q1_vs_q4_psi": 0.2456,
+        "fault_q1_vs_q4_d": 0.0501
+      },
+      "caslpackcotempmp_01": {
+        "short_name": "L_packT",
+        "normal_q1_mean": 49.021,
+        "normal_q4_mean": 47.559,
+        "normal_q1_vs_q4_d": -0.1261,
+        "normal_q1_vs_q4_ks": 0.1452,
+        "normal_q1_vs_q4_psi": 0.1623,
+        "fault_q1_vs_q4_d": 0.049
+      },
+      "casrcac1oupresmp_01": {
+        "short_name": "R1_pres",
+        "normal_q1_mean": 18.734,
+        "normal_q4_mean": 16.193,
+        "normal_q1_vs_q4_d": -0.781,
+        "normal_q1_vs_q4_ks": 0.4516,
+        "normal_q1_vs_q4_psi": 1.8699,
+        "fault_q1_vs_q4_d": -0.2261
+      },
+      "casrcac1outempmp_01": {
+        "short_name": "R1_temp",
+        "normal_q1_mean": 119.25,
+        "normal_q4_mean": 99.128,
+        "normal_q1_vs_q4_d": -0.7954,
+        "normal_q1_vs_q4_ks": 0.3065,
+        "normal_q1_vs_q4_psi": 0.7524,
+        "fault_q1_vs_q4_d": -1.0699
+      },
+      "casrcac1rpmpm_ctl_01": {
+        "short_name": "R1_rpm",
+        "normal_q1_mean": 30860.554,
+        "normal_q4_mean": 21645.38,
+        "normal_q1_vs_q4_d": -0.8426,
+        "normal_q1_vs_q4_ks": 0.3226,
+        "normal_q1_vs_q4_psi": 1.6169,
+        "fault_q1_vs_q4_d": -0.966
+      },
+      "casrcac1surgemp_c_01": {
+        "short_name": "R1_surge",
+        "normal_q1_mean": 40.995,
+        "normal_q4_mean": 26.107,
+        "normal_q1_vs_q4_d": -0.8262,
+        "normal_q1_vs_q4_ks": 0.371,
+        "normal_q1_vs_q4_psi": 1.9249,
+        "fault_q1_vs_q4_d": -0.6173
+      },
+      "casrcac2oupresmp_01": {
+        "short_name": "R2_pres",
+        "normal_q1_mean": 17.524,
+        "normal_q4_mean": 15.809,
+        "normal_q1_vs_q4_d": -0.5437,
+        "normal_q1_vs_q4_ks": 0.2903,
+        "normal_q1_vs_q4_psi": 0.567,
+        "fault_q1_vs_q4_d": -0.2258
+      },
+      "casrcac2outempmp_01": {
+        "short_name": "R2_temp",
+        "normal_q1_mean": 115.551,
+        "normal_q4_mean": 95.125,
+        "normal_q1_vs_q4_d": -0.7459,
+        "normal_q1_vs_q4_ks": 0.2903,
+        "normal_q1_vs_q4_psi": 0.7052,
+        "fault_q1_vs_q4_d": -1.165
+      },
+      "casrcac2rpmpm_ctl_01": {
+        "short_name": "R2_rpm",
+        "normal_q1_mean": 26427.805,
+        "normal_q4_mean": 19581.705,
+        "normal_q1_vs_q4_d": -0.6016,
+        "normal_q1_vs_q4_ks": 0.2903,
+        "normal_q1_vs_q4_psi": 0.5877,
+        "fault_q1_vs_q4_d": -1.0202
+      },
+      "casrcac2surgemp_c_01": {
+        "short_name": "R2_surge",
+        "normal_q1_mean": 24.394,
+        "normal_q4_mean": 17.203,
+        "normal_q1_vs_q4_d": -0.561,
+        "normal_q1_vs_q4_ks": 0.2903,
+        "normal_q1_vs_q4_psi": 0.6909,
+        "fault_q1_vs_q4_d": -0.6452
+      },
+      "casrpackcotempmp_01": {
+        "short_name": "R_packT",
+        "normal_q1_mean": 51.358,
+        "normal_q4_mean": 44.957,
+        "normal_q1_vs_q4_d": -0.3846,
+        "normal_q1_vs_q4_ks": 0.1935,
+        "normal_q1_vs_q4_psi": 0.5569,
+        "fault_q1_vs_q4_d": 0.1701
+      }
+    },
+    "quartile_offline_cac_pct": {
+      "normal": {
+        "Q1": {
+          "ord_min": 1,
+          "ord_max": 2458,
+          "L1_air_rpm0_gt5_pct": 3.2,
+          "L2_air_rpm0_gt5_pct": 1.6,
+          "R1_air_rpm0_gt5_pct": 0.0,
+          "R2_air_rpm0_gt5_pct": 4.8,
+          "R1_frozen_pct": 6.3,
+          "R2_frozen_pct": 6.3
+        },
+        "Q2": {
+          "ord_min": 2497,
+          "ord_max": 5851,
+          "L1_air_rpm0_gt5_pct": 0.0,
+          "L2_air_rpm0_gt5_pct": 0.0,
+          "R1_air_rpm0_gt5_pct": 22.2,
+          "R2_air_rpm0_gt5_pct": 25.4,
+          "R1_frozen_pct": 22.2,
+          "R2_frozen_pct": 22.2
+        },
+        "Q3": {
+          "ord_min": 5888,
+          "ord_max": 8959,
+          "L1_air_rpm0_gt5_pct": 0.0,
+          "L2_air_rpm0_gt5_pct": 1.6,
+          "R1_air_rpm0_gt5_pct": 43.5,
+          "R2_air_rpm0_gt5_pct": 45.2,
+          "R1_frozen_pct": 43.5,
+          "R2_frozen_pct": 43.5
+        },
+        "Q4": {
+          "ord_min": 8999,
+          "ord_max": 12334,
+          "L1_air_rpm0_gt5_pct": 6.5,
+          "L2_air_rpm0_gt5_pct": 6.5,
+          "R1_air_rpm0_gt5_pct": 32.3,
+          "R2_air_rpm0_gt5_pct": 33.9,
+          "R1_frozen_pct": 32.3,
+          "R2_frozen_pct": 33.9
+        }
+      },
+      "fault_warning": {
+        "Q1": {
+          "ord_min": 2006,
+          "ord_max": 4324,
+          "L1_air_rpm0_gt5_pct": 3.2,
+          "L2_air_rpm0_gt5_pct": 3.2,
+          "R1_air_rpm0_gt5_pct": 3.2,
+          "R2_air_rpm0_gt5_pct": 1.6,
+          "R1_frozen_pct": 1.6,
+          "R2_frozen_pct": 1.6
+        },
+        "Q2": {
+          "ord_min": 4345,
+          "ord_max": 7827,
+          "L1_air_rpm0_gt5_pct": 1.6,
+          "L2_air_rpm0_gt5_pct": 1.6,
+          "R1_air_rpm0_gt5_pct": 42.9,
+          "R2_air_rpm0_gt5_pct": 44.4,
+          "R1_frozen_pct": 42.9,
+          "R2_frozen_pct": 44.4
+        },
+        "Q3": {
+          "ord_min": 7879,
+          "ord_max": 10544,
+          "L1_air_rpm0_gt5_pct": 0.0,
+          "L2_air_rpm0_gt5_pct": 0.0,
+          "R1_air_rpm0_gt5_pct": 48.4,
+          "R2_air_rpm0_gt5_pct": 48.4,
+          "R1_frozen_pct": 48.4,
+          "R2_frozen_pct": 48.4
+        },
+        "Q4": {
+          "ord_min": 10646,
+          "ord_max": 12339,
+          "L1_air_rpm0_gt5_pct": 9.7,
+          "L2_air_rpm0_gt5_pct": 4.8,
+          "R1_air_rpm0_gt5_pct": 32.3,
+          "R2_air_rpm0_gt5_pct": 33.9,
+          "R1_frozen_pct": 32.3,
+          "R2_frozen_pct": 32.3
+        }
+      }
+    }
+  }
+}
