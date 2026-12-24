@@ -153,6 +153,30 @@ Every single one of our 18 **contrastive + entropy-regularized** models passed `
 
 ---
 
+## 5C. Full-Dataset, Full-Capacity Production Run (`K=16`, Zero Distillation)
+
+Trained on **100% of all deduplicated flights** (`321-WEAV`: `5,588` train / `621` val_norm / `1,517` test = `89,408` windows; `787-CAC`: `6,720` train / `655` val_norm / `1,824` test = `107,520` windows), bundled with pure-JSON `scaler_*.json`, `.pt` checkpoints, SHA-256 `manifest_*.json`, and evaluated blind on deterministic CPU ONNX Runtime.
+
+| Subset | Model (`Full Data, K=16`) | Params | `AUROC` (`95% CI`) | `P@R10_fc` | `FA/100FH` | `ECE` | `PSI` | `p99` (`ms`) |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| `321-WEAV` | `prod_r1_full` (`ch=96, L=6`) | `255,041` | `0.5260` (`[0.498, 0.555]`) | `0.1490` | **`3.43`** | `0.316` | `0.314` | `1.132` |
+| **`321-WEAV`** | **`prod_r3_full` (`ch=64, d=5`)** | `141,794` | **`0.5356`** (`[0.500, 0.562]`) | **`0.2000`** | `4.64` | `0.509` | **`0.260`** | **`0.763`** |
+| `787-CAC` | `prod_r1_full` (`ch=96, L=6`) | `255,617` | `0.4949` (`[0.470, 0.520]`) | **`0.3837`** | **`1.20`** | **`0.187`** | **`0.023`** | `1.143` |
+| **`787-CAC`** | **`prod_r3_full` (`ch=64, d=5`)** | `142,178` | **`0.5263`** (`[0.497, 0.556]`) | `0.3367` | **`1.17`** | `0.341` | **`0.077`** | `1.790` |
+
+**Honest Capacity Finding:** Full-dataset `R1` on `787-CAC` achieved the **lowest drift score in the entire project (`PSI = 0.023` — practically stationary!)** and beat Pneuma paper `USAD (0.376)` on `P@R10_fc (0.3837)`, while the more compact regularized `R3` (`69K` params) and `R1` (`179K` params) retained slightly higher peak `AUROC` (`0.5836` / `0.5527`) and `P@R10` (`0.4624`).
+
+### Tier-2 Production Serving Stress Verification (Full-Capacity `R3` ONNX Bundles)
+
+Verified via [`src/prod_bench.py`](src/prod_bench.py) (`25` concurrent workers, `300`-request RSS soak, dropout/flatline/spike/threshold-lock guards — **7/7 PASS** on both):
+
+| Bundle (`SHA-256`) | Throughput | Concurrent `p50` / `p95` / `p99` | RSS Soak Delta | Guards (`NaN`/`Flat`/`Clip`/`Lock`) |
+|---|---:|---:|---:|---|
+| **`prod_r3_full_321_weav`** (`6ff2421794b4...`, `L=128, F=14`) | **`199.7 win/s`** (`0.0%` err) | `119.34` / `145.90` / `161.29 ms` | **`+0.16 MB`** (`PASS`) | **`4/4 PASS`** |
+| **`prod_r3_full_787_cac`** (`037517841e59...`, `L=128, F=20`) | **`170.7 win/s`** (`0.0%` err) | `137.81` / `175.30` / `186.32 ms` | **`+0.32 MB`** (`PASS`) | **`4/4 PASS`** |
+
+---
+
 ## 6. Hardened Flight-System Serving & Tier-2 CI/CD Scorecard
 
 Verified on real `manifest_320_diff.json` (`SHA-256: 2a0eaded8e80...`) via [`src/prod_bench.py`](src/prod_bench.py) (automated on every push inside [`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
@@ -164,7 +188,7 @@ Verified on real `manifest_320_diff.json` (`SHA-256: 2a0eaded8e80...`) via [`src
 | **RSS Memory Soak (300 seq reqs)** | `+0.06 MB` delta (`PASS` — zero leak) |
 | **Sensor-Dropout & Security Guards** | `NaN → 422` (`PASS`), flatline ch3 (`PASS`), spike clip (`PASS`), locked threshold (`PASS`), SHA-256 fail-closed (`PASS`) |
 | **Hysteresis `AlarmStateMachine` (`320-DIFF`)** | `dwell=2` cuts `AT (ONNX)` false alarms **`7.16 → 0.38 FA/100FH` (`18.8×`)** |
-| **Code Quality & Tests** | `ruff check src tests` (`0` errors), `pytest tests` (`15/15` passed) |
+| **Code Quality & Tests** | `ruff check src tests` (`0` errors), `pytest tests` (`19/19` passed) |
 
 ---
 

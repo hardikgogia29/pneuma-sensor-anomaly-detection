@@ -237,13 +237,14 @@ def supcon_loss(z: torch.Tensor, y: torch.Tensor, tau: float = 0.15) -> torch.Te
     """Supervised contrastive InfoNCE loss pulling same-class embeddings together."""
     if len(z) < 4:
         return z.sum() * 0.0
-    sim = torch.matmul(z, z.T) / tau
-    eye = torch.eye(len(z), device=z.device, dtype=torch.bool)
-    sim = sim.masked_fill(eye, -1e9)
+    zf = z.float()
+    sim = torch.matmul(zf, zf.T) / tau
+    eye = torch.eye(len(zf), device=zf.device, dtype=torch.bool)
+    sim = sim.masked_fill(eye, -1e4)
     pos_mask = (y.unsqueeze(1) == y.unsqueeze(0)) & (~eye)
     valid = pos_mask.any(dim=1)
     if not valid.any():
-        return z.sum() * 0.0
+        return zf.sum() * 0.0
     log_prob = F.log_softmax(sim, dim=1)
     pos_log_prob = (log_prob * pos_mask.float()).sum(dim=1) / pos_mask.float().sum(dim=1).clamp_min(1.0)
     return -pos_log_prob[valid].mean()
@@ -253,9 +254,10 @@ def koleo_entropy_loss(z: torch.Tensor, eps: float = 1e-4) -> torch.Tensor:
     """DINOv2 KoLeo differential-entropy estimator maximizing NN hypersphere spacing."""
     if len(z) < 4:
         return z.sum() * 0.0
-    dots = torch.matmul(z, z.T)
-    eye = torch.eye(len(z), device=z.device, dtype=torch.bool)
-    dist2 = torch.clamp(2.0 - 2.0 * dots, min=0.0).masked_fill(eye, 1e9)
+    zf = z.float()
+    dots = torch.matmul(zf, zf.T)
+    eye = torch.eye(len(zf), device=zf.device, dtype=torch.bool)
+    dist2 = torch.clamp(2.0 - 2.0 * dots, min=0.0).masked_fill(eye, 1e4)
     nn_dist = torch.sqrt(dist2.min(dim=1).values + eps)
     return -torch.log(nn_dist + eps).mean()
 
