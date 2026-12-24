@@ -4,7 +4,17 @@
 **Total Cohort Coverage:** 38,948 flights (392,341,332 rows @ 1 Hz; 3.63 GB compressed Parquet across 60 shards)  
 **Balanced Deep-Sample Coverage:** 25 `normal` + 25 `fault_warning` flights per subset (250 flights, ~2.49M 1 Hz rows)  
 **Reproducible Script:** [run_eda_a320.py](file:///c:/Sensor%20Anomalies/eda/run_eda_a320.py)  
-**Structured Data:** [eda_a320.json](file:///c:/Sensor%20Anomalies/eda/a320/eda_a320.json)
+**Structured Data:** [eda_a320.json](file:///c:/Sensor%20Anomalies/eda/a320/eda_a320.json)  
+**Consolidated Sorted Parquet:** `data/consolidated/airbus_a320_sorted.parquet` (`3.636 GiB`, `38,948` flights, `392,341,332` rows, sorted by `(subset, flight_ordinal, time)`, `col_0` dropped)
+
+> [!IMPORTANT]
+> **Post-Audit Errata & Full-Cohort Verification (`EDA_AUDIT_REPORT.md` & `AIRBUS_CONSOLIDATION_REPORT.md`):**
+> - **Small-sample (`N=25+25`) `sym_precool_press` correction:** At **`N = 500 + 500`**, `320-DIFF` **passes** (`AUROC = 0.8487`, `d = +0.891`), while `320-HPV` collapses from `0.792 →` **`0.5215`** (`d = -0.097`) and `320-PRV` collapses from `0.853 →` **`0.5455`** (`d = -0.152`). Also `320-WEAV` `n21` shifts `0.720 → 0.553`.
+> - **Chronological drift & window attrition correction:** Normal Q1→Q4 drift at `50 vs 50` is **`|d| = 0.108–0.355`** (Cohort A) and **`0.007–0.514`** (Cohort B) (down from `0.74–1.14` at `12 vs 13`). At `N = 200`, `320-WEAV`/`LOW` `_STANDARD_WINDOWS` retention is **`70.0% N / 74.0% F`** (`WEAV`) and **`70.0% N / 67.0% F`** (`LOW`).
+> - **Exact `flight_id` & physical-trace overlap audit (`100%` of 60 shards):** `0` within-subset `flight_id` (`N ∩ F`) overlaps and `0` duplicate `flight_id`s. However, physical full-trace fingerprinting reveals:
+>   - `320-DIFF/HPV/PRV` share all **`6,186` exact physical normal flights**, plus **`30` shared `F↔F` (`DIFF↔PRV`)** and **`200` shared `F↔F` (`HPV↔PRV`)**.
+>   - `320-WEAV/LOW` share all **`6,286` exact unique normal flights** (`14` duplicate pairs inside each subset's `normal`), plus **`34` duplicate pairs inside `320-WEAV` `fault_warning`**.
+>   - `0` cross-label (`N ↔ F`) physical overlaps inside A320.
 
 ---
 

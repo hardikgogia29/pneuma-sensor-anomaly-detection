@@ -4,7 +4,15 @@
 **Subset:** `777-PRSOV` (Boeing 777 Pressure-Regulating and Shutoff Valve Fault)  
 **Reproducible Script:** [run_eda_b777.py](file:///c:/Sensor%20Anomalies/eda/run_eda_b777.py)  
 **Machine-Readable Summary:** [eda_b777.json](file:///c:/Sensor%20Anomalies/eda/b777/eda_b777.json)  
-**Data Location:** `c:\Sensor Anomalies\data\parquet\777-PRSOV\` (12 Zstd Parquet shards)
+**Data Location:** `c:\Sensor Anomalies\data\parquet\777-PRSOV\` (12 Zstd Parquet shards)  
+**Consolidated Sorted Parquet:** `data/consolidated/boeing_777_sorted.parquet` (`1.419 GiB`, `6,400` flights, `183,164,597` rows, sorted by `(flight_ordinal, time)`, `col_0` dropped)
+
+> [!IMPORTANT]
+> **Post-Audit Errata & Full-Cohort Verification (`EDA_AUDIT_REPORT.md` & `BOEING_CONSOLIDATION_REPORT.md`):**
+> - **Balanced-50% `P@R10` correction:** Metrics computed on a 50%-positive balanced sample overstate precision at `777-PRSOV`'s **natural `12.50%` prevalence**—for example, `cruise_sym_e6004` `P@R10` drops from `0.6897 →` **`0.1515`** (near the `0.125` random floor), whereas **`mean_dp_r` holds strong at `0.5882`**.
+> - **Validated core signals (`N=6,400` scan):** `4095.0` 12-bit sentinel confirmed exact (`28/5,600 N` = `0.50%`, `10/800 F` = `1.25%`); Climb (`+0.370`) vs Cruise (`-0.536`) `dp_r` polarity flip confirmed; Cruise `n21 ↔ e60041500l` jump (`0.357 → 0.508`) confirmed.
+> - **Minor timestamp edge case:** `200/200` audited `777-PRSOV` flights end with a single **`0.9375 s`** step at the final transition (`[n_rows-2 → n_rows-1]`), and `1` RG has a repeated timestamp (`0` backward jumps).
+> - **Exact `flight_id` & physical-trace overlap audit:** **`0`** `flight_id` overlap (`N ∩ F`), **`0`** duplicate `flight_id`s, **`0`** `N ∩ F` physical-trace overlap, and **`13` exact duplicate pairs inside `normal`** (`6,387` unique physical traces across `6,400` flights).
 
 ---
 

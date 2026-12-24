@@ -1,0 +1,1058 @@
+{
+  "global_summary": {
+    "total_shards": 84,
+    "total_flights": 55894,
+    "total_rows": 563857739,
+    "total_unique_physical_fingerprints": 36910,
+    "a320_total_flights": 38948,
+    "a320_unique_physical_fingerprints": 19998,
+    "a321_total_flights": 16946,
+    "a321_unique_physical_fingerprints": 16912,
+    "global_cross_label_physical_fingerprints": 34,
+    "global_cross_label_flight_rows": 68,
+    "total_multi_flight_rgs": 0,
+    "total_mixed_label_rgs": 0,
+    "total_unsorted_time_rgs": 0,
+    "total_col0_nonnull_rgs": 0
+  },
+  "within_subset": {
+    "320-DIFF": {
+      "aircraft": "A320",
+      "shards": 12,
+      "total_flights": 7259,
+      "normal_flights": 6186,
+      "fault_flights": 1073,
+      "total_rows": 77298996,
+      "input_bytes": 765140594,
+      "duration_s_min": 2303.0,
+      "duration_s_median": 9835.0,
+      "duration_s_max": 25591.0,
+      "flight_ordinal_min": 1,
+      "flight_ordinal_max": 7259,
+      "normal_ordinal_range": [
+        12,
+        7259
+      ],
+      "fault_ordinal_range": [
+        1,
+        7220
+      ],
+      "within_flight_id_overlap_count": 0,
+      "within_flight_id_overlap_sample": [],
+      "within_normal_duplicate_flight_id_unique": 0,
+      "within_normal_duplicate_flight_id_extra_rows": 0,
+      "within_fault_duplicate_flight_id_unique": 0,
+      "within_fault_duplicate_flight_id_extra_rows": 0,
+      "within_normal_unique_fingerprints": 6186,
+      "within_normal_duplicate_fingerprint_groups": 0,
+      "within_normal_duplicate_fingerprint_extra_flights": 0,
+      "within_fault_unique_fingerprints": 1073,
+      "within_fault_duplicate_fingerprint_groups": 0,
+      "within_fault_duplicate_fingerprint_extra_flights": 0,
+      "within_nf_fingerprint_overlap_unique": 0,
+      "within_nf_fingerprint_overlap_normal_flights": 0,
+      "within_nf_fingerprint_overlap_fault_flights": 0,
+      "within_nf_fingerprint_overlap_examples": [],
+      "multi_flight_rgs": 0,
+      "mixed_label_rgs": 0,
+      "unsorted_time_rgs": 0,
+      "col0_nonnull_rgs": 0
+    },
+    "320-HPV": {
+      "aircraft": "A320",
+      "shards": 12,
+      "total_flights": 8681,
+      "normal_flights": 6186,
+      "fault_flights": 2495,
+      "total_rows": 92708388,
+      "input_bytes": 917133073,
+      "duration_s_min": 2303.0,
+      "duration_s_median": 9839.0,
+      "duration_s_max": 25591.0,
+      "flight_ordinal_min": 1,
+      "flight_ordinal_max": 8681,
+      "normal_ordinal_range": [
+        81,
+        8681
+      ],
+      "fault_ordinal_range": [
+        1,
+        7444
+      ],
+      "within_flight_id_overlap_count": 0,
+      "within_flight_id_overlap_sample": [],
+      "within_normal_duplicate_flight_id_unique": 0,
+      "within_normal_duplicate_flight_id_extra_rows": 0,
+      "within_fault_duplicate_flight_id_unique": 0,
+      "within_fault_duplicate_flight_id_extra_rows": 0,
+      "within_normal_unique_fingerprints": 6186,
+      "within_normal_duplicate_fingerprint_groups": 0,
+      "within_normal_duplicate_fingerprint_extra_flights": 0,
+      "within_fault_unique_fingerprints": 2495,
+      "within_fault_duplicate_fingerprint_groups": 0,
+      "within_fault_duplicate_fingerprint_extra_flights": 0,
+      "within_nf_fingerprint_overlap_unique": 0,
+      "within_nf_fingerprint_overlap_normal_flights": 0,
+      "within_nf_fingerprint_overlap_fault_flights": 0,
+      "within_nf_fingerprint_overlap_examples": [],
+      "multi_flight_rgs": 0,
+      "mixed_label_rgs": 0,
+      "unsorted_time_rgs": 0,
+      "col0_nonnull_rgs": 0
+    },
+    "320-LOW": {
+      "aircraft": "A320",
+      "shards": 12,
+      "total_flights": 7417,
+      "normal_flights": 6300,
+      "fault_flights": 1117,
+      "total_rows": 68164184,
+      "input_bytes": 680903243,
+      "duration_s_min": 415.0,
+      "duration_s_median": 8687.0,
+      "duration_s_max": 30307.0,
+      "flight_ordinal_min": 1,
+      "flight_ordinal_max": 7417,
+      "normal_ordinal_range": [
+        47,
+        7417
+      ],
+      "fault_ordinal_range": [
+        1,
+        6788
+      ],
+      "within_flight_id_overlap_count": 0,
+      "within_flight_id_overlap_sample": [],
+      "within_normal_duplicate_flight_id_unique": 0,
+      "within_normal_duplicate_flight_id_extra_rows": 0,
+      "within_fault_duplicate_flight_id_unique": 0,
+      "within_fault_duplicate_flight_id_extra_rows": 0,
+      "within_normal_unique_fingerprints": 6286,
+      "within_normal_duplicate_fingerprint_groups": 14,
+      "within_normal_duplicate_fingerprint_extra_flights": 14,
+      "within_fault_unique_fingerprints": 1117,
+      "within_fault_duplicate_fingerprint_groups": 0,
+      "within_fault_duplicate_fingerprint_extra_flights": 0,
+      "within_nf_fingerprint_overlap_unique": 0,
+      "within_nf_fingerprint_overlap_normal_flights": 0,
+      "within_nf_fingerprint_overlap_fault_flights": 0,
+      "within_nf_fingerprint_overlap_examples": [],
+      "multi_flight_rgs": 0,
+      "mixed_label_rgs": 0,
+      "unsorted_time_rgs": 0,
+      "col0_nonnull_rgs": 0
+    },
+    "320-PRV": {
+      "aircraft": "A320",
+      "shards": 12,
+      "total_flights": 8041,
+      "normal_flights": 6186,
+      "fault_flights": 1855,
+      "total_rows": 84924388,
+      "input_bytes": 840386783,
+      "duration_s_min": 2303.0,
+      "duration_s_median": 9607.0,
+      "duration_s_max": 25591.0,
+      "flight_ordinal_min": 1,
+      "flight_ordinal_max": 8041,
+      "normal_ordinal_range": [
+        56,
+        8041
+      ],
+      "fault_ordinal_range": [
+        1,
+        7901
+      ],
+      "within_flight_id_overlap_count": 0,
+      "within_flight_id_overlap_sample": [],
+      "within_normal_duplicate_flight_id_unique": 0,
+      "within_normal_duplicate_flight_id_extra_rows": 0,
+      "within_fault_duplicate_flight_id_unique": 0,
+      "within_fault_duplicate_flight_id_extra_rows": 0,
+      "within_normal_unique_fingerprints": 6186,
+      "within_normal_duplicate_fingerprint_groups": 0,
+      "within_normal_duplicate_fingerprint_extra_flights": 0,
+      "within_fault_unique_fingerprints": 1855,
+      "within_fault_duplicate_fingerprint_groups": 0,
+      "within_fault_duplicate_fingerprint_extra_flights": 0,
+      "within_nf_fingerprint_overlap_unique": 0,
+      "within_nf_fingerprint_overlap_normal_flights": 0,
+      "within_nf_fingerprint_overlap_fault_flights": 0,
+      "within_nf_fingerprint_overlap_examples": [],
+      "multi_flight_rgs": 0,
+      "mixed_label_rgs": 0,
+      "unsorted_time_rgs": 0,
+      "col0_nonnull_rgs": 0
+    },
+    "320-WEAV": {
+      "aircraft": "A320",
+      "shards": 12,
+      "total_flights": 7550,
+      "normal_flights": 6300,
+      "fault_flights": 1250,
+      "total_rows": 69245376,
+      "input_bytes": 690288839,
+      "duration_s_min": 415.0,
+      "duration_s_median": 8681.0,
+      "duration_s_max": 30159.0,
+      "flight_ordinal_min": 1,
+      "flight_ordinal_max": 7550,
+      "normal_ordinal_range": [
+        1,
+        7550
+      ],
+      "fault_ordinal_range": [
+        436,
+        7330
+      ],
+      "within_flight_id_overlap_count": 0,
+      "within_flight_id_overlap_sample": [],
+      "within_normal_duplicate_flight_id_unique": 0,
+      "within_normal_duplicate_flight_id_extra_rows": 0,
+      "within_fault_duplicate_flight_id_unique": 0,
+      "within_fault_duplicate_flight_id_extra_rows": 0,
+      "within_normal_unique_fingerprints": 6286,
+      "within_normal_duplicate_fingerprint_groups": 14,
+      "within_normal_duplicate_fingerprint_extra_flights": 14,
+      "within_fault_unique_fingerprints": 1216,
+      "within_fault_duplicate_fingerprint_groups": 34,
+      "within_fault_duplicate_fingerprint_extra_flights": 34,
+      "within_nf_fingerprint_overlap_unique": 0,
+      "within_nf_fingerprint_overlap_normal_flights": 0,
+      "within_nf_fingerprint_overlap_fault_flights": 0,
+      "within_nf_fingerprint_overlap_examples": [],
+      "multi_flight_rgs": 0,
+      "mixed_label_rgs": 0,
+      "unsorted_time_rgs": 0,
+      "col0_nonnull_rgs": 0
+    },
+    "321-DIFF": {
+      "aircraft": "A321",
+      "shards": 12,
+      "total_flights": 8894,
+      "normal_flights": 7797,
+      "fault_flights": 1097,
+      "total_rows": 98791139,
+      "input_bytes": 973587391,
+      "duration_s_min": 1379.0,
+      "duration_s_median": 10399.0,
+      "duration_s_max": 34095.0,
+      "flight_ordinal_min": 1,
+      "flight_ordinal_max": 8894,
+      "normal_ordinal_range": [
+        117,
+        8894
+      ],
+      "fault_ordinal_range": [
+        1,
+        4309
+      ],
+      "within_flight_id_overlap_count": 0,
+      "within_flight_id_overlap_sample": [],
+      "within_normal_duplicate_flight_id_unique": 0,
+      "within_normal_duplicate_flight_id_extra_rows": 0,
+      "within_fault_duplicate_flight_id_unique": 0,
+      "within_fault_duplicate_flight_id_extra_rows": 0,
+      "within_normal_unique_fingerprints": 7797,
+      "within_normal_duplicate_fingerprint_groups": 0,
+      "within_normal_duplicate_fingerprint_extra_flights": 0,
+      "within_fault_unique_fingerprints": 1097,
+      "within_fault_duplicate_fingerprint_groups": 0,
+      "within_fault_duplicate_fingerprint_extra_flights": 0,
+      "within_nf_fingerprint_overlap_unique": 0,
+      "within_nf_fingerprint_overlap_normal_flights": 0,
+      "within_nf_fingerprint_overlap_fault_flights": 0,
+      "within_nf_fingerprint_overlap_examples": [],
+      "multi_flight_rgs": 0,
+      "mixed_label_rgs": 0,
+      "unsorted_time_rgs": 0,
+      "col0_nonnull_rgs": 0
+    },
+    "321-WEAV": {
+      "aircraft": "A321",
+      "shards": 12,
+      "total_flights": 8052,
+      "normal_flights": 6700,
+      "fault_flights": 1352,
+      "total_rows": 72725268,
+      "input_bytes": 951514203,
+      "duration_s_min": 963.0,
+      "duration_s_median": 8657.0,
+      "duration_s_max": 21847.0,
+      "flight_ordinal_min": 1,
+      "flight_ordinal_max": 8052,
+      "normal_ordinal_range": [
+        3,
+        8052
+      ],
+      "fault_ordinal_range": [
+        1,
+        7961
+      ],
+      "within_flight_id_overlap_count": 0,
+      "within_flight_id_overlap_sample": [],
+      "within_normal_duplicate_flight_id_unique": 0,
+      "within_normal_duplicate_flight_id_extra_rows": 0,
+      "within_fault_duplicate_flight_id_unique": 0,
+      "within_fault_duplicate_flight_id_extra_rows": 0,
+      "within_normal_unique_fingerprints": 6700,
+      "within_normal_duplicate_fingerprint_groups": 0,
+      "within_normal_duplicate_fingerprint_extra_flights": 0,
+      "within_fault_unique_fingerprints": 1352,
+      "within_fault_duplicate_fingerprint_groups": 0,
+      "within_fault_duplicate_fingerprint_extra_flights": 0,
+      "within_nf_fingerprint_overlap_unique": 34,
+      "within_nf_fingerprint_overlap_normal_flights": 34,
+      "within_nf_fingerprint_overlap_fault_flights": 34,
+      "within_nf_fingerprint_overlap_examples": [
+        {
+          "fingerprint": "0325d18448e49cd54dbebc22a7bc215e",
+          "normal_flight_ids": [
+            "sample_007194"
+          ],
+          "fault_flight_ids": [
+            "sample_007207"
+          ]
+        },
+        {
+          "fingerprint": "07ca5c657b598e8fc559639979856ad2",
+          "normal_flight_ids": [
+            "sample_007128"
+          ],
+          "fault_flight_ids": [
+            "sample_007139"
+          ]
+        },
+        {
+          "fingerprint": "0f6c2cbdb0b8c6a21ad7404afcf666d0",
+          "normal_flight_ids": [
+            "sample_003396"
+          ],
+          "fault_flight_ids": [
+            "sample_003402"
+          ]
+        },
+        {
+          "fingerprint": "13c9ed50c1b7d4a0cf675cebf691c88a",
+          "normal_flight_ids": [
+            "sample_007164"
+          ],
+          "fault_flight_ids": [
+            "sample_007179"
+          ]
+        },
+        {
+          "fingerprint": "15fe59c9f3a0cb1fdf6dda9e1eb6d628",
+          "normal_flight_ids": [
+            "sample_007162"
+          ],
+          "fault_flight_ids": [
+            "sample_007177"
+          ]
+        }
+      ],
+      "multi_flight_rgs": 0,
+      "mixed_label_rgs": 0,
+      "unsorted_time_rgs": 0,
+      "col0_nonnull_rgs": 0
+    }
+  },
+  "cross_subset_matrix": {
+    "320-DIFF": {
+      "320-DIFF": {
+        "shared_unique_fps": 7259,
+        "normal_normal": 6186,
+        "fault_fault": 1073,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-HPV": {
+        "shared_unique_fps": 6186,
+        "normal_normal": 6186,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-LOW": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-PRV": {
+        "shared_unique_fps": 6216,
+        "normal_normal": 6186,
+        "fault_fault": 30,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-WEAV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-DIFF": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-WEAV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      }
+    },
+    "320-HPV": {
+      "320-DIFF": {
+        "shared_unique_fps": 6186,
+        "normal_normal": 6186,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-HPV": {
+        "shared_unique_fps": 8681,
+        "normal_normal": 6186,
+        "fault_fault": 2495,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-LOW": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-PRV": {
+        "shared_unique_fps": 6386,
+        "normal_normal": 6186,
+        "fault_fault": 200,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-WEAV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-DIFF": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-WEAV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      }
+    },
+    "320-LOW": {
+      "320-DIFF": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-HPV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-LOW": {
+        "shared_unique_fps": 7403,
+        "normal_normal": 6286,
+        "fault_fault": 1117,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-PRV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-WEAV": {
+        "shared_unique_fps": 6286,
+        "normal_normal": 6286,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-DIFF": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-WEAV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      }
+    },
+    "320-PRV": {
+      "320-DIFF": {
+        "shared_unique_fps": 6216,
+        "normal_normal": 6186,
+        "fault_fault": 30,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-HPV": {
+        "shared_unique_fps": 6386,
+        "normal_normal": 6186,
+        "fault_fault": 200,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-LOW": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-PRV": {
+        "shared_unique_fps": 8041,
+        "normal_normal": 6186,
+        "fault_fault": 1855,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-WEAV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-DIFF": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-WEAV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      }
+    },
+    "320-WEAV": {
+      "320-DIFF": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-HPV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-LOW": {
+        "shared_unique_fps": 6286,
+        "normal_normal": 6286,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-PRV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-WEAV": {
+        "shared_unique_fps": 7502,
+        "normal_normal": 6286,
+        "fault_fault": 1216,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-DIFF": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-WEAV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      }
+    },
+    "321-DIFF": {
+      "320-DIFF": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-HPV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-LOW": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-PRV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-WEAV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-DIFF": {
+        "shared_unique_fps": 8894,
+        "normal_normal": 7797,
+        "fault_fault": 1097,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-WEAV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      }
+    },
+    "321-WEAV": {
+      "320-DIFF": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-HPV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-LOW": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-PRV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "320-WEAV": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-DIFF": {
+        "shared_unique_fps": 0,
+        "normal_normal": 0,
+        "fault_fault": 0,
+        "normal_a_fault_b": 0,
+        "fault_a_normal_b": 0
+      },
+      "321-WEAV": {
+        "shared_unique_fps": 8018,
+        "normal_normal": 6700,
+        "fault_fault": 1352,
+        "normal_a_fault_b": 34,
+        "fault_a_normal_b": 34
+      }
+    }
+  },
+  "cross_subset_nonempty_pairs": [
+    {
+      "subset_a": "320-DIFF",
+      "subset_b": "320-HPV",
+      "shared_unique_fps": 6186,
+      "flights_in_a": 6186,
+      "flights_in_b": 6186,
+      "normal_normal_fps": 6186,
+      "fault_fault_fps": 0,
+      "normal_a_fault_b_fps": 0,
+      "fault_a_normal_b_fps": 0
+    },
+    {
+      "subset_a": "320-DIFF",
+      "subset_b": "320-PRV",
+      "shared_unique_fps": 6216,
+      "flights_in_a": 6216,
+      "flights_in_b": 6216,
+      "normal_normal_fps": 6186,
+      "fault_fault_fps": 30,
+      "normal_a_fault_b_fps": 0,
+      "fault_a_normal_b_fps": 0
+    },
+    {
+      "subset_a": "320-HPV",
+      "subset_b": "320-PRV",
+      "shared_unique_fps": 6386,
+      "flights_in_a": 6386,
+      "flights_in_b": 6386,
+      "normal_normal_fps": 6186,
+      "fault_fault_fps": 200,
+      "normal_a_fault_b_fps": 0,
+      "fault_a_normal_b_fps": 0
+    },
+    {
+      "subset_a": "320-LOW",
+      "subset_b": "320-WEAV",
+      "shared_unique_fps": 6286,
+      "flights_in_a": 6300,
+      "flights_in_b": 6300,
+      "normal_normal_fps": 6286,
+      "fault_fault_fps": 0,
+      "normal_a_fault_b_fps": 0,
+      "fault_a_normal_b_fps": 0
+    }
+  ],
+  "cross_subset_cross_label_overlaps": [],
+  "exact_sensor_verification": {
+    "total_multi_flight_fingerprint_groups": 12770,
+    "cross_label_fingerprint_groups": 34,
+    "checked_pairs": 75,
+    "exact_full_sensor_matches": 75,
+    "mismatches": []
+  },
+  "generated_utc": "2026-12-24 00:48:59 UTC",
+  "verification": {
+    "a320": {
+      "path": "c:\\Sensor Anomalies\\data\\consolidated\\airbus_a320_sorted.parquet",
+      "size_bytes": 3904465737,
+      "size_gib": 3.636317082680762,
+      "num_row_groups": 38948,
+      "expected_row_groups": 38948,
+      "row_groups_match": true,
+      "num_rows": 392341332,
+      "expected_rows": 392341332,
+      "rows_match": true,
+      "col0_dropped": true,
+      "has_subset_and_aircraft": true,
+      "num_columns": 22,
+      "columns": [
+        "time",
+        "bmps1",
+        "bmps2",
+        "flight_phase",
+        "hpv_eng1_r",
+        "hpv_eng2_r",
+        "n21",
+        "n22",
+        "pack1_ram_i_dr",
+        "pack1_ram_o_dr",
+        "pack2_ram_i_dr",
+        "pack2_ram_o_dr",
+        "precool_press1",
+        "precool_press2",
+        "precool_temp1",
+        "precool_temp2",
+        "prv_eng1_r",
+        "prv_eng2_r",
+        "flight_id",
+        "label",
+        "subset",
+        "aircraft"
+      ],
+      "first_3_rgs": [
+        {
+          "rg_idx": 0,
+          "subset": "320-DIFF",
+          "aircraft": "A320",
+          "flight_id": "sample_000001",
+          "flight_ordinal": 1,
+          "label": 1,
+          "num_rows": 11288,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        },
+        {
+          "rg_idx": 1,
+          "subset": "320-DIFF",
+          "aircraft": "A320",
+          "flight_id": "sample_000002",
+          "flight_ordinal": 2,
+          "label": 1,
+          "num_rows": 8376,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        },
+        {
+          "rg_idx": 2,
+          "subset": "320-DIFF",
+          "aircraft": "A320",
+          "flight_id": "sample_000003",
+          "flight_ordinal": 3,
+          "label": 1,
+          "num_rows": 9744,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        }
+      ],
+      "last_3_rgs": [
+        {
+          "rg_idx": 38945,
+          "subset": "320-WEAV",
+          "aircraft": "A320",
+          "flight_id": "sample_007548",
+          "flight_ordinal": 7548,
+          "label": 0,
+          "num_rows": 11764,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        },
+        {
+          "rg_idx": 38946,
+          "subset": "320-WEAV",
+          "aircraft": "A320",
+          "flight_id": "sample_007549",
+          "flight_ordinal": 7549,
+          "label": 0,
+          "num_rows": 6688,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        },
+        {
+          "rg_idx": 38947,
+          "subset": "320-WEAV",
+          "aircraft": "A320",
+          "flight_id": "sample_007550",
+          "flight_ordinal": 7550,
+          "label": 0,
+          "num_rows": 7324,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        }
+      ],
+      "first_3_sorted": true,
+      "last_3_sorted": true,
+      "edge_rgs_pure_and_time_sorted": true
+    },
+    "a321": {
+      "path": "c:\\Sensor Anomalies\\data\\consolidated\\airbus_a321_sorted.parquet",
+      "size_bytes": 1929763520,
+      "size_gib": 1.7972323298454285,
+      "num_row_groups": 16946,
+      "expected_row_groups": 16946,
+      "row_groups_match": true,
+      "num_rows": 171516407,
+      "expected_rows": 171516407,
+      "rows_match": true,
+      "col0_dropped": true,
+      "has_subset_and_aircraft": true,
+      "num_columns": 22,
+      "columns": [
+        "time",
+        "bmps1",
+        "bmps2",
+        "flight_phase",
+        "hpv_eng1_r",
+        "hpv_eng2_r",
+        "n21",
+        "n22",
+        "pack1_ram_i_dr",
+        "pack1_ram_o_dr",
+        "pack2_ram_i_dr",
+        "pack2_ram_o_dr",
+        "precool_press1",
+        "precool_press2",
+        "precool_temp1",
+        "precool_temp2",
+        "prv_eng1_r",
+        "prv_eng2_r",
+        "flight_id",
+        "label",
+        "subset",
+        "aircraft"
+      ],
+      "first_3_rgs": [
+        {
+          "rg_idx": 0,
+          "subset": "321-DIFF",
+          "aircraft": "A321",
+          "flight_id": "sample_000001",
+          "flight_ordinal": 1,
+          "label": 1,
+          "num_rows": 10492,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        },
+        {
+          "rg_idx": 1,
+          "subset": "321-DIFF",
+          "aircraft": "A321",
+          "flight_id": "sample_000002",
+          "flight_ordinal": 2,
+          "label": 1,
+          "num_rows": 18540,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        },
+        {
+          "rg_idx": 2,
+          "subset": "321-DIFF",
+          "aircraft": "A321",
+          "flight_id": "sample_000003",
+          "flight_ordinal": 3,
+          "label": 1,
+          "num_rows": 8140,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        }
+      ],
+      "last_3_rgs": [
+        {
+          "rg_idx": 16943,
+          "subset": "321-WEAV",
+          "aircraft": "A321",
+          "flight_id": "sample_008050",
+          "flight_ordinal": 8050,
+          "label": 0,
+          "num_rows": 3656,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        },
+        {
+          "rg_idx": 16944,
+          "subset": "321-WEAV",
+          "aircraft": "A321",
+          "flight_id": "sample_008051",
+          "flight_ordinal": 8051,
+          "label": 0,
+          "num_rows": 12564,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        },
+        {
+          "rg_idx": 16945,
+          "subset": "321-WEAV",
+          "aircraft": "A321",
+          "flight_id": "sample_008052",
+          "flight_ordinal": 8052,
+          "label": 0,
+          "num_rows": 8912,
+          "single_subset": true,
+          "single_flight_id": true,
+          "time_sorted": true
+        }
+      ],
+      "first_3_sorted": true,
+      "last_3_sorted": true,
+      "edge_rgs_pure_and_time_sorted": true
+    },
+    "manifest": {
+      "path": "c:\\Sensor Anomalies\\data\\consolidated\\airbus_flight_manifest.parquet",
+      "size_bytes": 1516893,
+      "num_rows": 55894,
+      "num_columns": 13,
+      "columns": [
+        "subset",
+        "aircraft",
+        "flight_id",
+        "flight_ordinal",
+        "label",
+        "num_rows",
+        "start_time_ns",
+        "end_time_ns",
+        "duration_s",
+        "source_shard",
+        "rg_idx",
+        "content_fingerprint",
+        "consolidated_rg_idx"
+      ],
+      "sorted_match": true
+    },
+    "total_output_rgs": 55894,
+    "total_output_rows": 563857739,
+    "write_workers": [
+      {
+        "aircraft": "A320",
+        "path": "c:\\Sensor Anomalies\\data\\consolidated\\airbus_a320_sorted.parquet",
+        "written_rgs": 38948,
+        "written_rows": 392341332,
+        "size_bytes": 3904465737,
+        "elapsed_s": 590.7061238288879
+      },
+      {
+        "aircraft": "A321",
+        "path": "c:\\Sensor Anomalies\\data\\consolidated\\airbus_a321_sorted.parquet",
+        "written_rgs": 16946,
+        "written_rows": 171516407,
+        "size_bytes": 1929763520,
+        "elapsed_s": 247.7122311592102
+      }
+    ]
+  },
+  "runtime_s": {
+    "pass1_scan_s": 19.819,
+    "pass2_write_s": 592.627,
+    "pass3_verify_s": 2.66,
+    "total_s": 621.798
+  }
+}

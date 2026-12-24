@@ -1,0 +1,3125 @@
+{
+  "total_runtime_s": 624.234,
+  "zstd_level": 3,
+  "manifest": {
+    "manifest_path": "c:\\Sensor Anomalies\\data\\consolidated\\boeing_flight_manifest.parquet",
+    "num_rows": 18739,
+    "file_size_bytes": 923376,
+    "columns": [
+      "subset",
+      "aircraft",
+      "flight_id",
+      "flight_ordinal",
+      "label",
+      "num_rows",
+      "start_time_ns",
+      "end_time_ns",
+      "duration_s",
+      "source_shard",
+      "rg_idx",
+      "sorted_rg_idx",
+      "content_fingerprint"
+    ]
+  },
+  "cross_subset_overlap": {
+    "content_fingerprint_overlap_count": 0,
+    "content_fingerprint_overlap_sample": [],
+    "temporal_fingerprint_overlap_count": 0,
+    "temporal_fingerprint_overlap_sample": []
+  },
+  "subsets": {
+    "777-PRSOV": {
+      "scan_stats": {
+        "subset": "777-PRSOV",
+        "aircraft": "B777",
+        "num_shards": 12,
+        "total_flights": 6400,
+        "total_rows": 183164597,
+        "total_source_bytes": 1522443941,
+        "unique_schema_count": 1,
+        "multi_flight_rgs": 0,
+        "multi_label_rgs": 0,
+        "label_mismatch_rgs": 0,
+        "unsorted_time_rgs": 0,
+        "non_strict_time_rgs": 1,
+        "col0_nonnull_stat_rgs": 0,
+        "col0_missing_stat_rgs": 0,
+        "scan_elapsed_s": 12.632,
+        "shards": [
+          {
+            "shard": "fault_warning_shard_00.parquet",
+            "size_bytes": 56674247,
+            "num_row_groups": 200,
+            "num_rows": 6881872
+          },
+          {
+            "shard": "fault_warning_shard_01.parquet",
+            "size_bytes": 57015170,
+            "num_row_groups": 200,
+            "num_rows": 6924648
+          },
+          {
+            "shard": "fault_warning_shard_02.parquet",
+            "size_bytes": 59601846,
+            "num_row_groups": 200,
+            "num_rows": 7253436
+          },
+          {
+            "shard": "fault_warning_shard_03.parquet",
+            "size_bytes": 57257028,
+            "num_row_groups": 200,
+            "num_rows": 6990436
+          },
+          {
+            "shard": "normal_shard_00.parquet",
+            "size_bytes": 161898749,
+            "num_row_groups": 700,
+            "num_rows": 19448520
+          },
+          {
+            "shard": "normal_shard_01.parquet",
+            "size_bytes": 163931581,
+            "num_row_groups": 700,
+            "num_rows": 19704013
+          },
+          {
+            "shard": "normal_shard_02.parquet",
+            "size_bytes": 160894143,
+            "num_row_groups": 700,
+            "num_rows": 19299096
+          },
+          {
+            "shard": "normal_shard_03.parquet",
+            "size_bytes": 157771770,
+            "num_row_groups": 700,
+            "num_rows": 18909872
+          },
+          {
+            "shard": "normal_shard_04.parquet",
+            "size_bytes": 162069741,
+            "num_row_groups": 700,
+            "num_rows": 19446452
+          },
+          {
+            "shard": "normal_shard_05.parquet",
+            "size_bytes": 164767299,
+            "num_row_groups": 700,
+            "num_rows": 19798808
+          },
+          {
+            "shard": "normal_shard_06.parquet",
+            "size_bytes": 161974883,
+            "num_row_groups": 700,
+            "num_rows": 19483496
+          },
+          {
+            "shard": "normal_shard_07.parquet",
+            "size_bytes": 158587484,
+            "num_row_groups": 700,
+            "num_rows": 19023948
+          }
+        ]
+      },
+      "overlap_audit": {
+        "normal_flights": 5600,
+        "fault_warning_flights": 800,
+        "total_flights": 6400,
+        "fault_prevalence_pct": 12.5,
+        "flight_id_overlap_normal_vs_fault_count": 0,
+        "flight_id_overlap_sample": [],
+        "flight_ordinal_overlap_normal_vs_fault_count": 0,
+        "duplicate_flight_id_within_normal_count": 0,
+        "duplicate_flight_id_within_fault_count": 0,
+        "duplicate_flight_id_overall_count": 0,
+        "duplicate_flight_id_sample": [],
+        "duplicate_flight_ordinal_overall_count": 0,
+        "ordinal_min": 1,
+        "ordinal_max": 6400,
+        "ordinals_contiguous_1_to_N": true,
+        "normal_ordinal_range": [
+          5,
+          6383
+        ],
+        "fault_ordinal_range": [
+          1,
+          6400
+        ],
+        "content_fingerprint_unique_count": 6387,
+        "content_fingerprint_overlap_normal_vs_fault_count": 0,
+        "content_fingerprint_overlap_details": [],
+        "content_fingerprint_dup_within_normal_count": 13,
+        "content_fingerprint_dup_within_normal_details": [
+          {
+            "fingerprint": "04157a0cc164552841f348021a32092dd7fdd112720936e0cf7e250953b92eb8",
+            "flight_ids": [
+              "sample_005094",
+              "sample_005090"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "2b2172398e3b65162699f3c9a9b78380ffcb284c110b39bba8f0899a1a760b95",
+            "flight_ids": [
+              "sample_005068",
+              "sample_005071"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "49df61822afff4628ea3a2328bb431042c8de3cd44342c64c48b8b39dea83964",
+            "flight_ids": [
+              "sample_005081",
+              "sample_005080"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4bb1ab625dc2e433e6cd3f8296e2a476c47f218ae609ca9aa1cb6173579a169c",
+            "flight_ids": [
+              "sample_005040",
+              "sample_005041"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4cd083395f511d5e98414df5bf0600ac184d9fc52f84946cc549bf3e41e3722b",
+            "flight_ids": [
+              "sample_005066",
+              "sample_005070"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "5db77ad981961551d6fc34771b4f56c07bb1f4a70d435277e8dc97c2aea8e4f0",
+            "flight_ids": [
+              "sample_005091",
+              "sample_005095"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "875967a035fa207a2bf1a3d9ddffbe7935b2ad39e941a872b5fab2cb02345479",
+            "flight_ids": [
+              "sample_004771",
+              "sample_004772"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e1beedd9cda8510fccf4d99482ffeab7ececa870406e0dca6131383d436c6c04",
+            "flight_ids": [
+              "sample_005846",
+              "sample_005847"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e232d55fd949e02500672daca9fb427018c5a406b874deecb0571d4416e8b2ab",
+            "flight_ids": [
+              "sample_005093",
+              "sample_005089"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f5e04d881be2b63979fc6423c1ec96b4e95b78b7185e5199985f8cc3f29789b0",
+            "flight_ids": [
+              "sample_005092",
+              "sample_005096"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f857f1fa7536aa417b8459c68270ead4b9362ad3dd06c89620b416aeda2a6712",
+            "flight_ids": [
+              "sample_004001",
+              "sample_004002"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f9d2ffba4bed67031331d1c66be585e157a460280fc6f1c8dbe30a33578b41d5",
+            "flight_ids": [
+              "sample_005057",
+              "sample_005058"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "fdb91fbd826881d76054444cc3ccba8cc731a3bbce90db9f6b9187a60daed48f",
+            "flight_ids": [
+              "sample_005067",
+              "sample_005069"
+            ],
+            "exact_full_trace_match": true
+          }
+        ],
+        "content_fingerprint_dup_within_fault_count": 0,
+        "content_fingerprint_dup_within_fault_details": []
+      },
+      "write_stats": {
+        "output_path": "c:\\Sensor Anomalies\\data\\consolidated\\boeing_777_sorted.parquet",
+        "output_size_bytes": 1523103701,
+        "flights_written": 6400,
+        "rows_written": 183164597,
+        "col0_nonnull_rows_observed": 0,
+        "rgs_time_resorted": 0,
+        "write_elapsed_s": 132.502
+      },
+      "verify_stats": {
+        "file_path": "c:\\Sensor Anomalies\\data\\consolidated\\boeing_777_sorted.parquet",
+        "file_size_bytes": 1523103701,
+        "file_size_gb_decimal": 1.5231,
+        "file_size_gib": 1.4185,
+        "num_row_groups": 6400,
+        "num_rows": 183164597,
+        "verified_rows_sum": 183164597,
+        "schema_columns": [
+          "time",
+          "e60031500l",
+          "e60031500r",
+          "e60041500l",
+          "e60041500r",
+          "e60091515l",
+          "e60091515r",
+          "flight_phase",
+          "n21",
+          "n22",
+          "flight_id",
+          "label",
+          "flight_ordinal"
+        ],
+        "num_columns": 13,
+        "col_0_dropped": true,
+        "compressions_observed": [
+          "ZSTD"
+        ],
+        "one_row_group_per_flight": true,
+        "strict_monotonic_flight_ordinal": true,
+        "non_decreasing_flight_ordinal": true,
+        "multi_label_rgs": 0,
+        "unsorted_time_rgs": 0,
+        "non_strict_time_rgs": 1,
+        "manifest_mismatches": 0,
+        "zero_dropped_flights": true,
+        "verify_elapsed_s": 18.292
+      }
+    },
+    "787-CAC": {
+      "scan_stats": {
+        "subset": "787-CAC",
+        "aircraft": "B787",
+        "num_shards": 12,
+        "total_flights": 12339,
+        "total_rows": 240849480,
+        "total_source_bytes": 9541508339,
+        "unique_schema_count": 1,
+        "multi_flight_rgs": 0,
+        "multi_label_rgs": 0,
+        "label_mismatch_rgs": 0,
+        "unsorted_time_rgs": 0,
+        "non_strict_time_rgs": 0,
+        "col0_nonnull_stat_rgs": 0,
+        "col0_missing_stat_rgs": 0,
+        "scan_elapsed_s": 21.225,
+        "shards": [
+          {
+            "shard": "fault_warning_shard_00.parquet",
+            "size_bytes": 636351427,
+            "num_row_groups": 797,
+            "num_rows": 16278624
+          },
+          {
+            "shard": "fault_warning_shard_01.parquet",
+            "size_bytes": 626060079,
+            "num_row_groups": 797,
+            "num_rows": 15848815
+          },
+          {
+            "shard": "fault_warning_shard_02.parquet",
+            "size_bytes": 649433141,
+            "num_row_groups": 796,
+            "num_rows": 16515360
+          },
+          {
+            "shard": "fault_warning_shard_03.parquet",
+            "size_bytes": 624850589,
+            "num_row_groups": 796,
+            "num_rows": 15897168
+          },
+          {
+            "shard": "normal_shard_00.parquet",
+            "size_bytes": 883887123,
+            "num_row_groups": 1145,
+            "num_rows": 22391408
+          },
+          {
+            "shard": "normal_shard_01.parquet",
+            "size_bytes": 891839404,
+            "num_row_groups": 1144,
+            "num_rows": 22484960
+          },
+          {
+            "shard": "normal_shard_02.parquet",
+            "size_bytes": 871697008,
+            "num_row_groups": 1144,
+            "num_rows": 22117471
+          },
+          {
+            "shard": "normal_shard_03.parquet",
+            "size_bytes": 865948257,
+            "num_row_groups": 1144,
+            "num_rows": 21665802
+          },
+          {
+            "shard": "normal_shard_04.parquet",
+            "size_bytes": 877914764,
+            "num_row_groups": 1144,
+            "num_rows": 21896752
+          },
+          {
+            "shard": "normal_shard_05.parquet",
+            "size_bytes": 871983681,
+            "num_row_groups": 1144,
+            "num_rows": 21889792
+          },
+          {
+            "shard": "normal_shard_06.parquet",
+            "size_bytes": 885095848,
+            "num_row_groups": 1144,
+            "num_rows": 22337904
+          },
+          {
+            "shard": "normal_shard_07.parquet",
+            "size_bytes": 856447018,
+            "num_row_groups": 1144,
+            "num_rows": 21525424
+          }
+        ]
+      },
+      "overlap_audit": {
+        "normal_flights": 9153,
+        "fault_warning_flights": 3186,
+        "total_flights": 12339,
+        "fault_prevalence_pct": 25.8206,
+        "flight_id_overlap_normal_vs_fault_count": 0,
+        "flight_id_overlap_sample": [],
+        "flight_ordinal_overlap_normal_vs_fault_count": 0,
+        "duplicate_flight_id_within_normal_count": 0,
+        "duplicate_flight_id_within_fault_count": 0,
+        "duplicate_flight_id_overall_count": 0,
+        "duplicate_flight_id_sample": [],
+        "duplicate_flight_ordinal_overall_count": 0,
+        "ordinal_min": 1,
+        "ordinal_max": 12339,
+        "ordinals_contiguous_1_to_N": true,
+        "normal_ordinal_range": [
+          1,
+          12334
+        ],
+        "fault_ordinal_range": [
+          2006,
+          12339
+        ],
+        "content_fingerprint_unique_count": 9905,
+        "content_fingerprint_overlap_normal_vs_fault_count": 304,
+        "content_fingerprint_overlap_details": [
+          {
+            "fingerprint": "00889ac66b5710d4a6a8c96958038c289ec6256c3a6ab9cd42e017b98a0cd839",
+            "normal_flight_id": "sample_011277",
+            "fault_flight_id": "sample_011285",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "00c1c6b87b5132e351c06aae610893681023a2166bc618f8abf33ddd42f8482b",
+            "normal_flight_id": "sample_006590",
+            "fault_flight_id": "sample_006596",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "00ca1db9bbf219d8edf5a0bba257ff399a933dad80783003681d638241545bd0",
+            "normal_flight_id": "sample_002115",
+            "fault_flight_id": "sample_002121",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "00dbe93c6925d99472bcb38980bd6674d78731d87b9de0ff74d4185b8607e6ec",
+            "normal_flight_id": "sample_009561",
+            "fault_flight_id": "sample_009563",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "03c69eeb906522add97affa73086d5ccf07fae342bd5379860a67b51d6d0f111",
+            "normal_flight_id": "sample_006649",
+            "fault_flight_id": "sample_006665",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "048698f49a298fd50a2ef21d04ff5eb425f6f59e295a92bc8b78298b8d7e7ef4",
+            "normal_flight_id": "sample_006369",
+            "fault_flight_id": "sample_006376",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "04b733f5faa0376ad7bfb905781e0a0e9b603908e15dc2044b96410814972945",
+            "normal_flight_id": "sample_009843",
+            "fault_flight_id": "sample_009857",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "056c1d980c503366af09fdfcb3d68d9cc71491299ff6e672e0847870ab3dcc39",
+            "normal_flight_id": "sample_006436",
+            "fault_flight_id": "sample_006440",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "065d9ffc83f1a2aa78912fec23a098a82d8767e9be327ac3d9ee0f819c54f046",
+            "normal_flight_id": "sample_009753",
+            "fault_flight_id": "sample_009762",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "069fe60106dd8c632d71b9b83b9626e7ba39e3f859d7dfc16dfc0e910f0f9f99",
+            "normal_flight_id": "sample_002039",
+            "fault_flight_id": "sample_002045",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "08e4be722aea1b80dc6de03ecac92e2e4bbac3d40481b9ef83388cdaab24b48d",
+            "normal_flight_id": "sample_011590",
+            "fault_flight_id": "sample_011597",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "08fe8d16c9049ca01d11f93f5b5d385cbbb0d1cd0459039fc750567d9462e299",
+            "normal_flight_id": "sample_011368",
+            "fault_flight_id": "sample_011376",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "09788b36a58987e4f01d4537a18c959c3acc33844254d4521fb88ae445ca9128",
+            "normal_flight_id": "sample_010457",
+            "fault_flight_id": "sample_010467",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "09fcaffaee0fc9a612951a42577598c5aadc7437052c3584d58ca5c2f4ae0b24",
+            "normal_flight_id": "sample_009545",
+            "fault_flight_id": "sample_009554",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0b6ef9a1a4321de4a1db3854b31a0c453cea2d904153ef8dbf8999d6d9d012e6",
+            "normal_flight_id": "sample_010505",
+            "fault_flight_id": "sample_010508",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0c62d9f6e3c29439f824b4399fd1e329627d245cce7a45df86c183a229cc920f",
+            "normal_flight_id": "sample_010490",
+            "fault_flight_id": "sample_010494",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0e52fc874a7c919101d14feb1fd2da7a806e11381780eb1825166e3823688815",
+            "normal_flight_id": "sample_002166",
+            "fault_flight_id": "sample_002169",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "108dbf5b0004e829e6a329016aec56aa222792c913c4a9fa2aec88301318a431",
+            "normal_flight_id": "sample_005240",
+            "fault_flight_id": "sample_005252",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "10b049e1f811fa5c5c9d52deac909af2b01b88fd60cebe19289835e9470e36b7",
+            "normal_flight_id": "sample_002111",
+            "fault_flight_id": "sample_002116",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "113f44dde2ad3997f8b864fac29cfa13e27ca4f34ff573c80481974912fd84dc",
+            "normal_flight_id": "sample_011541",
+            "fault_flight_id": "sample_011551",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "119e3720babba4fcd2adb4be1d5ccfaf48b58485f76a38232b55c52e07148e10",
+            "normal_flight_id": "sample_011458",
+            "fault_flight_id": "sample_011469",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "11d4020f3bc0e172e21d1df1e06a89d6c57e8bd8e10a8a9f856c7216cc7d635c",
+            "normal_flight_id": "sample_002016",
+            "fault_flight_id": "sample_002022",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "11fc5f73a03298245f4455c62a82bc9aac99680e04d42bbfb811fe93c8347517",
+            "normal_flight_id": "sample_010749",
+            "fault_flight_id": "sample_010755",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "12f0c3ae94c31497b7931add65c7d106b1896f2e956a1a992bfedf6812d9adfb",
+            "normal_flight_id": "sample_005395",
+            "fault_flight_id": "sample_005402",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "147693877f3266602c708c8cf46af32c18befd5fd0e164afbaeda36339b3adfe",
+            "normal_flight_id": "sample_002140",
+            "fault_flight_id": "sample_002145",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "15709e108e1a4851775f75262fc5e72c120142b04baef7056ee88d825ea00f21",
+            "normal_flight_id": "sample_002008",
+            "fault_flight_id": "sample_002012",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "16a91f9f7d9b5077892143f4618cb02f7642ad23ff4ffc5c06460d179f910b70",
+            "normal_flight_id": "sample_011327",
+            "fault_flight_id": "sample_011334",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1801cd1772b45800ae7cb186cf4937a66a48269c609b921444be6caf40ccd39f",
+            "normal_flight_id": "sample_011257",
+            "fault_flight_id": "sample_011267",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1975b497f73e867d54006218771a1449baa002beb6b7b7600a07f2c2386878a9",
+            "normal_flight_id": "sample_006530",
+            "fault_flight_id": "sample_006541",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1a8f115985b9b6deec1f811c1e6acd57d8113b1df60c12527e14d8e6d0265c4b",
+            "normal_flight_id": "sample_011507",
+            "fault_flight_id": "sample_011520",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1bb212591fd436494307d7f922273a3372d7b0efaad4ab109ddcd57dfc984d80",
+            "normal_flight_id": "sample_006656",
+            "fault_flight_id": "sample_006671",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1c815cdd03d75d7e07102edc57d43aaadceb20993721c78278e7b231311174ed",
+            "normal_flight_id": "sample_010503",
+            "fault_flight_id": "sample_010507",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1deda780e6a3e5b1163e58ea79d0dc252ac2081dda6ed4bf4aade4a07cfac0ac",
+            "normal_flight_id": "sample_011616",
+            "fault_flight_id": "sample_011625",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1e8a49fae90360d4d4206a190a6d10f4956157247738783ce3d3bb2cd89e57a0",
+            "normal_flight_id": "sample_006523",
+            "fault_flight_id": "sample_006537",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1f476dd86b30c823a1017b803e5cb937bbbbe41da63f8f5d46aefb48ef3c373a",
+            "normal_flight_id": "sample_006408",
+            "fault_flight_id": "sample_006409",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1f88bd1ea677ba4b95359d2a25200b45959bbceb4eef1b5af88f7655fc7f0799",
+            "normal_flight_id": "sample_009570",
+            "fault_flight_id": "sample_009577",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "20f01947fa79c3b5be17e0e6bd7bd8475faf6066e060980e6b984da198b27ad0",
+            "normal_flight_id": "sample_011639",
+            "fault_flight_id": "sample_011645",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "212e70c0593f5b74fdef0f07afecf3fd11a9bfc9ea92e615d80c9bb12ef8a603",
+            "normal_flight_id": "sample_011564",
+            "fault_flight_id": "sample_011570",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "21e3fbba6f12e93dd02aef4bae8c97c9d655ff571b0e05dd3367d1dd56aae290",
+            "normal_flight_id": "sample_011235",
+            "fault_flight_id": "sample_011246",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "2201996741fe2a48b5a59a440df319ad0cb5ba80b3f3553c8d5530dfc2ff5e5b",
+            "normal_flight_id": "sample_011603",
+            "fault_flight_id": "sample_011614",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "238521f02879302467155ca0871cb0b5a63df757abcd6fedf30b331e345a26f2",
+            "normal_flight_id": "sample_010430",
+            "fault_flight_id": "sample_010441",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "23ffbcf3e6d6012042885d2fd59d1c23e6d081a8c0fb47391c8350f5ae8aa860",
+            "normal_flight_id": "sample_010624",
+            "fault_flight_id": "sample_010632",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "25fd4fd3d8b4197d556309046a5b200e162a5bfaae06bbc171306a12fc00022d",
+            "normal_flight_id": "sample_010393",
+            "fault_flight_id": "sample_010401",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "260d9e8880f34d662759ca3b064217bfd7ef9d426195dd0bb3a752a97aaadedb",
+            "normal_flight_id": "sample_010558",
+            "fault_flight_id": "sample_010559",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "263625e3854558406377c149bb715a4df622906b7bcd595c25f9a538201baac9",
+            "normal_flight_id": "sample_011465",
+            "fault_flight_id": "sample_011473",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "276deef9a07acac5e54f33387ba9b22f813224daab91a36b2c3cde1c0e3f5aba",
+            "normal_flight_id": "sample_002072",
+            "fault_flight_id": "sample_002081",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "27d08f338e836338f3b4d70a9676bc760bec63c77fd4fa17213b71cf1bff2133",
+            "normal_flight_id": "sample_002049",
+            "fault_flight_id": "sample_002053",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "28c10eb73b5a7b00294876c0b951399a4226852f9c34424eb902e07623ee788f",
+            "normal_flight_id": "sample_009609",
+            "fault_flight_id": "sample_009618",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "2a23c71693b0aaa1d2e531b5a1e994ac6f57429a1e60d9ad3916f2acef75d651",
+            "normal_flight_id": "sample_006466",
+            "fault_flight_id": "sample_006480",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "2b534d10fe39566a77a855ceefe74b37f620cd7cd50da00e76345db70a30ea6a",
+            "normal_flight_id": "sample_010736",
+            "fault_flight_id": "sample_010740",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "2eac9377cccf43625e2e15ec6e7d5dba138d5d0ac6865f98c782622b1746bdff",
+            "normal_flight_id": "sample_009860",
+            "fault_flight_id": "sample_009867",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "320770468af52af74f87cadad50e0f9f4f3d903ffe75a73f5e7448b0b5b1a5a8",
+            "normal_flight_id": "sample_002055",
+            "fault_flight_id": "sample_002064",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "33b39b8f86832d82b9bfa0d3a9ec4bbab3ab6396ba5578098dee3207ab8718ef",
+            "normal_flight_id": "sample_011259",
+            "fault_flight_id": "sample_011269",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "35280ec018907f4cb9ad5195817419c123831316ddf9b7d30fa99bfa84d74273",
+            "normal_flight_id": "sample_009628",
+            "fault_flight_id": "sample_009633",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "353b646b3919eb9da76d7cb7569e0474e8d682fec02a3874bacc7de5e843161f",
+            "normal_flight_id": "sample_002017",
+            "fault_flight_id": "sample_002023",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "35ccec37bbd12b8679d1ec11ecf122dc6fe08819b78f5a1b32b68715ba437462",
+            "normal_flight_id": "sample_010411",
+            "fault_flight_id": "sample_010417",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "35d8ffbb3b0a49de954fe6ed1d7e365ce46203277ab565382a7422755472e927",
+            "normal_flight_id": "sample_005074",
+            "fault_flight_id": "sample_005092",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "360e25f30e675be2f7119d893a2568ca2a7f98fc28ccc6c6db4f0da61889e524",
+            "normal_flight_id": "sample_011407",
+            "fault_flight_id": "sample_011414",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "365f67594241ecca3f6d6dcdd822fb658696aa6082923d32060e6dbcaa069d11",
+            "normal_flight_id": "sample_002050",
+            "fault_flight_id": "sample_002054",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "3725856066e0a5cedfc85d3c837987e8f5f7ee8c90f026b01630c56e67a09258",
+            "normal_flight_id": "sample_011438",
+            "fault_flight_id": "sample_011450",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "3730754fc5d853f8c773f9c1546c095966f1604c357236daa29a94549efe3364",
+            "normal_flight_id": "sample_002035",
+            "fault_flight_id": "sample_002044",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "385416b1dcb45dbbb622c8a759e41ebf634e726d50cba352f7fc016e3df5cd4e",
+            "normal_flight_id": "sample_011654",
+            "fault_flight_id": "sample_011660",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "390b666258c8b8cb2d8131d0caefdc9b8f2397187e5d67704259feac3edd5690",
+            "normal_flight_id": "sample_002107",
+            "fault_flight_id": "sample_002110",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "3a6c72636a5556d242f27e4d7c72258cb08f5749a71218ad6f591e91434c82a8",
+            "normal_flight_id": "sample_010599",
+            "fault_flight_id": "sample_010611",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "3c6e261de1ac03ba8030781832159a2cee98d0e76a0c5788cbc42cbf05ad86c9",
+            "normal_flight_id": "sample_011298",
+            "fault_flight_id": "sample_011308",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "3e307694d32c63b6dbd1f223a2960f9f5bb15b417dc6bd0d6468fc0d5eb5aabf",
+            "normal_flight_id": "sample_010648",
+            "fault_flight_id": "sample_010656",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "3f2c10f9d41f77e680e5cac64334d4f604a60009f55d1b40f8a9b7ee49255815",
+            "normal_flight_id": "sample_005419",
+            "fault_flight_id": "sample_005434",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "3f64c4102a01e91517ff20a49ebea38d10b28d1199ba54423e72b58bba4c7014",
+            "normal_flight_id": "sample_011130",
+            "fault_flight_id": "sample_011143",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "412a3b685f16cf0aee3ddcf5c86ee423f2edac5428010366181aedf676216f5e",
+            "normal_flight_id": "sample_009729",
+            "fault_flight_id": "sample_009736",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "413766d8f8c6844a0505673b83bec20c2b1dd125fd2fcac214eb1d6e61d8323a",
+            "normal_flight_id": "sample_002156",
+            "fault_flight_id": "sample_002160",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "41a69641d5930566d678b52d727d7acc855e4ebe1a633f07a811b79a1dbe6d37",
+            "normal_flight_id": "sample_006445",
+            "fault_flight_id": "sample_006455",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "41e968d517eea4bb3d4d44841134b2fc08decb6e7f39d4bab80ee225d1198590",
+            "normal_flight_id": "sample_011186",
+            "fault_flight_id": "sample_011203",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "445feceafbfe17a68c71fb3c0ee3280c1857e6a2a8286ede5e13a9ff74ee1322",
+            "normal_flight_id": "sample_002087",
+            "fault_flight_id": "sample_002091",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4462ffeeef01fe1c4f88ddc4fa47bc35a40d33e1437eb325bc995a63ac5314bb",
+            "normal_flight_id": "sample_010759",
+            "fault_flight_id": "sample_010766",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "44f3fe0fe73caa6e4f70641d2bdac7e16375226fa56314261b40cf33780de9e3",
+            "normal_flight_id": "sample_005499",
+            "fault_flight_id": "sample_005516",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "475028fdddc24cf3f71efb809f8aea22fdcce27009edc1e387910cd81b20af52",
+            "normal_flight_id": "sample_006627",
+            "fault_flight_id": "sample_006648",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "47b7339bb75e9a414cfe2b86461df7f10dbca4562adfe24b24ac45e76a12bf64",
+            "normal_flight_id": "sample_009572",
+            "fault_flight_id": "sample_009581",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4aaa649afbbb03efbe9311d4bee4a812f2fcb466cbbfa9ac5e8dd258246997d9",
+            "normal_flight_id": "sample_002124",
+            "fault_flight_id": "sample_002128",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4bd5c8f95b5531fafd0029a846a9e3d909c7fb05ec823452186a9fef397a243a",
+            "normal_flight_id": "sample_011239",
+            "fault_flight_id": "sample_011250",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4be5261c5bd60f96fb7b7bb1be29628dd296545b91c59eb695d4c9bf2bda98d9",
+            "normal_flight_id": "sample_011576",
+            "fault_flight_id": "sample_011587",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4c1fcaa8aa014c0cd825bbe9b7278d646e8712a77ebc382ca3440b91748dc380",
+            "normal_flight_id": "sample_010758",
+            "fault_flight_id": "sample_010765",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4cde1259e98593205053f13feb866199f5149bd666e06f5f891b3c746aa2d4db",
+            "normal_flight_id": "sample_002114",
+            "fault_flight_id": "sample_002120",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4d83b55f841f14b3a1b206144b1cff6fac38f3beccadb619bf85bd12a4886bb6",
+            "normal_flight_id": "sample_011278",
+            "fault_flight_id": "sample_011286",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4d9f8bccbb41e30a31d36521e545d12a2107aff8c0a7346bfdd3759b20d5174c",
+            "normal_flight_id": "sample_009546",
+            "fault_flight_id": "sample_009555",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4dcf2177e949e3a57ab79505f94434d14f7283eb967533c4b9a9a2bc2f526ae0",
+            "normal_flight_id": "sample_009613",
+            "fault_flight_id": "sample_009620",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4dd40bebacf0224d112f9b8f61c1ff8698f7958bff71168920f597be00ab0927",
+            "normal_flight_id": "sample_011173",
+            "fault_flight_id": "sample_011185",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4f02e3dc0975366007a30d21c7bb728a8e66dc9cc0fe744de12cea0b9f306862",
+            "normal_flight_id": "sample_011483",
+            "fault_flight_id": "sample_011498",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "4f515303f8f04171998cd40bb89e57916299eea4cd70363b852eed33816cf938",
+            "normal_flight_id": "sample_011217",
+            "fault_flight_id": "sample_011226",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "503980e2709cf0dac04cee13dd99a57015d953dce62ec974b68832ef859f07c7",
+            "normal_flight_id": "sample_005311",
+            "fault_flight_id": "sample_005317",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "50bacc59827fbc480f1d8c8c56deab502515a167ce4a32a11d7078857b49c53c",
+            "normal_flight_id": "sample_002143",
+            "fault_flight_id": "sample_002150",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "50ed9e1e4c83936ff06b3ba1098842b805199340b472640184cdb1d80fe05e57",
+            "normal_flight_id": "sample_006370",
+            "fault_flight_id": "sample_006375",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "53875e7cc483d240490c1522c89ab58de21712bde55eeb415ff4bc96a4e16e4f",
+            "normal_flight_id": "sample_005496",
+            "fault_flight_id": "sample_005511",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "53ecb36d4c67171adbce435e91b6b60a692961ac8dae3b5084f5cd0f69133aae",
+            "normal_flight_id": "sample_002068",
+            "fault_flight_id": "sample_002080",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "559fd88cfa511fad0904d94536a958861f3d34035cfd63b43c909a2748f2d33c",
+            "normal_flight_id": "sample_010691",
+            "fault_flight_id": "sample_010701",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "579316f1cc7115f1893849c7855d88f58108b4107cf195308cf48e1df1a3c28a",
+            "normal_flight_id": "sample_009731",
+            "fault_flight_id": "sample_009740",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "587f485ea538389085192fff9ab725751277d359141a3a1e87acf5c7c674da80",
+            "normal_flight_id": "sample_011254",
+            "fault_flight_id": "sample_011264",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "58b53e0ba4c96784d87172afab80d68664993f649569f0251e7efad8064a7cc6",
+            "normal_flight_id": "sample_002157",
+            "fault_flight_id": "sample_002161",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "58c5b4af25b8b3b76a07782632d557d16a7329b83960415832c59b51c84f0e2b",
+            "normal_flight_id": "sample_010423",
+            "fault_flight_id": "sample_010427",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "5a7f597a73116c9beda3222a35f4ab87815105706a5c7cd9d6c99a2d1c207b25",
+            "normal_flight_id": "sample_009863",
+            "fault_flight_id": "sample_009870",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "5ae1a4faac322f74a96233e7b1876c1c9eccee6b163e516e646eefd57e95e48d",
+            "normal_flight_id": "sample_010489",
+            "fault_flight_id": "sample_010493",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "5b42120ff5aa89c102f5e96968130eb5099c385b593e08ca28c0c5995d60e071",
+            "normal_flight_id": "sample_009931",
+            "fault_flight_id": "sample_009946",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "5b5788d82053f7200c992d3aee5eaf7e6df67304583bc55c00c1397befc37761",
+            "normal_flight_id": "sample_009569",
+            "fault_flight_id": "sample_009575",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "5b87bd239c84cae50f932268c5fc447a4a5def90a69e5cbeeb8643668f12471f",
+            "normal_flight_id": "sample_010692",
+            "fault_flight_id": "sample_010702",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "5bc9ce36e087da0cda9a2d953a5af4ebb04992677385291d0268f382ce775e6f",
+            "normal_flight_id": "sample_002131",
+            "fault_flight_id": "sample_002135",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "5bd12d4ad51bbc4aa8f5b660b9a00eb60eb99bac1ae4cde6fcccf955e96777b5",
+            "normal_flight_id": "sample_002141",
+            "fault_flight_id": "sample_002146",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "5bd55bd09fc69b098795acf857f3be75a2862f01fb42650fc84ec6b604045004",
+            "normal_flight_id": "sample_009892",
+            "fault_flight_id": "sample_009903",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "5dc0e471c38889d70217e0bbe9059d840250e955a320ad51270ac91256768880",
+            "normal_flight_id": "sample_010538",
+            "fault_flight_id": "sample_010543",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "5e061fdf7542224e11eafab7f75874403fcdf5ee9de8ee425896b1a78756dba6",
+            "normal_flight_id": "sample_005396",
+            "fault_flight_id": "sample_005403",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "605e94b7d21f9e80158ca6621b05003cbaaef71d090ea4a3db30914cfd3e4503",
+            "normal_flight_id": "sample_011192",
+            "fault_flight_id": "sample_011208",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "606ec8d04dfe23566703c40c71c5efb0c3e35b14a2d64dedbd8beecd23e509d4",
+            "normal_flight_id": "sample_009788",
+            "fault_flight_id": "sample_009797",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "616cba486d4e97630e52a394f5f375a87e4bd09de2090c73ae6927f5b118934f",
+            "normal_flight_id": "sample_011172",
+            "fault_flight_id": "sample_011182",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "61d8fc4db55b4d7d8fead30eaa49cf84a7e37fd8fc1ca0b52abcb727ec7c5418",
+            "normal_flight_id": "sample_002086",
+            "fault_flight_id": "sample_002090",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "6365f8518c8f41d5ea810599988889c42bd8d508567d52c906659b2ed4c4563c",
+            "normal_flight_id": "sample_011653",
+            "fault_flight_id": "sample_011659",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "644640fa95ef9afbdd31e0c3998d215a9c2566da068e49c427e1e75b67118b9f",
+            "normal_flight_id": "sample_005266",
+            "fault_flight_id": "sample_005273",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "65faee0d2370367c670f0bde62b9779a4e9b9e5a0edafb1a19a879607783d281",
+            "normal_flight_id": "sample_005342",
+            "fault_flight_id": "sample_005348",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "668dd8dc626e03b6ac74ec6253f096a8c5d4350a9409d92a361097622ad96ed9",
+            "normal_flight_id": "sample_009771",
+            "fault_flight_id": "sample_009779",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "678764c88db61bd0e5a494e4a0890ca7b6b8fe4b15ef0ded0c9b6d700a41a3e5",
+            "normal_flight_id": "sample_011090",
+            "fault_flight_id": "sample_011100",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "67c69940c383a1e2e581bbf62beea50ec11476d704eefbe6d19ff07eb234d7b2",
+            "normal_flight_id": "sample_011256",
+            "fault_flight_id": "sample_011266",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "67f05e1702bdcc70f7c6264b8d1da603db197c7b3f127bbc88142e90401d7971",
+            "normal_flight_id": "sample_009726",
+            "fault_flight_id": "sample_009734",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "68b0b748d12ef7754f5f76632eeaf779424dd7df6cb109c7b562aa3e491aca33",
+            "normal_flight_id": "sample_006423",
+            "fault_flight_id": "sample_006429",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "6a48e9975df78b377a6abd721daf79fa59474cd44d2d13b3d5a458ebe707cf90",
+            "normal_flight_id": "sample_009842",
+            "fault_flight_id": "sample_009855",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "6b529fbd8472eb5fd30f31385422e8a9425f1ff272586f16e0b3c220b6d76812",
+            "normal_flight_id": "sample_011367",
+            "fault_flight_id": "sample_011375",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "6c4830c3d9de3685a9ed7426ad042ba359c28603c5ec4485ac85d3ec623f7acb",
+            "normal_flight_id": "sample_010661",
+            "fault_flight_id": "sample_010669",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "6dcfa0d197b9fde1a4484f1edd816787db91cf96227fa5f12e82db7389d3ded1",
+            "normal_flight_id": "sample_011216",
+            "fault_flight_id": "sample_011225",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "6de804996a6ddf257c9ff828d96ab869309e9edc91bd4ab2f976ec6892c00c58",
+            "normal_flight_id": "sample_005082",
+            "fault_flight_id": "sample_005103",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "6e7bae3c436511d37b66c2c8b9390fe9c69aec262c4080d05a18ea878ab1197b",
+            "normal_flight_id": "sample_009755",
+            "fault_flight_id": "sample_009767",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "6f4e56471ffff7c488fb59e401a46bc456559f890ce003e5b2a9c71ba074eb61",
+            "normal_flight_id": "sample_011168",
+            "fault_flight_id": "sample_011181",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "71323d0f4238d1148507a64030c2aa738b77e4da67c87821074fbaf23025c9ef",
+            "normal_flight_id": "sample_011650",
+            "fault_flight_id": "sample_011656",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7242de0333d80ce9643cb96c02cc6ce1482a34cbea78cc3c1891575b06444ca2",
+            "normal_flight_id": "sample_005188",
+            "fault_flight_id": "sample_005208",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "74426c6a07186cb41347561c25bda8afb0d133a97a7203be3e11713845cb91ce",
+            "normal_flight_id": "sample_011152",
+            "fault_flight_id": "sample_011161",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "751cd7661fc87bdbf30667b50432a692320bd98314fb292485e45340a7d19a1a",
+            "normal_flight_id": "sample_010590",
+            "fault_flight_id": "sample_010597",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "75ce4d5b67eace45c40cf850229802ca325316f7543d292781a0d4b4db900fe8",
+            "normal_flight_id": "sample_009742",
+            "fault_flight_id": "sample_009752",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "76536e2f0549be2ef24edc203559c3fa9e126457bba77f5142d2d679cc266ba6",
+            "normal_flight_id": "sample_011674",
+            "fault_flight_id": "sample_011677",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "766f6ad481bc242faa8b69f2461456acb6557b03144588f50d45f3dcf4be6e83",
+            "normal_flight_id": "sample_011295",
+            "fault_flight_id": "sample_011304",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7855999b3e3b1012e60f11c557cf53e5c0a934b44c55567caa381dcf22903aac",
+            "normal_flight_id": "sample_005549",
+            "fault_flight_id": "sample_005552",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7913a47dc16ffb499086f0320c3e7edcf39c33b7659578bba67a8b10b2171cd7",
+            "normal_flight_id": "sample_006391",
+            "fault_flight_id": "sample_006397",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7a124bd759b02e9f0a07ff9d09562b406fe0f6677628aca6dc0e438dfbb4cbb4",
+            "normal_flight_id": "sample_005193",
+            "fault_flight_id": "sample_005210",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7e6e2da3dcc5ed0afa820f47afc30b88a4e269067caa70363f64c724a3b491c4",
+            "normal_flight_id": "sample_010712",
+            "fault_flight_id": "sample_010718",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7e839a875dbd2ad30a28140655fa043e05f3d6e792e60c0ee4705614e1562348",
+            "normal_flight_id": "sample_005289",
+            "fault_flight_id": "sample_005295",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7e8452782eb2f41df73110b09e8a4ae22138d4dabcf8cdf09cd66ac19e944385",
+            "normal_flight_id": "sample_002096",
+            "fault_flight_id": "sample_002097",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7ef0995a6b3a291f3090ed8e861b965f219b5d707ffbb5a4218537a4bc899fda",
+            "normal_flight_id": "sample_009596",
+            "fault_flight_id": "sample_009605",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7f2670bd1e0eaba706b9b0edb07761387fda649e689dc4f052167a9f2dded2c7",
+            "normal_flight_id": "sample_002142",
+            "fault_flight_id": "sample_002149",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7f454fcf7656f925823a293a842f1fa8a004289c7e18e3a689289db9be2156a9",
+            "normal_flight_id": "sample_010409",
+            "fault_flight_id": "sample_010415",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7f57fb8756cbef9b2ff8da3b63fad7fa63e839b8b085b648bb730015c1ac0ba5",
+            "normal_flight_id": "sample_010458",
+            "fault_flight_id": "sample_010468",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "7fc5edd1564c9459455f727092ef649c497ae9e3a1d5b6b394365084ccd7245f",
+            "normal_flight_id": "sample_010602",
+            "fault_flight_id": "sample_010613",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "80415b609c5bc36d8c697297fb8f73d7d50d672cc2fda39d3c6b2fd9a1d09746",
+            "normal_flight_id": "sample_011671",
+            "fault_flight_id": "sample_011676",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "8132296fadd1b3434e556dd4f6517986691aeb80eff1b8dad9be673ed42cdba4",
+            "normal_flight_id": "sample_010600",
+            "fault_flight_id": "sample_010612",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "821bf85728572ded5c4d5100222bbc2187f3270bb644a77c9604defc83ee3f06",
+            "normal_flight_id": "sample_010530",
+            "fault_flight_id": "sample_010531",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "823d978635d93852b36f50f24d0d5d95bd35bdefbc7c2798a2f2794f23a6c0da",
+            "normal_flight_id": "sample_011234",
+            "fault_flight_id": "sample_011245",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "82859ea68e30cc74671f65a1434eddc5564fcffcad9636564a6d6783b5d85ca2",
+            "normal_flight_id": "sample_002172",
+            "fault_flight_id": "sample_002177",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "844ec2caeaa0f51a524751385bacea9c31bf0050b63e0df959cc9102980afbd0",
+            "normal_flight_id": "sample_011343",
+            "fault_flight_id": "sample_011357",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "8489aab2ebcb0fcebd0648e671e3d64a8204d240ce34978dc40e774ca3677e5e",
+            "normal_flight_id": "sample_011406",
+            "fault_flight_id": "sample_011410",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "860a149740389053a1c225de3bd5c6b45ee940114e028650bbc2ce5108fdb728",
+            "normal_flight_id": "sample_009894",
+            "fault_flight_id": "sample_009905",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "86c69e92c3139282e73fc348b965157449b3abe7891932483b160748327ce70b",
+            "normal_flight_id": "sample_004441",
+            "fault_flight_id": "sample_004452",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "87a21ef241f6d5f53dbbd37e6620c962d63593469666077d30de76fe4d17ac34",
+            "normal_flight_id": "sample_002112",
+            "fault_flight_id": "sample_002117",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "87d2a2225493cf4c74aa30942d96aa8ef065dae6a20b08a78ae9b9bca126a734",
+            "normal_flight_id": "sample_011482",
+            "fault_flight_id": "sample_011497",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "87dbdbe3f3595b61e72039080566e43f4d822b707ed45433170a1991bf84a60c",
+            "normal_flight_id": "sample_011573",
+            "fault_flight_id": "sample_011582",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "889820742c105a3158752a784aa3347aaf4f115680ebb04b706edf74e7d41d51",
+            "normal_flight_id": "sample_006551",
+            "fault_flight_id": "sample_006570",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "88b28af37577a710defc69236acce097fd7c9e9926e4e77f7c5db9665065e54c",
+            "normal_flight_id": "sample_011426",
+            "fault_flight_id": "sample_011434",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "89b9a02f971843cf1f071075ad645d3db1915db8231ac78869103fe6953bca31",
+            "normal_flight_id": "sample_005456",
+            "fault_flight_id": "sample_005470",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "89daac18b7346b3305684756b1df89bc5b87874ab919116cc9b18ecff410696e",
+            "normal_flight_id": "sample_002151",
+            "fault_flight_id": "sample_002154",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "8d107c6685e742c8a422de0e706fa74b9816a90d3a3a18b71d9c6e3647c6662f",
+            "normal_flight_id": "sample_009597",
+            "fault_flight_id": "sample_009606",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "8d21a5312dc37054f8070fed00f55da1ace7ada3f1a424d47edc2e5638ce20bb",
+            "normal_flight_id": "sample_011233",
+            "fault_flight_id": "sample_011244",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "8e0713105b5a3455e0199c4c7a52aa1ab9c89233e857f62bbcb1fac1ce9cb507",
+            "normal_flight_id": "sample_002133",
+            "fault_flight_id": "sample_002137",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "8e361b964a5671c7cce979767fcb747a8dd011db22117eb7e28734fab0cfab11",
+            "normal_flight_id": "sample_002100",
+            "fault_flight_id": "sample_002104",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "8ebee6168c1e6e06c255b54f8184a26fbb6077a84f91d9acb5780a9a34f11026",
+            "normal_flight_id": "sample_002061",
+            "fault_flight_id": "sample_002067",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "900a0ef9db2f043585e208cd83fb8faddcbd6d6bcf7237df169e74f29a188786",
+            "normal_flight_id": "sample_011106",
+            "fault_flight_id": "sample_011119",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "91d64d6cb61c41f396ea3f17b0901e2eb29b2dc0981b17aaa201ab18ff58ddc3",
+            "normal_flight_id": "sample_009585",
+            "fault_flight_id": "sample_009590",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "91f65c8987318d683cce1a5751adbebba135af26c7b67e3d3f9d96ad1ae84a56",
+            "normal_flight_id": "sample_009612",
+            "fault_flight_id": "sample_009619",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9253521505c55d115e93fab0058188daca70a129c13fc8de221336e8e15ed250",
+            "normal_flight_id": "sample_002101",
+            "fault_flight_id": "sample_002105",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "927d8eb5ac20dc7e499f3df64a02912ded60685d2b631d99ed20526396651598",
+            "normal_flight_id": "sample_009951",
+            "fault_flight_id": "sample_009959",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "934513977087e79e791794093d46ef0324755978e6fb3eb46cee4d3a86243535",
+            "normal_flight_id": "sample_011392",
+            "fault_flight_id": "sample_011399",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "93c9bc84bd066b24456104edf418c37a3bc749f964f5b301c812669b0bcb280f",
+            "normal_flight_id": "sample_006390",
+            "fault_flight_id": "sample_006396",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "94093e4a74769208a0dc4465538cb2a9360b8c74063c9aa1def8b016a785905d",
+            "normal_flight_id": "sample_011467",
+            "fault_flight_id": "sample_011475",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "94cb21286d8b5c11ce3ecaffb928b6c0e311f0463ca13d53409fa058ff4c951b",
+            "normal_flight_id": "sample_011567",
+            "fault_flight_id": "sample_011571",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "94d51783866410923e9cbdc89030840ae4780e569782d821a3fb131051a581f2",
+            "normal_flight_id": "sample_009933",
+            "fault_flight_id": "sample_009947",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "95051791052664966046ba15ca340e426459f37d483b8492f6c355f111073a0c",
+            "normal_flight_id": "sample_002132",
+            "fault_flight_id": "sample_002136",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "96f3b7deb48f74c2ac72f654c75ab9bd9b0aa56ddac4e9c52a360cd0e100de49",
+            "normal_flight_id": "sample_010664",
+            "fault_flight_id": "sample_010670",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "979c307889de1b97337343cf1452d6fb13465d330a62af8d92944db47bf2dfe8",
+            "normal_flight_id": "sample_009966",
+            "fault_flight_id": "sample_009976",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9866fcb5cb6c2e8f2eedd0201d9249d78fe4e0b7a7cc6b73e73cff2c744221ae",
+            "normal_flight_id": "sample_011480",
+            "fault_flight_id": "sample_011494",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9a2839b354da9e5b4998ad4667beb23a0c17e050db32d404e18199b03c2ee61b",
+            "normal_flight_id": "sample_011346",
+            "fault_flight_id": "sample_011359",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9a8aa0c98f4bf55b98a53a291f276e6b04e95a64cff605b5d8c4201c7565a1ac",
+            "normal_flight_id": "sample_010408",
+            "fault_flight_id": "sample_010414",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9ad456b5a04ac1cdbf91051b32ac1c54046988c27c83c55d20a98ac19a9d4a62",
+            "normal_flight_id": "sample_011424",
+            "fault_flight_id": "sample_011432",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9c637592176bd7f04785e4c93d36bf69f5abc2930db722d6d9c3520aff865c2d",
+            "normal_flight_id": "sample_002018",
+            "fault_flight_id": "sample_002024",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9cdd1c6c7220effd8e55cef9bc8d50a3126c3972275c53d95e60166b0cfca790",
+            "normal_flight_id": "sample_011530",
+            "fault_flight_id": "sample_011536",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9d341cbe715e685b42bf65992f6b3dfbf435b697a1dacbfd2d626588bee5cbec",
+            "normal_flight_id": "sample_011345",
+            "fault_flight_id": "sample_011358",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9d765c7344d203b669664bca0234cccfbf27250bd25fef5daa15dae12e5ac317",
+            "normal_flight_id": "sample_011441",
+            "fault_flight_id": "sample_011453",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9dc8479347891e594be0da825b70ea60f23fa203cab8388947aa1a5d4b430cf5",
+            "normal_flight_id": "sample_005121",
+            "fault_flight_id": "sample_005133",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9dcb0cb2016bbcccb33148c7fc5ffdd4f58bc295a5a8cdc7b0f7a77ae82e6c19",
+            "normal_flight_id": "sample_009961",
+            "fault_flight_id": "sample_009972",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9e1e211edda191fa9d5cb62b84f7e3ccecd7c23d7363ee348aeefcfb5922d975",
+            "normal_flight_id": "sample_011604",
+            "fault_flight_id": "sample_011615",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9e4351b7b0f80e1886a810f98d77a5cd3b575b1ce18d53de530bd88d2065bb6a",
+            "normal_flight_id": "sample_006702",
+            "fault_flight_id": "sample_006707",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9f64c399b3fcecc83c54e632c0eb9fc78ae5524ddfbb72b6950c4d0cc5d3d108",
+            "normal_flight_id": "sample_011510",
+            "fault_flight_id": "sample_011523",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9f82fba5aabc83fff50693d55b299d2c2a3fb20332e219ce8c08123be61b7deb",
+            "normal_flight_id": "sample_009629",
+            "fault_flight_id": "sample_009634",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "9fd56b5beb46e899a2670f2f388fab7e14524c70d92934a2f95bf8d9b3bd7b3e",
+            "normal_flight_id": "sample_005265",
+            "fault_flight_id": "sample_005274",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a018b79b277796c7dc8d99636f067fe84fd4befdbf07d6437a5b54bc84163a2b",
+            "normal_flight_id": "sample_002123",
+            "fault_flight_id": "sample_002127",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a1b36be605417231bc9705a7c2bc3275b6d3b19236e06e0e94eb0a4ed0515a47",
+            "normal_flight_id": "sample_002076",
+            "fault_flight_id": "sample_002083",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a24fbd2f92279f2c023d49a286c0fea0c494d138425596c75c5c198589c7f63d",
+            "normal_flight_id": "sample_011509",
+            "fault_flight_id": "sample_011522",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a27733b69ca42416b0d1f6db2e1aab4a05027514f552b8a5a73afa54340ac893",
+            "normal_flight_id": "sample_011444",
+            "fault_flight_id": "sample_011454",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a34d13e7ea22b1f262596a1605232ec7b345cd4f3341797a0cc6f5ef0c07a164",
+            "normal_flight_id": "sample_011574",
+            "fault_flight_id": "sample_011583",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a3b8d07dee7a5de1359616805d78ad93b64b4259b4fe3daab353820244f65cc4",
+            "normal_flight_id": "sample_006587",
+            "fault_flight_id": "sample_006591",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a4bfd10734452ba5068d1646af2ca32725638f946a6cee5e896f4b3a33c0f93d",
+            "normal_flight_id": "sample_002093",
+            "fault_flight_id": "sample_002094",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a691e00784c11f9baa6405f7391cfa17932d8d45c91a433b83c28bc526a04118",
+            "normal_flight_id": "sample_009875",
+            "fault_flight_id": "sample_009890",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a6d51eda070128763f42dad7c012695bbb6b78bab1242415b8c892dd0667b724",
+            "normal_flight_id": "sample_011389",
+            "fault_flight_id": "sample_011397",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a6e902d33d592b7ac8be2fbc0af71b9755472c342f611d23023a8750540cbcd6",
+            "normal_flight_id": "sample_011681",
+            "fault_flight_id": "sample_011684",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a6eee7ce1e5b6b3f2f940b378bc84115008a37198f0c728b7942c927bd94ba4e",
+            "normal_flight_id": "sample_002028",
+            "fault_flight_id": "sample_002034",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a76da06ad9ccfec964f429d554fcb65c59fa8638fdab88e31493d5f83e34aa24",
+            "normal_flight_id": "sample_002182",
+            "fault_flight_id": "sample_002184",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a80d7665176e46004925f12ecf16208c63ba76008aebca839515e8ba5c5fd211",
+            "normal_flight_id": "sample_005120",
+            "fault_flight_id": "sample_005132",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a8a1a34a0d26c63884cf0b5f1e28b78dac4d7849519085d4d2c1165dd76bd894",
+            "normal_flight_id": "sample_011462",
+            "fault_flight_id": "sample_011472",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "a9198161ab0c2c42e0cfa99451076fded288df254e1078208d85bb1282957397",
+            "normal_flight_id": "sample_009895",
+            "fault_flight_id": "sample_009907",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "aa13eae6459c3e1cf76fd99866ebb8687013ce4d321b9d85804fa4c03631f7ea",
+            "normal_flight_id": "sample_011568",
+            "fault_flight_id": "sample_011572",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "ab0ec2626b6b2f2c2f7771218d13c6499b7dff6b30ef98ba316fbda6768f440d",
+            "normal_flight_id": "sample_011391",
+            "fault_flight_id": "sample_011398",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "adae1ed3c00f62dc6f1f7d1c17f49415e93d006e1ba5e71a6dae0cad7a5b360c",
+            "normal_flight_id": "sample_009756",
+            "fault_flight_id": "sample_009768",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "ae7ab9b6a003dd9f9fd7483f770414bffb874414a172f98781ff3167f124c9d3",
+            "normal_flight_id": "sample_010724",
+            "fault_flight_id": "sample_010729",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "afeb5886d852d6cf5ee55453b404f5885e0e6b176298bc6d60f6f50f74cbccbb",
+            "normal_flight_id": "sample_002073",
+            "fault_flight_id": "sample_002082",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "b188232660ae8a7d3bc483a54b04ae23a0012524964ee9d3c568a0e30b33fcad",
+            "normal_flight_id": "sample_011188",
+            "fault_flight_id": "sample_011204",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "b2c75f19133d41014c7261fc810f2c09c7d91279a8c609dfa7d7c7fd221ff5dc",
+            "normal_flight_id": "sample_006447",
+            "fault_flight_id": "sample_006459",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "b2e06dc85f87793d49ddc6e62e99abf7d7e1d048c3bc025b9213dcad86483900",
+            "normal_flight_id": "sample_010579",
+            "fault_flight_id": "sample_010581",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "b4738162a143026f2781cecc68e048315221dd7fc1f4b31cdb824a2e2f8a1877",
+            "normal_flight_id": "sample_011680",
+            "fault_flight_id": "sample_011682",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "b553486961fc7e7eb3a421d5b6f624907e0d16ae04b34601478e2ec8a6948e19",
+            "normal_flight_id": "sample_005084",
+            "fault_flight_id": "sample_005104",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "b5fe77fda5e6afc595240d38169b23590686424902dae4a4f9505504c5fec47b",
+            "normal_flight_id": "sample_005341",
+            "fault_flight_id": "sample_005349",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "b6668746cee33d0c9d6597b968a7bd92d99ec4a2a7ca78e244d39614063b4300",
+            "normal_flight_id": "sample_004443",
+            "fault_flight_id": "sample_004454",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "b8b4a79ef82550deaf8ca535f9cf5267b10e783e4bad910e3a4dbd822eebf8e2",
+            "normal_flight_id": "sample_011314",
+            "fault_flight_id": "sample_011322",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "b8f28556d0b90d1be56970b0e0b27a73d057a278beb9c5b3e1d80acad27b2a16",
+            "normal_flight_id": "sample_011543",
+            "fault_flight_id": "sample_011552",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "b9c993ce93594074034d931fa23818b0c31d28586fddd79d0cb8153afd3d8ea6",
+            "normal_flight_id": "sample_009616",
+            "fault_flight_id": "sample_009622",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "ba93b424eec937512c2f4a37227f94b8f94f2d718fc0d842893adde64e51011b",
+            "normal_flight_id": "sample_011638",
+            "fault_flight_id": "sample_011644",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "bb45ae6fb8ed04df58536dfd628d3fd2a247b089040280a91c3128312643a5c7",
+            "normal_flight_id": "sample_011316",
+            "fault_flight_id": "sample_011323",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "bb568da9ffd3cb083c7f4fb5b793438b859cda4e4894514caf7370912e290833",
+            "normal_flight_id": "sample_011292",
+            "fault_flight_id": "sample_011302",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "bccba727fdf0808de59208240f86c3e6182a38375f7020d23f996207b0e95dbc",
+            "normal_flight_id": "sample_011505",
+            "fault_flight_id": "sample_011518",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "bcfe06310a029e1109f883ce433003dc37b5bc2d7f4973b3fb1d6850f2316531",
+            "normal_flight_id": "sample_006602",
+            "fault_flight_id": "sample_006612",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "bd8c5decc6c2990fc1629774c8595910929d68c3d308c08edfefc2d9f24b6db6",
+            "normal_flight_id": "sample_009901",
+            "fault_flight_id": "sample_009908",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "be727f92265ba1314450e3a0f18c2f4a25fa14685c6e997b7f4d0cebf74f11f9",
+            "normal_flight_id": "sample_011293",
+            "fault_flight_id": "sample_011303",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "bf9f30f4e1735ca71479f14d4bc3b65d865e9280bff98df2af151412b5b896b6",
+            "normal_flight_id": "sample_002040",
+            "fault_flight_id": "sample_002046",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c12ada674ade429009df7a42b29a1727e65bcf2594a79531f3d75d69fcc722e9",
+            "normal_flight_id": "sample_011508",
+            "fault_flight_id": "sample_011521",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c1639b4dea1c5249f2150f54d14764ecf13f9047b6f3fdfc712c06b9e990e025",
+            "normal_flight_id": "sample_010394",
+            "fault_flight_id": "sample_010402",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c23df64ce0c650353c38c1440186bfa930e1ac6fb0a78777c6da5da54dbe695a",
+            "normal_flight_id": "sample_010705",
+            "fault_flight_id": "sample_010716",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c2a3325ad935e24f388afa0cbba25fae63ef3eda669b3712a3ac9b642442b023",
+            "normal_flight_id": "sample_011342",
+            "fault_flight_id": "sample_011356",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c3867628f0aaaa455f2884e76dc5a48777b3f25deea7c5ff6e1d3e40eebb9229",
+            "normal_flight_id": "sample_002010",
+            "fault_flight_id": "sample_002013",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c430e0ff92bd018548d3e1149f24fa8022d475dd6aeb52bd846883e9ab70dd27",
+            "normal_flight_id": "sample_010761",
+            "fault_flight_id": "sample_010767",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c5236a2412b9314477e1693a1a745ecef159eb759250f0abab95a00de983bd89",
+            "normal_flight_id": "sample_011352",
+            "fault_flight_id": "sample_011364",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c5c44c1e1a3375363942a9e0da5c8848abefbefdc10c1415fa136e23748c3f27",
+            "normal_flight_id": "sample_010539",
+            "fault_flight_id": "sample_010544",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c641e5a282330885c2e581a3299bd42649e20d2c637238c50d9eb7f94b36f01d",
+            "normal_flight_id": "sample_011534",
+            "fault_flight_id": "sample_011540",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c6915b70960eb08c7be7baec1f6256e1d9e9a800b483a0a208f52b7e7542564a",
+            "normal_flight_id": "sample_009950",
+            "fault_flight_id": "sample_009958",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c6d70ebfc56c06df66cc0bc2fa3ec176021b1240af119cd24535297a618ffa2e",
+            "normal_flight_id": "sample_006554",
+            "fault_flight_id": "sample_006574",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c87485325c417832df853f8198aa966dd625b947014f6aaac385742b1243a4c1",
+            "normal_flight_id": "sample_009781",
+            "fault_flight_id": "sample_009792",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "c9c9bc40d3b0440bd74007c9a6903071f4ad88cc72e3edacb55bf1b7f19cba07",
+            "normal_flight_id": "sample_002059",
+            "fault_flight_id": "sample_002066",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "ca7443a4fbf9df735fd5300617c17b3c7902bf97f62e6762f22e27c66eb10e30",
+            "normal_flight_id": "sample_010627",
+            "fault_flight_id": "sample_010633",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "caa7d60d80491d7e7f179331b68971172addb1f67b87ddfcbc5dbaeace9dba49",
+            "normal_flight_id": "sample_011504",
+            "fault_flight_id": "sample_011517",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "cae86892bc242dfb54214fcb2348b3b2703eea6947546898bca1671630fe286a",
+            "normal_flight_id": "sample_006625",
+            "fault_flight_id": "sample_006646",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "cb8b1b9013fad0972966167661f9fdee25afbba87e0109956969c657e43acfbe",
+            "normal_flight_id": "sample_011461",
+            "fault_flight_id": "sample_011471",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "cc51da9764476e1af737544f6bd70b1a705799849826b365e86ae126ce35908d",
+            "normal_flight_id": "sample_011388",
+            "fault_flight_id": "sample_011396",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "cce820c22b895773ba08643d76b604fce08e0f2c7a20b0723eb053ee11ff3a8c",
+            "normal_flight_id": "sample_011423",
+            "fault_flight_id": "sample_011431",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "ccf1d692f96f0346ca7d2f437cb5b39dfec5414e342793da5afdfa22a08a02ca",
+            "normal_flight_id": "sample_010569",
+            "fault_flight_id": "sample_010570",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "ce35e6a6bebd2564721e273bdbbab029b47d174a57cb95f5949e37aedd64d579",
+            "normal_flight_id": "sample_005442",
+            "fault_flight_id": "sample_005461",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "cec338a4d91aa17eb25079200f76cb34e20ee45563380b6bf04393193643e2f0",
+            "normal_flight_id": "sample_002058",
+            "fault_flight_id": "sample_002065",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "cf297a4f105ac0d37226e1b56af3b5009ebc22e6b383ee4d93fd81c5ba4324c8",
+            "normal_flight_id": "sample_009832",
+            "fault_flight_id": "sample_009854",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "cffe0511b15cc2a48ba39671d550af76a8108fe4a77ed44ae0cd33f3a0d4f846",
+            "normal_flight_id": "sample_006419",
+            "fault_flight_id": "sample_006428",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "d15495c45becab7bfb1f9550642b4de62b9b1da1198708e14dd9f205df038562",
+            "normal_flight_id": "sample_010542",
+            "fault_flight_id": "sample_010546",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "d38fe7a747ff4a64cf6306b78573fec397d73e55e579977849429419b2d2997a",
+            "normal_flight_id": "sample_005482",
+            "fault_flight_id": "sample_005486",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "d3e3af755a8d85b1332804f769ec35cedb86cc6d8c5cc74ad19302fb10bae169",
+            "normal_flight_id": "sample_011131",
+            "fault_flight_id": "sample_011144",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "d4206a843c1975871a2a5a2faf41bd0aec48e8d3a1d0a3531052884b3b23cfa3",
+            "normal_flight_id": "sample_005203",
+            "fault_flight_id": "sample_005214",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "d44acb1bd0d3ce1d63036e1332613065f724a8aacccbcf65adb64326e7e82786",
+            "normal_flight_id": "sample_010578",
+            "fault_flight_id": "sample_010580",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "d5c9345581b18677a516debcaeb1936216892dcd78353c1ef2ac6d733c0c0689",
+            "normal_flight_id": "sample_006418",
+            "fault_flight_id": "sample_006426",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "d636995c4509b6f3f33cc2c53bab9a29ad4fa6bbd8557bc7cf645fc425ad75fb",
+            "normal_flight_id": "sample_002001",
+            "fault_flight_id": "sample_002006",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "d71df67661fe6cf02bf7a7bec89a563cf6722ec3807a2a84e8f8bdb674a92b8a",
+            "normal_flight_id": "sample_005156",
+            "fault_flight_id": "sample_005179",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "d725e2e48549ad893934df73e8eb7aa6199f3b8496966bdc8ce83aef8dfce7e6",
+            "normal_flight_id": "sample_010711",
+            "fault_flight_id": "sample_010717",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "d8f6bbe8bb8b45abd8b12c3ac7c3f9ed5bdc0281b94d5cb3b9c4fa76d98fddb6",
+            "normal_flight_id": "sample_011353",
+            "fault_flight_id": "sample_011365",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "d9a01fd6d3d7bf3f3a423ec21fe0b7d2ca5177e54c9c882bf3c3b8ece6f07a10",
+            "normal_flight_id": "sample_010541",
+            "fault_flight_id": "sample_010545",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "da4c4b10fd63e337d555739d5ad3d1b0bb9be17b3e12c57e1f61fc9460f77250",
+            "normal_flight_id": "sample_011425",
+            "fault_flight_id": "sample_011433",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "db446c3edef819e27c4f40e3ca2be000f98045c80f5b588d41ba2efc0f306c01",
+            "normal_flight_id": "sample_009586",
+            "fault_flight_id": "sample_009591",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "db819c1ca114f153d94493497c7034b002d112e01c6aa52dea2d560bdc287da3",
+            "normal_flight_id": "sample_010479",
+            "fault_flight_id": "sample_010480",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "dd12c243fca326d5e34cf9a5d7efd172f3e9a4f10dbbd73c7198712fff154373",
+            "normal_flight_id": "sample_010518",
+            "fault_flight_id": "sample_010519",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "de1389cc7fa7ef755ce079aa872efbaf190300ae75c31c3030f65e4627b4ca69",
+            "normal_flight_id": "sample_011330",
+            "fault_flight_id": "sample_011335",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "de9b2318b7069ec32ccd854b886278edab00434a5b7b4b6ef5f5cf34715f2759",
+            "normal_flight_id": "sample_009807",
+            "fault_flight_id": "sample_009812",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "dec30be77df4c440e3536ae396fa6991b96cd179b1efe7d5b8fecfbd11799a45",
+            "normal_flight_id": "sample_005155",
+            "fault_flight_id": "sample_005178",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e12343c50481a9040b610e058686a65eed93ea274a95c47df62b4cd426edc4c9",
+            "normal_flight_id": "sample_011548",
+            "fault_flight_id": "sample_011559",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e133563d1d2ecc997aad39d5695a48a3dc294895d73750ae200001faf430ab44",
+            "normal_flight_id": "sample_011485",
+            "fault_flight_id": "sample_011501",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e1f6a06412bf7b328fb60d2b2afc9c941cfbdd23ea8749d2cec296eeabb15447",
+            "normal_flight_id": "sample_009565",
+            "fault_flight_id": "sample_009574",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e2eef0af7e230a48ce3292b1101cafee2194bd929f17d5604cde2f63c56fa925",
+            "normal_flight_id": "sample_006553",
+            "fault_flight_id": "sample_006571",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e3e97d5481184546a4e6ff1530d50654110f1e8d7c0aeef371ddae57a7548696",
+            "normal_flight_id": "sample_010658",
+            "fault_flight_id": "sample_010667",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e40989f293af0d8679f9582e7aaf8eab17d516b3faf8220f53dffdfa0b1f2897",
+            "normal_flight_id": "sample_011253",
+            "fault_flight_id": "sample_011263",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e509e3223de268e93a11c6b1c82b23b2065cb65baf876f95851df6ec5c9d0477",
+            "normal_flight_id": "sample_005420",
+            "fault_flight_id": "sample_005435",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e58c7af052686222d583f80dc4536f2f04a4d71c145117e7b43b7ebf6b8c65d4",
+            "normal_flight_id": "sample_011484",
+            "fault_flight_id": "sample_011500",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e618cc95e136b448c1901f5b13e6704a7df56b589c9254d419c9acbda6a9ce0d",
+            "normal_flight_id": "sample_006488",
+            "fault_flight_id": "sample_006501",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e6190e84eae857d8ff0d4f42331ce01275f70d1f460fb10bd74737f76d5a042f",
+            "normal_flight_id": "sample_002014",
+            "fault_flight_id": "sample_002021",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e79b6ea55e49a01e7641f6364c59395d81d245186bb647965ae398f229ea078e",
+            "normal_flight_id": "sample_011626",
+            "fault_flight_id": "sample_011632",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "e88397805db7d802791cd926420caa4cc5aa3575c8a2fb7a290729095f925f14",
+            "normal_flight_id": "sample_006467",
+            "fault_flight_id": "sample_006483",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "ea263f1e56ca46ae15148f10af4090e1996f8db6625a33c377740b136a3cd083",
+            "normal_flight_id": "sample_011153",
+            "fault_flight_id": "sample_011162",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "ea8bbba89ab02bc4de838a0cde95b3635e446a099e640b0ba10f36fee455b800",
+            "normal_flight_id": "sample_002134",
+            "fault_flight_id": "sample_002138",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "ebd887923de2a59720a3bda834cfcac9b9702aaac1d5a304cc554c0dce1b557b",
+            "normal_flight_id": "sample_010410",
+            "fault_flight_id": "sample_010416",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "ebf506b2365240a61c4912e4d9f46e8a62d344c047102f910a6d47102cedcf21",
+            "normal_flight_id": "sample_010636",
+            "fault_flight_id": "sample_010646",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f058b1ec34951f1092890661d6afdf1ada0a9559636107c64f1e2a09d522a325",
+            "normal_flight_id": "sample_005418",
+            "fault_flight_id": "sample_005433",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f0ae9291aef8cbabe3994beebd868e7cefce202a58e0b126383bb73b3295e7ac",
+            "normal_flight_id": "sample_011575",
+            "fault_flight_id": "sample_011584",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f11eef18cf334792e7fbf3088b1bbf2040ccc2b5e064c59e76a3e8bcf2a61de1",
+            "normal_flight_id": "sample_011331",
+            "fault_flight_id": "sample_011336",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f123124438159a8693ad90022c1ad0854dc3952e0bfcd3ed00ccec32d6aaca31",
+            "normal_flight_id": "sample_002175",
+            "fault_flight_id": "sample_002179",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f178dafd1bc785480803973037304fb0874f2aad8ab40af8088c06edcf725a7b",
+            "normal_flight_id": "sample_009814",
+            "fault_flight_id": "sample_009828",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f381cb16f700441d1094bfe70441996cf72b816f4d12b3daff14037be1327bc5",
+            "normal_flight_id": "sample_004427",
+            "fault_flight_id": "sample_004437",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f611645fa1c0a30485638839862a771119d343c361c1f6bce478b298d9c01597",
+            "normal_flight_id": "sample_010660",
+            "fault_flight_id": "sample_010668",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f6dcdf0d63fdf7cc9ed543766025468d52b732b57996fc042357ff8e8f12dabf",
+            "normal_flight_id": "sample_002183",
+            "fault_flight_id": "sample_002185",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f783fdf8bcc52674c2d213089acddd324e6f846d40d99c74a5ddc2da0d687ee7",
+            "normal_flight_id": "sample_010392",
+            "fault_flight_id": "sample_010400",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f7ab844fd5cfeb2b10dfddbe722032c991f0de39a528859ffd1557fa637540e0",
+            "normal_flight_id": "sample_011533",
+            "fault_flight_id": "sample_011539",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "f8f11f740ebf344a8091aa7dfd9d1fb0db051f45e503bf3f0efe55216cb16a8a",
+            "normal_flight_id": "sample_011670",
+            "fault_flight_id": "sample_011675",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "fbf152cdb073ae9f36e640517f3ace33d887f39383761addee6d7a5b093be346",
+            "normal_flight_id": "sample_010649",
+            "fault_flight_id": "sample_010657",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "fec3cc5784fac3800e7000f446161b53c51c68ea02dc0fbad1f2ded01fe3df44",
+            "normal_flight_id": "sample_009962",
+            "fault_flight_id": "sample_009975",
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "ff404c6e757f813b2d3c820c6ec1bb5e99de66ad6b2aa8b3ce11fbdd761504a8",
+            "normal_flight_id": "sample_011466",
+            "fault_flight_id": "sample_011474",
+            "exact_full_trace_match": true
+          }
+        ],
+        "content_fingerprint_dup_within_normal_count": 1563,
+        "content_fingerprint_dup_within_normal_details": [
+          {
+            "fingerprint": "0012ef761afb1ba2d9be3f259a9daffbf945f2e2630458a895438648f965798b",
+            "flight_ids": [
+              "sample_007762",
+              "sample_007763"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "00152656b4b149425843b2d31e3098f9c8ce7e87225d46cf3b97995e06d5656c",
+            "flight_ids": [
+              "sample_007041",
+              "sample_007043"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "001563f00fb4779d81ad19df07483f121403ed0a8ee9521e4cdda7df49911d32",
+            "flight_ids": [
+              "sample_007603",
+              "sample_007604"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0049436541297a768a953059679fa9994f924bfa27d14bcd44821ab013830f46",
+            "flight_ids": [
+              "sample_011128",
+              "sample_011138"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "004b6f0ade58770964ac0a26199e01435e84a30eb5a7d4693047b3cd0f4155b4",
+            "flight_ids": [
+              "sample_007595",
+              "sample_007596"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "008e9fa5762fa4a984f807498d2f04d897bf5b9820c383bc25bbbc28c15c8091",
+            "flight_ids": [
+              "sample_003768",
+              "sample_003769"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "00b5822fd0f465065794dbdf865ad5067911fec50b23f23661b6bc919d48d635",
+            "flight_ids": [
+              "sample_008415",
+              "sample_008418"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "00c1c6b87b5132e351c06aae610893681023a2166bc618f8abf33ddd42f8482b",
+            "flight_ids": [
+              "sample_006590",
+              "sample_006589"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "00e4022c9c8f4653faae27b33e0f84ceb7aff385c5c3b0ef777c1f019142fd83",
+            "flight_ids": [
+              "sample_008039",
+              "sample_008040"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "00eb0aff418bcd4dead69b92b9a51ee564fc8ee131ef4f88fdc6cdc15510a1c3",
+            "flight_ids": [
+              "sample_000006",
+              "sample_000007"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "01071447cc4220ab81c3907b2ee386848b97581ed3227a46bb3a4ad029b3e7a0",
+            "flight_ids": [
+              "sample_004876",
+              "sample_004875"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0115a1f1110ee3cf267377e331d31e86f68d545dea8d167f6512925d046cbc28",
+            "flight_ids": [
+              "sample_008162",
+              "sample_008163"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "01415fae49aa2cca2448917da7a84db84580b44200fff57fcb026bb98cd45ff7",
+            "flight_ids": [
+              "sample_005492",
+              "sample_005493"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0142a6ac071004e5e2f64789e4b73b190338d911d6c8f23ef098c2f80b95753a",
+            "flight_ids": [
+              "sample_007593",
+              "sample_007594"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "016199352fd957f5a3d0149ca955575bf4276aa650f1b5d44d650123b5d5dbd6",
+            "flight_ids": [
+              "sample_005089",
+              "sample_005087"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "016c9e7aa9e8b1c888087119b5269fc38f97aa3c8c2c5dac83307a548bd392a8",
+            "flight_ids": [
+              "sample_007513",
+              "sample_007514"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "01bdf1882eae84dc70e5b052d7272ea53074dd5f660b6a073187666cb594ccf9",
+            "flight_ids": [
+              "sample_008253",
+              "sample_008252"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "01e4c3eaef5ad1bb33d9e8cb679a6e657d3509582e914693ef854a8ca5146865",
+            "flight_ids": [
+              "sample_006212",
+              "sample_006213"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "020aea6a491c36e28baa4c6bc97a28d546468715cd6155f0fbe5e163eb51b7dc",
+            "flight_ids": [
+              "sample_010620",
+              "sample_010615",
+              "sample_010616"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0323d853dfaaaf2c2a55f3739c5449b581272cf4c3506cd014f8e5c772cdc110",
+            "flight_ids": [
+              "sample_007597",
+              "sample_007598"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0329c1dc5657b8012fa77a838bfe61a53c2db5bff69aef22ebbc990b91067322",
+            "flight_ids": [
+              "sample_006285",
+              "sample_006286"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "032a253f175970209465d8967ae3304a1c9b8a9b32f564bfabfda00caabd18d8",
+            "flight_ids": [
+              "sample_003594",
+              "sample_003593"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0356c743f1e45877bc882d668c12801e56d1897bfb332e8ddedc37602b6c63dc",
+            "flight_ids": [
+              "sample_009189",
+              "sample_009176",
+              "sample_009185"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "03a0f34825a3115e2f841bdadd20ef941d520e48ae877f3f28b016ebba8dd2e5",
+            "flight_ids": [
+              "sample_003482",
+              "sample_003481"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "03b700fc9a664bd27e8fc3165bee1276e7893a46c93bbb20517d8e0268488c65",
+            "flight_ids": [
+              "sample_005666",
+              "sample_005667"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "03c69eeb906522add97affa73086d5ccf07fae342bd5379860a67b51d6d0f111",
+            "flight_ids": [
+              "sample_006649",
+              "sample_006650"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "048698f49a298fd50a2ef21d04ff5eb425f6f59e295a92bc8b78298b8d7e7ef4",
+            "flight_ids": [
+              "sample_006369",
+              "sample_006371"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "04bc148ec6d429544dcfb588ab37470380d199168a4e82ddb362f5ae810634be",
+            "flight_ids": [
+              "sample_008129",
+              "sample_008128"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "04f2e1c8340b34e413bab9b3974b3be1644d08a9bb6bd645b4b25445b1e2b701",
+            "flight_ids": [
+              "sample_006380",
+              "sample_006381"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "053aa29086d999a5bbd009d9f2975a65be9f4f5ef2c09dcdae28b1c2e4bba7c3",
+            "flight_ids": [
+              "sample_007049",
+              "sample_007050"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0553368e1abf299afea68b5cdc564ca430691ad2da0c0551d75a228a8064cc71",
+            "flight_ids": [
+              "sample_007938",
+              "sample_007940"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "056c1d980c503366af09fdfcb3d68d9cc71491299ff6e672e0847870ab3dcc39",
+            "flight_ids": [
+              "sample_006436",
+              "sample_006437"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0575d034859ee249fe848d4f2cbe6a73b2bbebde0d3b69a9dfe769c9e7ae5fd3",
+            "flight_ids": [
+              "sample_007006",
+              "sample_007007"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "059e4d66c2fa2e888b43d26e61cc9ac7df63488444254c6e340d1afdb9331e1e",
+            "flight_ids": [
+              "sample_006901",
+              "sample_006903"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "05b95536761a1afee77d5b4c4cc5bf68e6cc61a415b8c22db6eba9c0bc634376",
+            "flight_ids": [
+              "sample_000061",
+              "sample_000062"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "05dcea1123a5b62418dfe6163301c503aa04cdaabf4fb57923a92ac517202ab1",
+            "flight_ids": [
+              "sample_006095",
+              "sample_006096"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "064c43794bae6317136fa70fab4595dc1337642129c462ffe35e644fb4b26d8e",
+            "flight_ids": [
+              "sample_007034",
+              "sample_007036"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0669b5dd9d063595b022efed591f0c6302ce33abf1b041ce81fcb54505133b34",
+            "flight_ids": [
+              "sample_005629",
+              "sample_005631"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0691bc77dc38e49d69d75788f56d40db52879c8d7ab01e1cb335abeebf768cf2",
+            "flight_ids": [
+              "sample_008380",
+              "sample_008379"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "06d5a6ff2fbf137ecf2fa6476723a0783a2aca1857379e7c6cb88c929bf16c89",
+            "flight_ids": [
+              "sample_006758",
+              "sample_006759"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "070ee71431f0fb011215bc97dac5560c2cd9ef9253350737a5142511db277de0",
+            "flight_ids": [
+              "sample_010340",
+              "sample_010344"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0730b6b4d2aaa722cac5eaaf8de36a0d76980705508cef39eb8e5500aad02bf4",
+            "flight_ids": [
+              "sample_007792",
+              "sample_007793"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "074b8a13635ef69a58ce0f69897b330995dfdf1c22c233df51424969df05267f",
+            "flight_ids": [
+              "sample_005645",
+              "sample_005646"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0751deb4c42044e39f288913fd2f8537a22525ccd6146433fdedcc2adbec89d1",
+            "flight_ids": [
+              "sample_005590",
+              "sample_005592"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "076d02289b3538e80c4acdafca56bba1aa086447abd110f03c0b927eb267f3c4",
+            "flight_ids": [
+              "sample_005947",
+              "sample_005948"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "076ed132cb61533ee4806219a660ece59036bc984954a86b73a8bfb609508be4",
+            "flight_ids": [
+              "sample_008291",
+              "sample_008289"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "07b1cf3c62fa6ffd738c633a523373d0efbf2030c2657ed8c837fcd2eb7d4ddc",
+            "flight_ids": [
+              "sample_006721",
+              "sample_006723"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "07d341481a400166c544c90fe4741544d88fc040a0d9a217a69d2bf217d5fce7",
+            "flight_ids": [
+              "sample_005682",
+              "sample_005683"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "07f8cd0d6fd2d3bcb26109411b3c0adbb093bfba596900b4ce9ef797b38a9440",
+            "flight_ids": [
+              "sample_006490",
+              "sample_006491"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "08267570d71148dd7483a0dca2c0c3c9cd51e984318997233177416330581065",
+            "flight_ids": [
+              "sample_011240",
+              "sample_011229"
+            ],
+            "exact_full_trace_match": true
+          }
+        ],
+        "content_fingerprint_dup_within_fault_count": 445,
+        "content_fingerprint_dup_within_fault_details": [
+          {
+            "fingerprint": "00c1c6b87b5132e351c06aae610893681023a2166bc618f8abf33ddd42f8482b",
+            "flight_ids": [
+              "sample_006596",
+              "sample_006597"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "01b970f58151a8b71031f5ffec5a1e064c53f2387d6a7b07db3633fa7e4f461b",
+            "flight_ids": [
+              "sample_006545",
+              "sample_006542"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "031d21558cf16f91f25d53308c4299493812d424170de26366847f976b2c28f6",
+            "flight_ids": [
+              "sample_008271",
+              "sample_008270"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "03a13f27beaca0b1da7e2049f1da20caf454dd2073c51b31dc377edc469774e2",
+            "flight_ids": [
+              "sample_004810",
+              "sample_004811"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "03c69eeb906522add97affa73086d5ccf07fae342bd5379860a67b51d6d0f111",
+            "flight_ids": [
+              "sample_006665",
+              "sample_006666"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "048698f49a298fd50a2ef21d04ff5eb425f6f59e295a92bc8b78298b8d7e7ef4",
+            "flight_ids": [
+              "sample_006376",
+              "sample_006374"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "04a0355f332853b291676dcfcfb583750c918afc916be950647e5f0741dceb07",
+            "flight_ids": [
+              "sample_003692",
+              "sample_003693"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "04c229e1258b9e267c6cb145d1e24f0d090b72503860e5194cbe47efbadabc66",
+            "flight_ids": [
+              "sample_008205",
+              "sample_008207"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "04cf0bd5c23c2adb62c93aa597d6edffcfebf29693bd915c665522e5ab41caef",
+            "flight_ids": [
+              "sample_008371",
+              "sample_008369"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "050bef479d4bfb8e115bafac563377cc50c20d2feae7412c8479c6d72493bc8a",
+            "flight_ids": [
+              "sample_004909",
+              "sample_004910"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "056c1d980c503366af09fdfcb3d68d9cc71491299ff6e672e0847870ab3dcc39",
+            "flight_ids": [
+              "sample_006440",
+              "sample_006441"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "098d8fd5aedbc6d611ade8a3cfd7265105bfc91515006e05120d7ed6f210bc20",
+            "flight_ids": [
+              "sample_006802",
+              "sample_006801"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0af948e734c68cb998f60ce1d8e4a8ce68c510a706c571e87d0f0ec2df93dfea",
+            "flight_ids": [
+              "sample_005099",
+              "sample_005100",
+              "sample_005097"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0b649b1c383c4199caae9b4dbbd28810a3e27752faf942a4c4a95cec9c94ad92",
+            "flight_ids": [
+              "sample_005046",
+              "sample_005047"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0cf7895fe5676801105990b63dbbd6903055e66c6ae59b014446bd63852f369a",
+            "flight_ids": [
+              "sample_012007",
+              "sample_012012",
+              "sample_012009",
+              "sample_012010"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0e8447d4b5605fc3e48a0895dd9a20c355060d3c08b81e8129b966771fab31a3",
+            "flight_ids": [
+              "sample_006737",
+              "sample_006738"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0eb0612619ce05dc0562a694c35afe60d4e18709af25aa14f8f905c4aa570a52",
+            "flight_ids": [
+              "sample_007992",
+              "sample_007993"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0f4e0fa154c0113d3e32f3abed0fb77ff6162047920fd4801a92ea3289561edc",
+            "flight_ids": [
+              "sample_008432",
+              "sample_008433"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0fe3a2d12c7511b75102288396d2ce096d17b6ca918ce912eab85a047d59eba3",
+            "flight_ids": [
+              "sample_008940",
+              "sample_008941"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "0feec6fe4e7613dd7bae5e98b99a29d7c2b94eda39788b0490922796a423c322",
+            "flight_ids": [
+              "sample_004814",
+              "sample_004812"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "108dbf5b0004e829e6a329016aec56aa222792c913c4a9fa2aec88301318a431",
+            "flight_ids": [
+              "sample_005252",
+              "sample_005253"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1142739278fe4aae1ab9ba36abdd82e64e7142b6c979b21519cc8736752127c8",
+            "flight_ids": [
+              "sample_003669",
+              "sample_003670"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "11d870736b06aaefdda8032ea86ba8b1f4c227da9a55a7b3c94721a2664572dc",
+            "flight_ids": [
+              "sample_006890",
+              "sample_006891"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "12171c4697948f6bee3d6461709f78a8cb7d410c4a597966421c105db4af0d9c",
+            "flight_ids": [
+              "sample_008304",
+              "sample_008306"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1253ae689287b41e9f30cf1c56dd101dd4f9102ee0539e6f6c5b0c684b5fe8a5",
+            "flight_ids": [
+              "sample_006750",
+              "sample_006751"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "125bd7be665fee4dad20fd9f1d84507e48fb8df49a80a480e76f77295008d3dd",
+            "flight_ids": [
+              "sample_008094",
+              "sample_008095"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1299a406cdff0816c071e7d7ed420567089925cbacbad5da5826db0d64bed6d1",
+            "flight_ids": [
+              "sample_005469",
+              "sample_005468"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "12f3b327f200d4828a83f0a24ac98f0de106fe49a06c9e7476148245b5924daf",
+            "flight_ids": [
+              "sample_006534",
+              "sample_006536"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "12f5a5ea5b3fda64577844480a37e59900811a777a7362b3b4ef3ac08243a228",
+            "flight_ids": [
+              "sample_006732",
+              "sample_006730"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1410a15c9f5879b94955746c44bea31d9902d71ddff25cc154d1e96949560ee4",
+            "flight_ids": [
+              "sample_006844",
+              "sample_006845"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "14436aa9b8d7033ded200c4d560b3ce6eddec38fb891a46eea7a73dc85cccc5a",
+            "flight_ids": [
+              "sample_012251",
+              "sample_012255"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1468220043fc43cc9fb2ea4829be3a0cf6f52a1f0dbcdf448c92e6a8b4663f59",
+            "flight_ids": [
+              "sample_010229",
+              "sample_010226"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "146c1a205afe07da4aa6b3cb566ee8ef74c2fafae66c5d4f4c3f3e1b9189e18f",
+            "flight_ids": [
+              "sample_008407",
+              "sample_008405"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "14931880bfc695f41903503eba86647cf1f9b402f23af1b8e6e22e9b7461e15b",
+            "flight_ids": [
+              "sample_007291",
+              "sample_007290"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "14d2a19bf67428d1e22c4d5f87a6a2f4e0e3192c2f32997c4afd8fc2a0874b96",
+            "flight_ids": [
+              "sample_003928",
+              "sample_003926"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "15215551077a16a4dd04f65a2b746c26022110ef7e1b5500caf5fc2add506920",
+            "flight_ids": [
+              "sample_005206",
+              "sample_005207"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1635fad431bc7c3230f48ec3f5996dee7a4552015556ceeae99443f68006f57e",
+            "flight_ids": [
+              "sample_005432",
+              "sample_005431"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1661e3fece94c7bbaf1fa3dd632608f0e2d819d829319f4f8949c08276aa7df4",
+            "flight_ids": [
+              "sample_008358",
+              "sample_008357"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "174d35da283dfdd07d62513535178ef8c98f318bba3df09853a1e608313e448a",
+            "flight_ids": [
+              "sample_006673",
+              "sample_006674"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1764a0ed9fba919acd87802af96bf5b2df5261da8e3dc5ce3b69a311b96d90d8",
+            "flight_ids": [
+              "sample_003576",
+              "sample_003577"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "179940f438d27fbdc6f0f08a9a5decdba7c607091f3e982408ede94cae20986e",
+            "flight_ids": [
+              "sample_011888",
+              "sample_011889"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1975b497f73e867d54006218771a1449baa002beb6b7b7600a07f2c2386878a9",
+            "flight_ids": [
+              "sample_006541",
+              "sample_006540"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "19e0ddf61aa9ac7468c0338958bbcde9e2a68f22ca2a72db99565fb4643ac52f",
+            "flight_ids": [
+              "sample_005072",
+              "sample_005073"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1acfb7d4186bc70986ec92a12c0cc56eb7d400e08284a835a1772cf8355c143d",
+            "flight_ids": [
+              "sample_005315",
+              "sample_005316"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1b2a14c599d12ddc6d87a4bdb769f8338f8647402920e9097f6cbd035a0b64b0",
+            "flight_ids": [
+              "sample_008051",
+              "sample_008052"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1bb212591fd436494307d7f922273a3372d7b0efaad4ab109ddcd57dfc984d80",
+            "flight_ids": [
+              "sample_006671",
+              "sample_006672"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1c716eea87683d5080b3b27c814fc203d976c868cff44cdc648244a9486abcbe",
+            "flight_ids": [
+              "sample_003688",
+              "sample_003689"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1cb4d52b49913aa4b9f5c9acc7315e4ef5453869125c59fe6e96d3060d7f3d9c",
+            "flight_ids": [
+              "sample_009435",
+              "sample_009436"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1d4ebc26be4afa09fdc298f8e093040e2efaaf9dd60dbe82af5307e260bf8d1a",
+            "flight_ids": [
+              "sample_008146",
+              "sample_008148"
+            ],
+            "exact_full_trace_match": true
+          },
+          {
+            "fingerprint": "1e8a49fae90360d4d4206a190a6d10f4956157247738783ce3d3bb2cd89e57a0",
+            "flight_ids": [
+              "sample_006537",
+              "sample_006535"
+            ],
+            "exact_full_trace_match": true
+          }
+        ]
+      },
+      "write_stats": {
+        "output_path": "c:\\Sensor Anomalies\\data\\consolidated\\boeing_787_sorted.parquet",
+        "output_size_bytes": 9542447802,
+        "flights_written": 12339,
+        "rows_written": 240849480,
+        "col0_nonnull_rows_observed": 0,
+        "rgs_time_resorted": 0,
+        "write_elapsed_s": 376.051
+      },
+      "verify_stats": {
+        "file_path": "c:\\Sensor Anomalies\\data\\consolidated\\boeing_787_sorted.parquet",
+        "file_size_bytes": 9542447802,
+        "file_size_gb_decimal": 9.5424,
+        "file_size_gib": 8.8871,
+        "num_row_groups": 12339,
+        "num_rows": 240849480,
+        "verified_rows_sum": 240849480,
+        "schema_columns": [
+          "time",
+          "alt_std",
+          "caslcac1oupresmp_01",
+          "caslcac1outempmp_01",
+          "caslcac1rpmpm_ctl_01",
+          "caslcac1surgemp_c_01",
+          "caslcac2oupresmp_01",
+          "caslcac2outempmp_01",
+          "caslcac2rpmpm_ctl_01",
+          "caslcac2surgemp_c_01",
+          "caslpackcotempmp_01",
+          "casrcac1oupresmp_01",
+          "casrcac1outempmp_01",
+          "casrcac1rpmpm_ctl_01",
+          "casrcac1surgemp_c_01",
+          "casrcac2oupresmp_01",
+          "casrcac2outempmp_01",
+          "casrcac2rpmpm_ctl_01",
+          "casrcac2surgemp_c_01",
+          "casrpackcotempmp_01",
+          "flight_phase",
+          "ias",
+          "flight_id",
+          "label",
+          "flight_ordinal"
+        ],
+        "num_columns": 25,
+        "col_0_dropped": true,
+        "compressions_observed": [
+          "ZSTD"
+        ],
+        "one_row_group_per_flight": true,
+        "strict_monotonic_flight_ordinal": true,
+        "non_decreasing_flight_ordinal": true,
+        "multi_label_rgs": 0,
+        "unsorted_time_rgs": 0,
+        "non_strict_time_rgs": 0,
+        "manifest_mismatches": 0,
+        "zero_dropped_flights": true,
+        "verify_elapsed_s": 23.577
+      }
+    }
+  }
+}

@@ -25,7 +25,9 @@ Production-grade **core ML/DL anomaly detection & early-warning pipeline** built
 │   └── audit/                      # Cross-fleet EDA re-audit & streaming protocol
 ├── scripts/
 │   └── colab_fast_parquet.py       # Zero-IPC TsFile -> Zstd Parquet converter (Linux/Colab)
-├── src/                            # Core preprocessing, modeling, calibration, & serving
+├── src/
+│   ├── consolidate_airbus.py       # A320/A321 flight-ID sorting & overlap audit
+│   └── consolidate_boeing.py       # B777/B787 flight-ID sorting & overlap audit
 ├── tests/                          # Unit tests for metrics, windowing, & API
 ├── environment.yml                 # Reproducible Conda spec (Python 3.12)
 └── requirements.txt                # Pip dependencies (training, ONNX, API, dev)

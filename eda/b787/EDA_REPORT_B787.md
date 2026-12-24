@@ -4,7 +4,14 @@
 **Subset:** `787-CAC` (Boeing 787 Dreamliner — Cabin Air Compressor Fault)  
 **Scope:** 100% metadata/phase/window scan across all 12 Zstd Parquet shards (**12,339 flights**, **240,849,480 rows**, **9.5415 GB** on disk) + bounded-RAM stratified streaming of **250 `normal` + 250 `fault_warning` flights** (including a 25+25 balanced index and an 80+80 pooled timestep matrix of **3,316,752 rows**).  
 **Reproducible Script:** [run_eda_b787.py](file:///c:/Sensor%20Anomalies/eda/run_eda_b787.py)  
-**Structured JSON Summary:** [eda_b787.json](file:///c:/Sensor%20Anomalies/eda/b787/eda_b787.json)
+**Structured JSON Summary:** [eda_b787.json](file:///c:/Sensor%20Anomalies/eda/b787/eda_b787.json)  
+**Consolidated Sorted Parquet:** `data/consolidated/boeing_787_sorted.parquet` (`8.887 GiB`, `12,339` flights, `240,849,480` rows, sorted by `(flight_ordinal, time)`, `col_0` dropped)
+
+> [!IMPORTANT]
+> **Post-Audit Errata & Full-Cohort Verification (`EDA_AUDIT_REPORT.md` & `BOEING_CONSOLIDATION_REPORT.md`):**
+> - **CRITICAL — Exact full-trace contradictory-label duplicates (`100%` of 12 shards):** While exact `flight_id` overlap (`N ∩ F`) is **`0`**, **`304` physical full-trace flights (`304/304` verified exact matches across ALL 22 columns!) appear in BOTH `normal` (`345` rows) and `fault_warning` (`344` rows) = `689` contradictory-label flights**. Including within-class duplicates (`1,563` normal groups / `1,670` excess; `445` fault groups / `460` excess), `787-CAC` has **`9,905` unique physical traces across `12,339` flights** (`2,434` excess duplicate rows). Deduplication and conflict-resolution are mandatory before any train/val/test split!
+> - **Unmasked correlation mixture artifact corrected:** The headline `L1_rpm ↔ L2_surge` flip (`Δr = -1.1271`) and `L1_rpm ↔ L2_rpm` collapse (`0.9889 → 0.0939`) were caused by pooling `1–2%` offline (`rpm=0`) Left-CAC flights into an unmasked Pearson matrix. Conditioning on **active CACs (`rpm > 5,000`)** gives `L1_rpm ↔ L2_rpm` = **`0.9998` (N) vs `0.9999` (F)** and `L1_rpm ↔ L2_surge` = **`-0.1553` (N) vs `-0.1747` (F)** (`Δr = -0.0194`).
+> - **Sample-level shift & unit note:** At larger scale, flight-level `cruise_l2_temp` (`AUROC = 0.518, d = -0.040`) and `descent_l2_pres` (`0.528, d = +0.011`) weaken vs. the pooled timestep matrix, while the **Right-Pack Q1→Q4 offline surge is confirmed** (`R1: 8% → 40%`, `R2: 4% → 48%`). Reported `9.5415 GB` is decimal (`1e9`); binary size is `8.887 GiB`.
 
 ---
 

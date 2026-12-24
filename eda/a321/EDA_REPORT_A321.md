@@ -3,7 +3,15 @@
 **Project:** Pneuma Aviation Sensor Anomaly Detection  
 **Scope:** Full-shard metadata audit + balanced stratified flight/timestep EDA across `321-DIFF` (Pressure-Sensing Line Fault) and `321-WEAV` (Bleed-Air Duct Leakage), plus normal-flight cross-aircraft domain shift against `320-DIFF` and `320-WEAV`.  
 **Reproducible Script:** [run_eda_a321.py](file:///c:/Sensor%20Anomalies/eda/run_eda_a321.py)  
-**Machine-Readable Summary:** [eda_a321.json](file:///c:/Sensor%20Anomalies/eda/a321/eda_a321.json)
+**Machine-Readable Summary:** [eda_a321.json](file:///c:/Sensor%20Anomalies/eda/a321/eda_a321.json)  
+**Consolidated Sorted Parquet:** `data/consolidated/airbus_a321_sorted.parquet` (`1.797 GiB`, `16,946` flights, `171,516,407` rows, sorted by `(subset, flight_ordinal, time)`, `col_0` dropped)
+
+> [!IMPORTANT]
+> **Post-Audit Errata & Full-Cohort Verification (`EDA_AUDIT_REPORT.md` & `AIRBUS_CONSOLIDATION_REPORT.md`):**
+> - **Bug #1 fixed (`321-DIFF` ram-door `ffill`):** Computing `pack1_ram_i_dr - pack2_ram_i_dr` and `.corr()` without causal `ffill` restricted evaluation to just **140 overlap rows / 3.26M**. With causal `ffill`, `pack1 ↔ pack2` correlation is **`0.8580` (N) vs `0.8034` (F)** and `sym_pack_ram_i` gives **`AUROC = 0.5812` (`d = +0.3632`)**.
+> - **Bug #2 fixed (non-contiguous Cruise PSD):** The headline **`7.365×` `321-WEAV` `prv_eng1_r` Cruise HF jump** was a **phantom artifact** from non-Cruise valve transitions leaking into `seg_slice` (contiguous Cruise HF power is **`0.0`** in both classes). `321-DIFF` `pack1_ram_i_dr` HF ratio flips `3.675× → 0.905×` (`bmps1` `1.360×` holds).
+> - **Validated core signal:** `321-DIFF` `sym_precool_press` passes at scale (`AUROC = 0.7924`, `d = +1.180`; **`0.7520` / `d = +0.945`** on contemporaneous `ordinal ≤ 4309`).
+> - **Critical `321-WEAV` physical-trace contradiction (`100%` of 24 shards):** While within-subset `flight_id` (`N ∩ F`) overlap is **`0`**, **`34` exact full-trace physical flights (`68` rows) appear in BOTH `normal` and `fault_warning`** under different `sample_XXXXXX` IDs (`34/34` element-wise identical across all 19 columns!). Deduplicate/exclude before training & evaluation. `321-DIFF` has `0` duplicates and `0` `N ↔ F` overlaps.
 
 ---
 
