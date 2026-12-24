@@ -13,6 +13,8 @@ Production-grade **core ML/DL anomaly detection & early-warning pipeline** built
 ```text
 .
 ├── .github/workflows/ci.yml        # GitHub Actions CI (ruff + pytest)
+├── docs/
+│   └── STRATEGY_TASK_LOG.md        # Locked splitting & causal preprocessing strategy log
 ├── eda/
 │   ├── run_eda_a320.py             # Reproducible Airbus A320 EDA (5 subsets)
 │   ├── run_eda_a321.py             # Reproducible Airbus A321 EDA (2 subsets)
@@ -22,13 +24,17 @@ Production-grade **core ML/DL anomaly detection & early-warning pipeline** built
 │   ├── a321/                       # EDA_REPORT_A321.md, eda_a321.json, 6 PNGs
 │   ├── b777/                       # EDA_REPORT_B777.md, eda_b777.json, 7 PNGs
 │   ├── b787/                       # EDA_REPORT_B787.md, eda_b787.json, 6 PNGs
-│   └── audit/                      # Cross-fleet EDA re-audit & streaming protocol
+│   └── audit/                      # Cross-fleet EDA re-audit, dedup reports & split research
 ├── scripts/
 │   └── colab_fast_parquet.py       # Zero-IPC TsFile -> Zstd Parquet converter (Linux/Colab)
 ├── src/
 │   ├── consolidate_airbus.py       # A320/A321 flight-ID sorting & overlap audit
-│   └── consolidate_boeing.py       # B777/B787 flight-ID sorting & overlap audit
-├── tests/                          # Unit tests for metrics, windowing, & API
+│   ├── consolidate_boeing.py       # B777/B787 flight-ID sorting & overlap audit
+│   ├── dedup_airbus.py             # Strict Airbus deduplication (0 N∩F, 0 dupes)
+│   ├── dedup_boeing.py             # Strict Boeing deduplication (0 N∩F, 0 dupes)
+│   ├── splits.py                   # Leakage-free chronological & walk-forward splits
+│   └── preprocess.py               # Causal 1 Hz sanitization & frozen Normal-Train scaler
+├── tests/                          # Unit tests (metrics, splits, causal preprocessing)
 ├── environment.yml                 # Reproducible Conda spec (Python 3.12)
 └── requirements.txt                # Pip dependencies (training, ONNX, API, dev)
 ```
