@@ -2,7 +2,9 @@
 
 Production-grade **core ML/DL anomaly detection & real-time streaming deployment pipeline** built on the [Pneuma](https://arxiv.org/abs/2610.37563) commercial aviation benchmark (**KDD 2027 Datasets & Benchmarks Track**, **74,633 raw / 71,752 deduplicated clean flights**, **929.3M clean rows**, CC BY 4.0).
 
-> **Note:** Raw `.tsfile` binaries, Parquet shards, model artifacts, and secret tokens live exclusively outside Git tracking via [`.gitignore`](.gitignore). Follow the setup below to reproduce locally.
+> **📊 Start here (Interviewer / Reviewer Guide):** All benchmark tables, blind ONNX alarm accuracy, NVIDIA `Kumo-Tabular` findings, A320 multi-head ablation, 10-model causal suite, depth/epoch/latency Pareto sweep, and CI/CD scorecards are consolidated in **[RESULTS.md](RESULTS.md)**.
+
+> **Note:** Raw `.tsfile` binaries, Parquet shards, model artifacts, and secret tokens live exclusively outside Git tracking via [`.gitignore`](.gitignore).
 
 ## Headline Benchmark Results (All 9 Full Subsets, Zero Sampling)
 
