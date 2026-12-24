@@ -52,12 +52,12 @@ def sample_windows(
 
 
 def _benchmark_onnx_latency(onnx_path: Path, seq_len: int, n_features: int, n_runs: int = 50) -> dict[str, float]:
-    import onnxruntime as ort
+    from src.serve import build_deterministic_ort_session
 
-    sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    sess = build_deterministic_ort_session(onnx_path, intra_threads=1, inter_threads=1)
     dummy = np.random.randn(1, seq_len, n_features).astype(np.float32)
-    # Warmup
-    for _ in range(5):
+    # Warmup to eliminate cold-start spike
+    for _ in range(10):
         sess.run(None, {"window": dummy})
     times = []
     for _ in range(n_runs):
@@ -67,6 +67,7 @@ def _benchmark_onnx_latency(onnx_path: Path, seq_len: int, n_features: int, n_ru
     return {
         "cpu_p50_ms": round(float(np.percentile(times, 50)), 3),
         "cpu_p95_ms": round(float(np.percentile(times, 95)), 3),
+        "cpu_p99_ms": round(float(np.percentile(times, 99)), 3),
     }
 
 
@@ -312,13 +313,26 @@ def main() -> dict:
             "p95_score": round(float(np.percentile(ln_scored["score"], 95)), 5),
         }
 
-    # 5. Optional ONNX export & latency check
+    # 5. Optional ONNX export + parity gate + scaler/manifest bundling
     if not args.no_export_onnx:
+        import onnx
+
+        from src.serve import build_deterministic_ort_session, sha256_file
+
         art_dir = Path("artifacts")
         art_dir.mkdir(exist_ok=True)
-        onnx_path = art_dir / f"baseline_at_{_slug(subset)}{args.out_suffix}.onnx"
+        slug = _slug(subset)
+        onnx_path = art_dir / f"baseline_at_{slug}{args.out_suffix}.onnx"
+        scaler_path = art_dir / f"scaler_{slug}{args.out_suffix}.json"
+        manifest_out_path = art_dir / f"manifest_{slug}{args.out_suffix}.json"
+
+        # C1: Persist exact Normal-Train PhaseRobustScaler alongside the ONNX artifact
+        scaler.save(scaler_path)
+
         wrapper = ONNXScoreWrapper(model.cpu()).eval()
         dummy = torch.randn(1, args.seq_len, len(feature_cols), dtype=torch.float32)
+        with torch.no_grad():
+            torch_ref = wrapper(dummy).numpy()
         torch.onnx.export(
             wrapper,
             dummy,
@@ -329,7 +343,34 @@ def main() -> dict:
             opset_version=17,
             dynamo=False,
         )
+        # H1: Structural check + PyTorch-vs-ORT numerical parity gate
+        onnx.checker.check_model(onnx.load(str(onnx_path)))
+        ort_sess = build_deterministic_ort_session(onnx_path, intra_threads=1, inter_threads=1)
+        ort_ref = ort_sess.run(None, {"window": dummy.numpy()})[0]
+        max_abs_diff = float(np.max(np.abs(torch_ref - ort_ref)))
+        if max_abs_diff >= 1e-3:
+            raise RuntimeError(f"ONNX parity gate failed: max_abs_diff={max_abs_diff}")
+
+        onnx_sha = sha256_file(onnx_path)
+        manifest_payload = {
+            "subset": subset,
+            "onnx_path": str(onnx_path),
+            "onnx_sha256": onnx_sha,
+            "scaler_path": str(scaler_path),
+            "seq_len": args.seq_len,
+            "n_features": len(feature_cols),
+            "feature_cols": feature_cols,
+            "threshold_p95_val": metrics_test.get("threshold_p95_val"),
+            "clip_range": [-10.0, 10.0],
+            "parity_max_abs_diff": round(max_abs_diff, 8),
+        }
+        manifest_out_path.write_text(json.dumps(manifest_payload, indent=2), encoding="utf-8")
+
         result["onnx_path"] = str(onnx_path)
+        result["onnx_sha256"] = onnx_sha
+        result["scaler_path"] = str(scaler_path)
+        result["manifest_path"] = str(manifest_out_path)
+        result["parity_max_abs_diff"] = round(max_abs_diff, 8)
         result["onnx_kb"] = round(onnx_path.stat().st_size / 1024, 1)
         result["onnx_latency"] = _benchmark_onnx_latency(onnx_path, args.seq_len, len(feature_cols))
 

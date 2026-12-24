@@ -18,6 +18,7 @@ All operations depend ONLY on timestamps <= t within the same flight (zero futur
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -276,3 +277,37 @@ class PhaseRobustScaler:
                         iqr_arr[mask] = self.phase_iqr[ph_i][c]
                 out[c] = ((x - med_arr) / iqr_arr).astype(np.float32)
         return out
+
+    def save(self, path: str | Path) -> Path:
+        """Serialize fitted scaler parameters to pure JSON (no pickle risk)."""
+        import json
+
+        out_path = Path(path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "feature_cols": list(self.feature_cols),
+            "eps": float(self.eps),
+            "active_mask_map": self.active_mask_map,
+            "global_med": {k: float(v) for k, v in self.global_med.items()},
+            "global_iqr": {k: float(v) for k, v in self.global_iqr.items()},
+            "phase_med": {str(ph): {k: float(v) for k, v in md.items()} for ph, md in self.phase_med.items()},
+            "phase_iqr": {str(ph): {k: float(v) for k, v in id_.items()} for ph, id_ in self.phase_iqr.items()},
+        }
+        out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        return out_path
+
+    @classmethod
+    def load(cls, path: str | Path) -> PhaseRobustScaler:
+        """Load a previously serialized pure-JSON `PhaseRobustScaler`."""
+        import json
+
+        payload = json.loads(Path(path).read_text(encoding="utf-8"))
+        return cls(
+            feature_cols=list(payload["feature_cols"]),
+            eps=float(payload.get("eps", 1e-4)),
+            active_mask_map=payload.get("active_mask_map"),
+            global_med={k: float(v) for k, v in payload["global_med"].items()},
+            global_iqr={k: float(v) for k, v in payload["global_iqr"].items()},
+            phase_med={int(ph): {k: float(v) for k, v in md.items()} for ph, md in payload.get("phase_med", {}).items()},
+            phase_iqr={int(ph): {k: float(v) for k, v in id_.items()} for ph, id_ in payload.get("phase_iqr", {}).items()},
+        )
